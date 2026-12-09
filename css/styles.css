@@ -1953,8 +1953,8 @@
   .bg-taglines .bg-stage { min-height: 7rem; }
   .bg-taglines figcaption { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-snug); }
   .bg-taglines figcaption strong { color: var(--color-text); }
-  .bg-tagline-email { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 1.125rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; }
-  .bg-tagline-email span { color: #e8a020; }
+  .bg-tagline-email { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.11em; color: #5c6675; }
+  .bg-tagline-email span { color: #8a5b0d; }
   .bg-tagline-web.site-footer__tagline { margin: 0; font-size: 1.125rem; }
 
   /* Website UI */
