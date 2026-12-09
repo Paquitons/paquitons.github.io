@@ -23,7 +23,7 @@
 import { html, icon, picture } from '../lib/html.mjs';
 import { site } from '../site.mjs';
 import { serviceBySlug } from '../data/services.mjs';
-import { pageHeader, processList, faqSection, ctaBand, townLinks } from '../components.mjs';
+import { pageHeader, processList, faqSection, ctaBand, townLinks, credentialFacts } from '../components.mjs';
 import { serviceSchema, breadcrumbSchema, faqSchema } from '../schema.mjs';
 
 export function servicePage(s) {
@@ -70,7 +70,7 @@ ${s.emergency
     description: s.meta.description,
     requestHref,
     preload: s.hero.image?.key,
-    preloadSizes: '(min-width: 60em) 45vw, 100vw',
+    preloadSizes: '(min-width: 60em) 42vw, 100vw',
     schema: [serviceSchema(s, path), breadcrumbSchema(crumbs), ...(s.faq ? [faqSchema(s.faq)] : [])],
     main,
   };
@@ -86,6 +86,11 @@ function header(s, crumbs, requestHref) {
       lead: s.hero.lead,
       variant: 'emergency',
       actions: false,
+      facts: [
+        ['Emergency line', 'Answered 24 hours a day'],
+        ['Service area', 'Harris, Montgomery and Fort Bend'],
+        credentialFacts[0],
+      ],
       children: html`<a class="page-header__phone tnum" href="${site.phoneHref}">${icon('phone')}${site.phone}</a>`,
     });
   }
@@ -100,8 +105,8 @@ function header(s, crumbs, requestHref) {
   });
 }
 
-function intro(s, bg) {
-  const signs = s.signs && html`<aside class="aside-panel" aria-labelledby="signs-title">
+function signsPanel(s) {
+  return s.signs && html`<aside class="aside-panel" aria-labelledby="signs-title">
     <h2 id="signs-title">${s.signs.heading}</h2>
     <ul class="rule-list${s.emergency ? ' rule-list--emergency' : ''}">
       ${s.signs.items.map((item) => typeof item === 'string'
@@ -110,6 +115,11 @@ function intro(s, bg) {
     </ul>
     ${s.emergency && html`<a class="button button--emergency button--block" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>`}
   </aside>`;
+}
+
+function intro(s, bg) {
+  // On the emergency page the signs list sits beside "While you wait".
+  const signs = !s.steps && signsPanel(s);
 
   // The right-hand column carries the page's signs list or, failing
   // that, its table, so the intro never leaves half the row empty.
@@ -159,7 +169,7 @@ function feature(s, bg) {
   const f = s.feature;
   return html`<section class="section${bg}" aria-labelledby="feature-title">
   <div class="container">
-    <header class="section-head section-head--split">
+    <header class="section-head">
       <h2 id="feature-title">${f.heading}</h2>
       <p class="section-head__aside">${f.body}</p>
     </header>
@@ -234,12 +244,13 @@ function gallery(g, bg) {
 }
 
 function waitSteps(s, bg) {
-  return html`<section class="section section--tight${bg}" aria-labelledby="wait-title">
-  <div class="container">
+  return html`<section class="section${bg}" aria-labelledby="wait-title">
+  <div class="container split split--wide-start">
     <div class="callout callout--emergency">
       <h2 id="wait-title">${s.steps.heading}</h2>
       <ol class="safety-steps">${s.steps.items.map((i) => html`<li>${i}</li>`)}</ol>
     </div>
+    ${signsPanel(s)}
   </div>
 </section>`;
 }

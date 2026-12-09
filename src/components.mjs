@@ -10,17 +10,23 @@ import { areas } from './data/areas.mjs';
 
 /* ------------------------------------------------------------
    PAGE HEADER
-   variant: 'plain' | 'media' | 'emergency' | 'compact'
+   Navy. Breadcrumbs, title, lead and the page's two
+   actions. With `image`, a job photo bleeds off the right edge
+   on wide screens (the same composition as the home hero); with
+   `media`, a brand mark sits in the right column; with `facts`,
+   a row of label/value pairs runs along the foot.
+   variant: 'compact' | 'emergency'
    ------------------------------------------------------------ */
 export function pageHeader({ crumbs, title, lead, actions = true, image, media, portrait = false, facts, variant, children = '', requestHref = site.requestHref }) {
-  const hasMedia = Boolean(image || media);
   const classes = ['page-header', 'surface-dark'];
-  if (hasMedia) classes.push('page-header--media');
+  if (image) classes.push('page-header--media');
+  if (media) classes.push('page-header--mark');
   if (portrait) classes.push('page-header--portrait');
   if (variant) classes.push(`page-header--${variant}`);
 
   return html`<section class="${classes.join(' ')}" aria-labelledby="page-title">
-  <div class="container">
+  ${image && html`<div class="page-header__photo">${picture(image.key, { alt: image.alt, eager: true, priority: true, sizes: '(min-width: 60em) 42vw, 100vw' })}</div>`}
+  <div class="container page-header__inner">
     ${crumbs && breadcrumbs(crumbs)}
     <div class="page-header__grid">
       <div class="page-header__content">
@@ -28,19 +34,25 @@ export function pageHeader({ crumbs, title, lead, actions = true, image, media, 
         ${lead && html`<p class="page-header__lead">${lead}</p>`}
         ${children}
         ${actions === true && html`<div class="button-row button-row--stack-sm">
-          <a class="button button--primary button--lg" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
-          <a class="button button--outline-inverse button--lg" href="${requestHref}">Request service</a>
+          <a class="button button--primary button--lg" href="${requestHref}">Request service</a>
+          <a class="button button--outline-inverse button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
         </div>`}
         ${typeof actions === 'string' && actions}
       </div>
-      ${media && html`<div class="page-header__media page-header__media--mark">${media}</div>`}
-      ${image && html`<div class="page-header__media">${picture(image.key, { alt: image.alt, eager: true, priority: true, sizes: '(min-width: 60em) 45vw, 100vw' })}</div>`}
+      ${media && html`<div class="page-header__mark">${media}</div>`}
     </div>
-    ${facts && html`<dl class="header-facts">
-      ${facts.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}
-    </dl>`}
   </div>
+  ${facts && html`<div class="page-header__facts">
+    <div class="container">${factList(facts)}</div>
+  </div>`}
 </section>`;
+}
+
+/** Label/value pairs in ruled columns (hero, page headers). */
+export function factList(facts) {
+  return html`<dl class="facts" style="--facts:${Math.min(facts.length, 4)}">
+  ${facts.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}
+</dl>`;
 }
 
 export function breadcrumbs(crumbs) {
@@ -54,23 +66,16 @@ export function breadcrumbs(crumbs) {
 }
 
 /* ------------------------------------------------------------
-   CREDENTIALS STRIP
+   CREDENTIALS
+   The four facts a customer checks before calling. Set along
+   the foot of the home hero.
    ------------------------------------------------------------ */
-export function credentials() {
-  const items = [
-    ['Texas license', site.license.short],
-    ['Coverage', 'Licensed, bonded & insured'],
-    ['Estimates', 'Written, before work starts'],
-    ['Emergency line', 'Answered 24/7'],
-  ];
-  return html`<section class="credentials" aria-label="Credentials">
-  <div class="container">
-    <dl class="credentials__list">
-      ${items.map(([label, value]) => html`<div class="credentials__item"><dt>${label}</dt><dd>${value}</dd></div>`)}
-    </dl>
-  </div>
-</section>`;
-}
+export const credentialFacts = [
+  ['Texas license', html`<a href="${site.license.verifyUrl}" target="_blank" rel="noopener noreferrer">${site.license.short}<span class="visually-hidden"> (verify with TDLR, opens in a new tab)</span></a>`],
+  ['Coverage', 'Licensed, bonded and insured'],
+  ['Estimates', 'In writing, before work starts'],
+  ['Emergency line', 'Answered 24 hours a day'],
+];
 
 /* ------------------------------------------------------------
    PROCESS
@@ -107,9 +112,6 @@ export function faqSection({ id = 'faq', heading = 'Questions we get asked', int
 }
 
 /* ------------------------------------------------------------
-   EMERGENCY PANEL
-   ------------------------------------------------------------ */
-/* ------------------------------------------------------------
    "How do estimates work?"
    One answer, used by the home page and every town page, so the
    estimate wording can't drift from the free estimate policy.
@@ -119,32 +121,23 @@ export const estimateFaq = {
   a: `For standard electrical work, a complimentary estimate may be available: a technician looks at the job in person and gives you a written price before anything starts, with no obligation. We don’t quote over the phone, because an accurate number needs someone to see the job. Pricing for an insurance claim, a property sale, a failed inspection or another third party needs a paid professional evaluation instead. <a href="${site.estimatePolicyHref}">Our free estimate policy</a> explains the difference.`,
 };
 
-export const hazards = [
-  'Sparks or arcing from an outlet, switch or panel',
-  'A burning or hot-plastic smell',
-  'An outlet, switch or panel that’s hot to the touch',
-  'Power out to part of the house',
-  'A breaker that trips every time it’s reset',
-  'Storm or tree damage to the wiring on your house',
-];
-
-/* An open section, set like the rest of the site: heading and one
-   action on the left, the list on the right. Red is used once, on
-   the call button and the rule above the list; nothing is boxed. */
-export function emergencyPanel({ id, alt = false } = {}) {
-  return html`<section class="section emergency${alt ? ' section--alt' : ''}"${id ? ` id="${id}"` : ''} aria-labelledby="emergency-title">
-  <div class="container split">
-    <div class="emergency__intro">
-      <h2 id="emergency-title">Electrical emergency?</h2>
-      <p class="section-intro">Call right away if you have any of these. The line is answered 24 hours a day. If there’s smoke or fire, get out and call 911 first.</p>
-      <div class="button-row button-row--stack-sm">
-        <a class="button button--emergency button--lg" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
-      </div>
-      <p class="emergency__more"><a class="link-arrow" href="/services/emergency#wait-title">What to do while you wait ${icon('arrow')}</a></p>
+/* ------------------------------------------------------------
+   EMERGENCY STRIP
+   ------------------------------------------------------------ */
+/* A single band, not a section of its own: what counts as an
+   emergency, the call button, and a link to the full page. Red is
+   used once, on the button. */
+export function emergencyStrip({ id } = {}) {
+  return html`<section class="emergency-strip"${id ? ` id="${id}"` : ''} aria-labelledby="${id ?? 'emergency'}-title">
+  <div class="container emergency-strip__inner">
+    <div class="emergency-strip__body">
+      <h2 id="${id ?? 'emergency'}-title">Electrical emergency?</h2>
+      <p>Sparks, a burning smell, a hot outlet or panel, or power out to part of the building: call right away. The line is answered 24 hours a day. If there is smoke or fire, get everyone out and call 911 first.</p>
     </div>
-    <ul class="rule-list rule-list--columns rule-list--emergency">
-      ${hazards.map((h) => html`<li>${h}</li>`)}
-    </ul>
+    <div class="emergency-strip__actions">
+      <a class="button button--emergency button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
+      <a class="link-arrow" href="/services/emergency">Warning signs and what to do ${icon('arrow')}</a>
+    </div>
   </div>
 </section>`;
 }
@@ -153,13 +146,14 @@ export function emergencyPanel({ id, alt = false } = {}) {
    CTA BAND
    ------------------------------------------------------------ */
 export function ctaBand({ heading, body, emergency = false, email = false, requestHref = site.requestHref } = {}) {
-  // Reason on the left; the two ways to act on the right, as one
-  // button row, the same pair the hero and page headers use.
-  const second = emergency
+  // Reason on the left; the two ways to act on the right, the same
+  // pair as the page header. An emergency page offers the call only.
+  const call = html`<a class="button ${emergency ? 'button--emergency' : 'button--outline-inverse'} button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>`;
+  const first = emergency
     ? ''
     : email
-      ? html`<a class="button button--outline-inverse button--lg" href="mailto:${site.email}">${icon('mail')}Email us</a>`
-      : html`<a class="button button--outline-inverse button--lg" href="${requestHref}">Request service</a>`;
+      ? html`<a class="button button--primary button--lg" href="mailto:${site.email}">${icon('mail')}Email us</a>`
+      : html`<a class="button button--primary button--lg" href="${requestHref}">Request service</a>`;
   return html`<section class="cta-band surface-dark${emergency ? ' cta-band--emergency' : ''}" aria-labelledby="cta-title">
   <div class="container cta-band__inner">
     <div class="cta-band__body">
@@ -167,8 +161,8 @@ export function ctaBand({ heading, body, emergency = false, email = false, reque
       ${body && html`<p>${body}</p>`}
     </div>
     <div class="button-row button-row--stack-sm cta-band__actions">
-      <a class="button ${emergency ? 'button--emergency' : 'button--primary'} button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
-      ${second}
+      ${first}
+      ${call}
     </div>
   </div>
 </section>`;

@@ -38,6 +38,12 @@ export const site = {
     verifyUrl: 'https://www.tdlr.texas.gov/LicenseSearch/',
   },
 
+  // TDLR's consumer notice, in the wording TDLR's electrician
+  // compliance guide gives for contractor invoices and contracts.
+  // The website carries it in the footer as well. Confirm the wording
+  // against the current rule (16 TAC Chapter 73) when it is reviewed.
+  tdlrNotice: 'Regulated by The Texas Department of Licensing and Regulation, P.O. Box 12157, Austin, Texas 78711, 1-800-803-9202, 512-463-6599; website: <a href="https://www.tdlr.texas.gov/complaints" target="_blank" rel="noopener noreferrer">www.tdlr.texas.gov/complaints</a>.',
+
   hours: {
     days: 'Monday to Saturday',
     time: '8am to 6pm',

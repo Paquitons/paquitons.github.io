@@ -13,7 +13,7 @@ export function serviceAreaIndexPage() {
   const main = html`
 ${pageHeader({
     crumbs,
-    title: 'Service area',
+    title: 'Electrical contractor serving Greater Houston',
     lead: `Residential and commercial electrical work across Greater Houston, in ${site.counties}.`,
   })}
 
@@ -32,7 +32,7 @@ ${pageHeader({
 
 <section class="section section--alt" aria-labelledby="regions-title">
   <div class="container">
-    <header class="section-head section-head--split">
+    <header class="section-head">
       <h2 id="regions-title">Towns by region</h2>
       <p class="section-head__aside">We serve homes and businesses in all of these, and everywhere between them. Don’t see yours? Call <a class="tnum" href="${site.phoneHref}">${site.phone}</a> and ask.</p>
     </header>

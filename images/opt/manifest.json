@@ -1,23 +1,27 @@
 {
   "panel-test-hands": {
     "fallback": "/images/opt/panel-test-hands.jpg",
-    "width": 720,
-    "height": 1000,
+    "width": 1013,
+    "height": 1407,
     "webp": [
       {
         "w": 480,
         "src": "/images/opt/panel-test-hands-480.webp"
       },
       {
-        "w": 720,
-        "src": "/images/opt/panel-test-hands-720.webp"
+        "w": 800,
+        "src": "/images/opt/panel-test-hands-800.webp"
+      },
+      {
+        "w": 1013,
+        "src": "/images/opt/panel-test-hands-1013.webp"
       }
     ]
   },
   "service-area-map": {
     "fallback": "/images/ServiceArea.jpg",
-    "width": 1400,
-    "height": 1400,
+    "width": 2078,
+    "height": 2078,
     "webp": [
       {
         "w": 480,
@@ -30,13 +34,17 @@
       {
         "w": 1200,
         "src": "/images/opt/service-area-map-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/service-area-map-1600.webp"
       }
     ]
   },
   "panelboards-pair": {
     "fallback": "/images/services/panels/panel-wiring-detail.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1747,
+    "height": 983,
     "webp": [
       {
         "w": 480,
@@ -47,15 +55,19 @@
         "src": "/images/opt/panelboards-pair-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/panelboards-pair-900.webp"
+        "w": 1200,
+        "src": "/images/opt/panelboards-pair-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/panelboards-pair-1600.webp"
       }
     ]
   },
   "service-disconnect": {
     "fallback": "/images/services/panels/panel-breaker-install.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1661,
+    "height": 934,
     "webp": [
       {
         "w": 480,
@@ -66,15 +78,19 @@
         "src": "/images/opt/service-disconnect-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/service-disconnect-900.webp"
+        "w": 1200,
+        "src": "/images/opt/service-disconnect-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/service-disconnect-1600.webp"
       }
     ]
   },
   "service-metal-building": {
     "fallback": "/images/services/panels/service-upgrade-complete.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1459,
+    "height": 821,
     "webp": [
       {
         "w": 480,
@@ -85,15 +101,19 @@
         "src": "/images/opt/service-metal-building-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/service-metal-building-900.webp"
+        "w": 1200,
+        "src": "/images/opt/service-metal-building-1200.webp"
+      },
+      {
+        "w": 1459,
+        "src": "/images/opt/service-metal-building-1459.webp"
       }
     ]
   },
   "service-rack": {
     "fallback": "/images/services/panels/Untitled2.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1519,
+    "height": 854,
     "webp": [
       {
         "w": 480,
@@ -104,15 +124,19 @@
         "src": "/images/opt/service-rack-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/service-rack-900.webp"
+        "w": 1200,
+        "src": "/images/opt/service-rack-1200.webp"
+      },
+      {
+        "w": 1519,
+        "src": "/images/opt/service-rack-1519.webp"
       }
     ]
   },
   "service-rack-meter": {
     "fallback": "/images/services/panels/IronImage1.jpg",
-    "width": 900,
-    "height": 507,
+    "width": 1693,
+    "height": 953,
     "webp": [
       {
         "w": 480,
@@ -123,15 +147,19 @@
         "src": "/images/opt/service-rack-meter-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/service-rack-meter-900.webp"
+        "w": 1200,
+        "src": "/images/opt/service-rack-meter-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/service-rack-meter-1600.webp"
       }
     ]
   },
   "service-stucco-wall": {
     "fallback": "/images/services/panels/Untitled-1.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1729,
+    "height": 973,
     "webp": [
       {
         "w": 480,
@@ -142,8 +170,12 @@
         "src": "/images/opt/service-stucco-wall-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/service-stucco-wall-900.webp"
+        "w": 1200,
+        "src": "/images/opt/service-stucco-wall-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/service-stucco-wall-1600.webp"
       }
     ]
   },
@@ -163,13 +195,17 @@
       {
         "w": 1200,
         "src": "/images/opt/generator-brick-home-1200.webp"
+      },
+      {
+        "w": 1284,
+        "src": "/images/opt/generator-brick-home-1284.webp"
       }
     ]
   },
   "generator-side-yard": {
     "fallback": "/images/services/backup/Untitled-2.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1667,
+    "height": 938,
     "webp": [
       {
         "w": 480,
@@ -180,15 +216,19 @@
         "src": "/images/opt/generator-side-yard-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/generator-side-yard-900.webp"
+        "w": 1200,
+        "src": "/images/opt/generator-side-yard-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/generator-side-yard-1600.webp"
       }
     ]
   },
   "generator-setting": {
     "fallback": "/images/services/backup/generator-outdoor-install.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 2240,
+    "height": 1260,
     "webp": [
       {
         "w": 480,
@@ -199,15 +239,19 @@
         "src": "/images/opt/generator-setting-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/generator-setting-900.webp"
+        "w": 1200,
+        "src": "/images/opt/generator-setting-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/generator-setting-1600.webp"
       }
     ]
   },
   "generator-cummins": {
     "fallback": "/images/services/backup/IronImage-4.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 2049,
+    "height": 1153,
     "webp": [
       {
         "w": 480,
@@ -218,15 +262,19 @@
         "src": "/images/opt/generator-cummins-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/generator-cummins-900.webp"
+        "w": 1200,
+        "src": "/images/opt/generator-cummins-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/generator-cummins-1600.webp"
       }
     ]
   },
   "transfer-switch": {
     "fallback": "/images/services/backup/IronImage-5.jpg",
-    "width": 900,
-    "height": 507,
+    "width": 2214,
+    "height": 1246,
     "webp": [
       {
         "w": 480,
@@ -237,30 +285,42 @@
         "src": "/images/opt/transfer-switch-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/transfer-switch-900.webp"
+        "w": 1200,
+        "src": "/images/opt/transfer-switch-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/transfer-switch-1600.webp"
       }
     ]
   },
   "foyer-crystal-chandelier": {
     "fallback": "/images/services/lighting/Untitled-2.jpg",
-    "width": 675,
-    "height": 900,
+    "width": 1303,
+    "height": 1738,
     "webp": [
       {
         "w": 480,
         "src": "/images/opt/foyer-crystal-chandelier-480.webp"
       },
       {
-        "w": 675,
-        "src": "/images/opt/foyer-crystal-chandelier-675.webp"
+        "w": 800,
+        "src": "/images/opt/foyer-crystal-chandelier-800.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/opt/foyer-crystal-chandelier-1200.webp"
+      },
+      {
+        "w": 1303,
+        "src": "/images/opt/foyer-crystal-chandelier-1303.webp"
       }
     ]
   },
   "led-ceiling-fixture": {
     "fallback": "/images/services/lighting/Untitled-3.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1991,
+    "height": 1120,
     "webp": [
       {
         "w": 480,
@@ -271,60 +331,84 @@
         "src": "/images/opt/led-ceiling-fixture-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/led-ceiling-fixture-900.webp"
+        "w": 1200,
+        "src": "/images/opt/led-ceiling-fixture-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/led-ceiling-fixture-1600.webp"
       }
     ]
   },
   "foyer-chandelier": {
     "fallback": "/images/services/lighting/Untitled-4.jpg",
-    "width": 627,
-    "height": 900,
+    "width": 861,
+    "height": 1235,
     "webp": [
       {
         "w": 480,
         "src": "/images/opt/foyer-chandelier-480.webp"
       },
       {
-        "w": 627,
-        "src": "/images/opt/foyer-chandelier-627.webp"
+        "w": 800,
+        "src": "/images/opt/foyer-chandelier-800.webp"
+      },
+      {
+        "w": 861,
+        "src": "/images/opt/foyer-chandelier-861.webp"
       }
     ]
   },
   "stairwell-chandelier": {
     "fallback": "/images/services/lighting/Untitled-5.jpg",
-    "width": 675,
-    "height": 900,
+    "width": 1525,
+    "height": 2034,
     "webp": [
       {
         "w": 480,
         "src": "/images/opt/stairwell-chandelier-480.webp"
       },
       {
-        "w": 675,
-        "src": "/images/opt/stairwell-chandelier-675.webp"
+        "w": 800,
+        "src": "/images/opt/stairwell-chandelier-800.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/opt/stairwell-chandelier-1200.webp"
+      },
+      {
+        "w": 1525,
+        "src": "/images/opt/stairwell-chandelier-1525.webp"
       }
     ]
   },
   "dining-pendant": {
     "fallback": "/images/services/lighting/Untitled-6.jpg",
-    "width": 675,
-    "height": 900,
+    "width": 1508,
+    "height": 2010,
     "webp": [
       {
         "w": 480,
         "src": "/images/opt/dining-pendant-480.webp"
       },
       {
-        "w": 675,
-        "src": "/images/opt/dining-pendant-675.webp"
+        "w": 800,
+        "src": "/images/opt/dining-pendant-800.webp"
+      },
+      {
+        "w": 1200,
+        "src": "/images/opt/dining-pendant-1200.webp"
+      },
+      {
+        "w": 1508,
+        "src": "/images/opt/dining-pendant-1508.webp"
       }
     ]
   },
   "linear-crystal-chandelier": {
     "fallback": "/images/services/lighting/Untitled-7.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 1779,
+    "height": 1001,
     "webp": [
       {
         "w": 480,
@@ -335,15 +419,19 @@
         "src": "/images/opt/linear-crystal-chandelier-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/linear-crystal-chandelier-900.webp"
+        "w": 1200,
+        "src": "/images/opt/linear-crystal-chandelier-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/linear-crystal-chandelier-1600.webp"
       }
     ]
   },
   "ring-chandelier": {
     "fallback": "/images/services/lighting/Untitled-8.jpg",
-    "width": 900,
-    "height": 506,
+    "width": 2093,
+    "height": 1177,
     "webp": [
       {
         "w": 480,
@@ -354,8 +442,12 @@
         "src": "/images/opt/ring-chandelier-800.webp"
       },
       {
-        "w": 900,
-        "src": "/images/opt/ring-chandelier-900.webp"
+        "w": 1200,
+        "src": "/images/opt/ring-chandelier-1200.webp"
+      },
+      {
+        "w": 1600,
+        "src": "/images/opt/ring-chandelier-1600.webp"
       }
     ]
   }

@@ -1,106 +1,110 @@
 {
   "/": {
-    "hash": "7840bcb0fad6d4a7",
-    "date": "2026-11-22"
+    "hash": "d4a014781a655cd5",
+    "date": "2026-12-09"
   },
   "/services/": {
-    "hash": "5b82931a9b3b46cd",
-    "date": "2026-11-22"
+    "hash": "9df665c092b7d6bd",
+    "date": "2026-12-09"
   },
   "/services/electrical-repairs": {
-    "hash": "033aba80b2d674df",
-    "date": "2026-11-22"
+    "hash": "4ff58110d2d10271",
+    "date": "2026-12-09"
   },
   "/services/panel-upgrades": {
-    "hash": "a19527be87be5204",
-    "date": "2026-11-22"
+    "hash": "360be2b2ff87e299",
+    "date": "2026-12-09"
   },
   "/services/rewiring": {
-    "hash": "0ba275b9a4fe49c2",
-    "date": "2026-11-22"
+    "hash": "1dc11eddd038aaa2",
+    "date": "2026-12-09"
   },
   "/services/ev-chargers": {
-    "hash": "294f0d9697124b04",
-    "date": "2026-11-22"
+    "hash": "23eeb591ba010765",
+    "date": "2026-12-09"
   },
   "/services/lighting": {
-    "hash": "e5e11513e2e33c50",
-    "date": "2026-11-22"
+    "hash": "7a725a307b883929",
+    "date": "2026-12-09"
   },
   "/services/generators": {
-    "hash": "8343cae6355ebead",
-    "date": "2026-11-22"
+    "hash": "aa90c63a3585e6b9",
+    "date": "2026-12-09"
   },
   "/services/surge-protection": {
-    "hash": "92535b25b13cc0f3",
-    "date": "2026-11-22"
+    "hash": "61018a1d5e24f329",
+    "date": "2026-12-09"
   },
   "/services/storm-damage": {
-    "hash": "90b750fcc683ce03",
-    "date": "2026-11-22"
+    "hash": "d79292d9eaa9b866",
+    "date": "2026-12-09"
   },
   "/services/installations": {
-    "hash": "165f4d8dfc80b604",
-    "date": "2026-11-22"
+    "hash": "bbcdbf0f02b36140",
+    "date": "2026-12-09"
   },
   "/services/inspections": {
-    "hash": "a362e60877cc6c4d",
-    "date": "2026-11-22"
+    "hash": "f773c5b193f28d41",
+    "date": "2026-12-09"
   },
   "/services/commercial": {
-    "hash": "d306937edf11585b",
-    "date": "2026-11-22"
+    "hash": "4d7410320fac3182",
+    "date": "2026-12-09"
   },
   "/services/emergency": {
-    "hash": "151716d19c8d1b87",
-    "date": "2026-11-22"
+    "hash": "040e9a86c8f25b45",
+    "date": "2026-12-09"
   },
   "/service-area/": {
-    "hash": "ac553cf4fcb3833a",
-    "date": "2026-11-22"
+    "hash": "edb62a2849326a03",
+    "date": "2026-12-09"
   },
   "/service-area/spring": {
-    "hash": "7588da11f85fb699",
-    "date": "2026-11-22"
+    "hash": "7b2d9074180f9e15",
+    "date": "2026-12-09"
   },
   "/service-area/the-woodlands": {
-    "hash": "f9b1cfbe648bfe1f",
-    "date": "2026-11-22"
+    "hash": "c71b1f3d69811eeb",
+    "date": "2026-12-09"
   },
   "/service-area/conroe": {
-    "hash": "49e79ca096c729e8",
-    "date": "2026-11-22"
+    "hash": "4ff93c87a8ece312",
+    "date": "2026-12-09"
   },
   "/service-area/cypress": {
-    "hash": "69f9a556e48f3819",
-    "date": "2026-11-22"
+    "hash": "3984bdbee1addf9d",
+    "date": "2026-12-09"
   },
   "/service-area/katy": {
-    "hash": "83b1a3482650910d",
-    "date": "2026-11-22"
+    "hash": "5703975ef72d6c31",
+    "date": "2026-12-09"
   },
   "/service-area/humble": {
-    "hash": "dc38ee6b686cf961",
-    "date": "2026-11-22"
+    "hash": "f4ea70c33d51587f",
+    "date": "2026-12-09"
   },
   "/service-area/tomball": {
-    "hash": "02a3ef5f6efd80af",
-    "date": "2026-11-22"
+    "hash": "cc2e18dae0f94c72",
+    "date": "2026-12-09"
   },
   "/about": {
-    "hash": "04558f3d54e7b956",
-    "date": "2026-11-22"
+    "hash": "4b0aeb8f14acf15e",
+    "date": "2026-12-09"
   },
   "/contact": {
-    "hash": "2e3f7d36869d8db5",
-    "date": "2026-11-22"
+    "hash": "668493146778d9be",
+    "date": "2026-12-09"
   },
   "/reviews": {
-    "hash": "1f590f77c36d8bcf",
-    "date": "2026-11-22"
+    "hash": "28debc788588ca85",
+    "date": "2026-12-09"
   },
   "/privacy": {
-    "hash": "52d1da72737f224b",
-    "date": "2026-11-22"
+    "hash": "3cafe62651c575f2",
+    "date": "2026-12-09"
+  },
+  "/terms": {
+    "hash": "94facf5cd43683ad",
+    "date": "2026-12-09"
   }
 }

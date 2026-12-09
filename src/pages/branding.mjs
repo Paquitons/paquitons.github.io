@@ -44,7 +44,7 @@ const SECTIONS = [
   ['ui', 'Website UI'],
   ['photography', 'Photography'],
   ['print', 'Business card'],
-  ['open', 'Open items'],
+  ['open', 'Decisions and open items'],
   ['downloads', 'Downloads'],
 ];
 
@@ -146,10 +146,12 @@ const BRAND_COLORS = [
 ];
 
 const WEB_COLORS = [
-  { name: 'Night Navy', hex: '#060E1A', token: '--navy-950', ink: '#fff', where: 'Header, footer, dark sections, emails.' },
-  { name: 'Website Gold', hex: '#E8A020', token: '--gold-500', ink: '#060E1A', where: 'Primary buttons, accents, focus rings.' },
-  { name: 'Gold text', hex: '#8A5B0D', token: '--gold-700', ink: '#fff', where: 'Gold used as text on light backgrounds.' },
-  { name: 'Ink', hex: '#121A26', token: '--ink-900', ink: '#fff', where: 'Body text and headings.' },
+  { name: 'Night Navy', hex: '#060E1A', token: '--navy-900', ink: '#fff', where: 'The brand navy: header, hero, page headers, dark sections, link text and heavy rules on light backgrounds.' },
+  { name: 'Deep Navy', hex: '#04090F', token: '--navy-950', ink: '#fff', where: 'A darker shade of Night Navy: utility bar, footer, fact rows.' },
+  { name: 'Raised Navy', hex: '#0E1A2C', token: '--navy-800', ink: '#fff', where: 'A lighter shade of Night Navy: the closing band above the footer.' },
+  { name: 'Website Gold', hex: '#E8A020', token: '--gold-400', ink: '#060E1A', where: 'Primary buttons, link underlines, focus rings.' },
+  { name: 'Gold text', hex: '#8A5B0D', token: '--gold-600', ink: '#fff', where: 'Gold used as text on light backgrounds, where it has to be.' },
+  { name: 'Ink', hex: '#121A26', token: '--ink-900', ink: '#fff', where: 'Headings and body text on light backgrounds.' },
   { name: 'Cream', hex: '#FAF8F5', token: '--cream-50', ink: '#121A26', where: 'Page background.', border: true },
   { name: 'Stone', hex: '#F2EFE9', token: '--stone-100', ink: '#121A26', where: 'Alternate section background.', border: true },
   { name: 'Emergency Red', hex: '#C62828', token: '--red-600', ink: '#fff', where: 'Emergency calls to action only.' },
@@ -340,8 +342,11 @@ ${pageHeader({
 
     <!-- 06 COLOR -->
     <section class="bg-section" id="color" aria-labelledby="color-title">
-      ${sectionHead('color', 'Two sets: the colors in the logo and print artwork, and the colors the website is built with. Sampled from the brand files and the site stylesheet.')}
-      <h3 class="bg-sub">Brand colors ${SOURCE}</h3>
+      ${sectionHead('color', 'The website palette is the brand standard. The logo and print artwork were set in slightly different colors, listed second, and are to be brought in line.')}
+      <h3 class="bg-sub">Brand colors ${WEBSITE}</h3>
+      <ul class="bg-swatches bg-swatches--web">${WEB_COLORS.map((c) => swatch(c, { web: true }))}</ul>
+      <p class="bg-note">Website Gold on Night Navy measures 8.7:1, well past WCAG AA. Darker and lighter navies are shades of Night Navy, never new hues.</p>
+      <h3 class="bg-sub">In the logo and print artwork today ${SOURCE}</h3>
       <ul class="bg-swatches">${BRAND_COLORS.map((c) => swatch(c))}</ul>
       <div class="bg-gradients">
         <div>
@@ -353,9 +358,7 @@ ${pageHeader({
           <p><strong>Silver gradient</strong> · #CBCBCB through #E5E5E5 to #FFFFFF, on IRON, the frame and ELECTRIC</p>
         </div>
       </div>
-      <h3 class="bg-sub">Website colors ${WEBSITE}</h3>
-      <ul class="bg-swatches bg-swatches--web">${WEB_COLORS.map((c) => swatch(c, { web: true }))}</ul>
-      <p class="bg-note">The website’s navy and gold are darker and warmer than the logo’s. See <a href="#open">Open items</a>.</p>
+      <p class="bg-note">The artwork’s navy (#19214C) is lighter and its gold (#EBC81A, #FFD200 on the card) yellower than the brand colors above. Use the logo files as supplied until they are recolored; see <a href="#open">Decisions and open items</a>. The silver stays.</p>
     </section>
 
     <!-- 07 TYPE -->
@@ -397,7 +400,7 @@ ${pageHeader({
           </div>
           <div class="bg-type__meta">
             <p class="bg-type__name">Archivo ${WEBSITE}</p>
-            <p>The website’s only typeface, self-hosted. Headings: weight 800, width 82%, all caps. Body: weight 400, 17px, line height 1.6. Labels and buttons: weight 700–750, caps, letter-spacing 0.05–0.1em.</p>
+            <p>The website’s only typeface, self-hosted. Headings: weight 700, width 88%, sentence case, letter-spacing −0.022em. Body: weight 400, 17px, line height 1.65. Buttons and links: weight 600, sentence case. Small data labels (fact rows, table headers, menu groups) are the only text set in caps: weight 700, width 80%, letter-spacing 0.14em, which echoes League Gothic and DIN Condensed in the logo and on the card.</p>
           </div>
         </article>
       </div>
@@ -418,10 +421,10 @@ ${pageHeader({
         </figure>
         <figure>
           <div class="bg-stage bg-stage--dark"><p class="site-footer__tagline bg-tagline-web">Wired right. <em>Done right.</em></p></div>
-          <figcaption><strong>Website</strong> · Archivo heavy italic, all caps, white then gold.</figcaption>
+          <figcaption><strong>Website</strong> · Archivo extra bold, condensed, upright, all caps, white then gold.</figcaption>
         </figure>
       </div>
-      <p>Always all caps, always both halves, in that order. When it is two-tone, the second half is the gold one.</p>
+      <p>Always all caps, always upright, always both halves, in that order. When it is two-tone, the second half is the gold one. It is a sign-off, set small and condensed; it is not used as a page headline.</p>
     </section>
 
     <!-- 09 UI -->
@@ -439,16 +442,16 @@ ${pageHeader({
         <a class="button button--outline-inverse" href="#ui">Request service</a>
       </div>
       <dl class="bg-specs bg-specs--grid">
-        <div><dt>Shape</dt><dd>4px corners, at least 48px tall</dd></div>
-        <div><dt>Label</dt><dd>Archivo 700, caps, 0.05em spacing</dd></div>
-        <div><dt>Primary</dt><dd>Website Gold, navy label. One per view.</dd></div>
+        <div><dt>Shape</dt><dd>2px corners, at least 48px tall</dd></div>
+        <div><dt>Label</dt><dd>Archivo 600, sentence case, no extra letter-spacing</dd></div>
+        <div><dt>Primary</dt><dd>Website Gold, Night Navy label. One per view.</dd></div>
         <div><dt>Emergency</dt><dd>Red. Emergency calls only.</dd></div>
       </dl>
 
       <h3 class="bg-sub">Links</h3>
       <div class="bg-ui-row">
         <a class="link-arrow" href="#ui">All services ${icon('arrow')}</a>
-        <p class="prose bg-ui-inline">Links in running text are <a href="#ui">underlined in gold text</a>.</p>
+        <p class="prose bg-ui-inline">Links in running text are <a href="#ui">navy, underlined in gold</a>.</p>
       </div>
 
       <h3 class="bg-sub">Icons</h3>
@@ -465,9 +468,10 @@ ${pageHeader({
           <li>Permit, inspection and utility coordination</li>
         </ul>
         <dl class="bg-specs bg-specs--stack">
-          <div><dt>List style</dt><dd>3px navy rule on top, 1px hairlines between rows. No bullets, checkmarks or icons.</dd></div>
-          <div><dt>Borders</dt><dd>1px #E5E0D7 on light, 14% white on dark. 4px radius at most.</dd></div>
+          <div><dt>List style</dt><dd>2px Night Navy rule on top (gold on dark), 1px hairlines between rows. No bullets, checkmarks or icons.</dd></div>
+          <div><dt>Borders</dt><dd>1px #E5E0D7 on light, 14% white on dark. Photographs are square-cornered; controls have 2px corners.</dd></div>
           <div><dt>Surfaces</dt><dd>Separated by rules and background changes, not shadows or boxed cards.</dd></div>
+          <div><dt>Headings</dt><dd>A section opens with its heading and at most one short line under it. No labels above headings, and no numbering unless the order matters.</dd></div>
         </dl>
       </div>
     </section>
@@ -520,11 +524,16 @@ ${pageHeader({
 
     <!-- 12 OPEN ITEMS -->
     <section class="bg-section" id="open" aria-labelledby="open-title">
-      ${sectionHead('open', 'Places where the brand files and the website disagree, or where something is missing. Each needs a decision rather than a guess.')}
+      ${sectionHead('open', 'Places where the brand files and the website disagreed, or where something is missing, and what was decided.')}
+      <h3 class="bg-sub">Resolved ${STANDARD}</h3>
       <ol class="bg-open">
-        <li><span><strong>Two golds, two navies.</strong> The logo uses Volt Gold #EBC81A and the card Print Gold #FFD200; the website uses a warmer #E8A020. The logo’s navy is #19214C; the website’s is a near-black #060E1A.</span></li>
-        <li><span><strong>Tagline style.</strong> The card and emails set it upright; the website sets it in italic.</span></li>
-        <li><span><strong>Phone number format.</strong> The card writes (832)-610-8081; the website and emails write (832) 610-8081.</span></li>
+        <li><span><strong>Two golds, two navies.</strong> The website’s Night Navy #060E1A and Website Gold #E8A020 are the brand colors. The logo uses Iron Volt Navy #19214C and Volt Gold #EBC81A, and the card Print Gold #FFD200; those don’t match the brand. Until the artwork is recolored, use the logo files as they are and never recolor them by hand.</span></li>
+        <li><span><strong>Tagline style.</strong> The card and emails set it upright; the website set it in italic. It is now upright everywhere.</span></li>
+        <li><span><strong>Phone number format.</strong> The standard is <strong>(832) 610-8081</strong>, as on the website and in emails. The card’s (832)-610-8081 should be corrected at the next print run.</span></li>
+      </ol>
+      <h3 class="bg-sub">Still open</h3>
+      <ol class="bg-open">
+        <li><span><strong>Logo and card colors.</strong> Recolor the logo artwork and the business card to Night Navy #060E1A and Website Gold #E8A020 (keeping the silver), ideally when the vector master below is made.</span></li>
         <li><span><strong>No vector logo.</strong> The brand folder has PNGs only. Large signs, vehicle graphics and embroidery need an SVG, AI or EPS master.</span></li>
         <li><span><strong>No print color values.</strong> There are no CMYK or Pantone values for printers; the business card was set in RGB.</span></li>
       </ol>

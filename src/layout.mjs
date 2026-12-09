@@ -95,16 +95,18 @@ ${(page.scripts ?? []).join('\n')}
 
 /* ------------------------------------------------------------
    UTILITY BAR
+   The license first: it is what a careful customer checks, and
+   TDLR expects it wherever the company advertises. Office hours
+   and the emergency line on the right. The phone number itself
+   lives in the header, one line below.
    ------------------------------------------------------------ */
 function utilityBar() {
-  // Facts only. The phone number lives in the header, one line below;
-  // repeating it here put the same number on screen twice.
-  return html`<aside class="utility-bar" aria-label="Hours and service area">
+  return html`<aside class="utility-bar" aria-label="License and hours">
   <div class="container utility-bar__inner">
-    <a class="utility-bar__emergency" href="${site.phoneHref}">Emergency service, 24 hours a day</a>
+    <p class="utility-bar__license"><span class="utility-bar__license-long">Licensed Texas electrical contractor</span><strong>${site.license.short}</strong></p>
     <ul class="utility-bar__facts">
-      <li>Office ${site.hours.short}</li>
-      <li>Serving Greater Houston</li>
+      <li class="utility-bar__hours">Office ${site.hours.short}</li>
+      <li><a class="utility-bar__emergency" href="/services/emergency">24/7 emergency line</a></li>
     </ul>
   </div>
 </aside>`;
@@ -134,22 +136,25 @@ function header(page) {
             ${icon('chevron')}<span class="visually-hidden">Show all services</span>
           </button>
           <div class="mega" id="services-menu">
-            <div>
-              <p class="mega__label">Home</p>
+            <div class="mega__group mega__group--wide">
+              <p class="mega__label">Residential</p>
               <ul class="mega__list">
                 ${residentialServices.filter((s) => s.group === 'residential').map(serviceLink)}
               </ul>
             </div>
-            <div>
-              <p class="mega__label">Business</p>
+            <div class="mega__group">
+              <p class="mega__label">Commercial</p>
               <ul class="mega__list">
                 ${serviceLink(commercialService)}
                 ${serviceLink(serviceBySlug.inspections)}
+                <li><a class="mega__link mega__link--all" href="/services/">All services</a></li>
               </ul>
             </div>
-            <div class="mega__foot">
-              <a class="mega__link" href="/services/${emergencyService.slug}">24/7 emergency service</a>
-              <a class="mega__link mega__link--all" href="/services/">All services</a>
+            <div class="mega__group mega__aside">
+              <p class="mega__label">Emergency</p>
+              <a class="mega__phone tnum" href="${site.phoneHref}">${icon('phone')}${site.phone}</a>
+              <p>Sparks, burning smells, hot panels and storm damage. The line is answered 24/7.</p>
+              <a class="mega__link mega__link--all" href="/services/${emergencyService.slug}">Emergency service</a>
             </div>
           </div>
         </li>
@@ -159,12 +164,12 @@ function header(page) {
         <li class="site-nav__item"><a class="site-nav__link" href="/contact"${current('contact')}>Contact</a></li>
       </ul>
       <div class="site-nav__actions">
-        <a class="button button--primary button--lg" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
-        <a class="button button--outline-inverse button--lg" href="${page.requestHref ?? site.requestHref}">Request service</a>
+        <a class="button button--primary button--lg" href="${page.requestHref ?? site.requestHref}">Request service</a>
+        <a class="button button--outline-inverse button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
       </div>
     </nav>
 
-    <a class="header-call" href="${site.phoneHref}" aria-label="Call ${site.phone}">
+    <a class="header-call" href="${site.phoneHref}" aria-label="Call or text ${site.phone}">
       ${icon('phone')}
       <span class="header-call__text">
         <span class="header-call__label">Call or text</span>
@@ -198,18 +203,24 @@ function footer() {
 
   return html`<footer class="site-footer">
   <div class="container">
-    <div class="site-footer__lead">
+    <div class="site-footer__top">
       <div class="site-footer__brand">
         <a href="/" aria-label="${site.name}, home">
           <picture><source type="image/webp" srcset="/images/opt/logo.webp"><img src="/images/IronVoltElectricFinal2.png" alt="${site.name}" width="440" height="143" loading="lazy"></picture>
         </a>
-        <p class="site-footer__tagline">Wired right. <em>Done right.</em></p>
+        <p class="site-footer__tagline">Wired right. <span>Done right.</span></p>
+        <p class="site-footer__about">Licensed residential and commercial electrical contractor serving Greater Houston, in ${site.counties}.</p>
+      </div>
+      <div class="footer-contact">
+        <p class="footer-contact__label">Call or text. Emergency line answered 24/7.</p>
+        <a class="footer-contact__phone tnum" href="${site.phoneHref}">${icon('phone')}${site.phone}</a>
+        <p class="footer-contact__meta"><a href="mailto:${site.email}">${site.email}</a> · Office ${site.hours.short}</p>
       </div>
     </div>
 
     <nav class="site-footer__nav" aria-label="Footer">
-      <div class="footer-col">
-        <h2 class="footer-col__title">Residential</h2>
+      <div class="footer-col footer-col--wide">
+        <h2 class="footer-col__title">Residential services</h2>
         <ul>${residentialServices.filter((s) => s.group === 'residential').map((s) => link(`/services/${s.slug}`, s.name))}</ul>
       </div>
       <div class="footer-col">
@@ -236,25 +247,23 @@ function footer() {
           ${link('/contact', 'Contact')}
           ${link(site.requestHref, 'Request service')}
           ${link(site.estimatePolicyHref, 'Free estimate policy')}
-          ${link('/branding', 'Brand guidelines')}
-          ${link('/privacy', 'Privacy policy')}
         </ul>
-      </div>
-      <div class="footer-col">
-        <h2 class="footer-col__title">Contact</h2>
-        <dl class="footer-facts">
-          <div><dt>Call or text</dt><dd><a class="tnum" href="${site.phoneHref}">${site.phone}</a></dd></div>
-          <div class="footer-facts__wide"><dt>Email</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-          <div><dt>Office</dt><dd>${site.hours.short}</dd></div>
-          <div><dt>Emergency line</dt><dd>Answered 24/7</dd></div>
-        </dl>
       </div>
     </nav>
 
-    <div class="site-footer__bottom">
-      <p>&copy; ${year} ${site.legalName}. ${site.license.full}.</p>
+    <div class="site-footer__legal">
+      <div>
+        <p><strong>&copy; ${year} ${site.legalName}.</strong> ${site.license.full} (${site.license.short}). <a href="${site.license.verifyUrl}" target="_blank" rel="noopener noreferrer">Verify with TDLR<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+        <p>${site.tdlrNotice}</p>
+        <ul class="legal-links">
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+          <li><a href="${site.estimatePolicyHref}">Free estimate policy</a></li>
+          <li><a href="/branding">Brand guidelines</a></li>
+        </ul>
+      </div>
       <ul class="social-links">
-        ${socials.map((s) => html`<li><a href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${site.name} on ${s.name}">${socialIcons[s.name]}</a></li>`)}
+        ${socials.map((s) => html`<li><a href="${s.href}" target="_blank" rel="noopener noreferrer" aria-label="${site.name} on ${s.name} (opens in a new tab)">${socialIcons[s.name]}</a></li>`)}
       </ul>
     </div>
   </div>
