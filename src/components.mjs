@@ -10,37 +10,50 @@ import { areas } from './data/areas.mjs';
 
 /* ------------------------------------------------------------
    PAGE HEADER
-   variant: 'plain' | 'media' | 'emergency' | 'compact'
+   Navy. Breadcrumbs, eyebrow, title, lead and the page's two
+   actions. With `image`, a job photo bleeds off the right edge
+   on wide screens (the same composition as the home hero); with
+   `media`, a brand mark sits in the right column; with `facts`,
+   a row of label/value pairs runs along the foot.
+   variant: 'compact' | 'emergency'
    ------------------------------------------------------------ */
-export function pageHeader({ crumbs, title, lead, actions = true, image, media, portrait = false, facts, variant, children = '', requestHref = site.requestHref }) {
-  const hasMedia = Boolean(image || media);
+export function pageHeader({ crumbs, eyebrow, title, lead, actions = true, image, media, portrait = false, facts, variant, children = '', requestHref = site.requestHref }) {
   const classes = ['page-header', 'surface-dark'];
-  if (hasMedia) classes.push('page-header--media');
+  if (image) classes.push('page-header--media');
+  if (media) classes.push('page-header--mark');
   if (portrait) classes.push('page-header--portrait');
   if (variant) classes.push(`page-header--${variant}`);
 
   return html`<section class="${classes.join(' ')}" aria-labelledby="page-title">
-  <div class="container">
+  ${image && html`<div class="page-header__photo">${picture(image.key, { alt: image.alt, eager: true, priority: true, sizes: '(min-width: 60em) 42vw, 100vw' })}</div>`}
+  <div class="container page-header__inner">
     ${crumbs && breadcrumbs(crumbs)}
     <div class="page-header__grid">
       <div class="page-header__content">
+        ${eyebrow && html`<p class="eyebrow${variant === 'emergency' ? ' eyebrow--emergency' : ''}">${eyebrow}</p>`}
         <h1 id="page-title">${title}</h1>
         ${lead && html`<p class="page-header__lead">${lead}</p>`}
         ${children}
         ${actions === true && html`<div class="button-row button-row--stack-sm">
-          <a class="button button--primary button--lg" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
-          <a class="button button--outline-inverse button--lg" href="${requestHref}">Request service</a>
+          <a class="button button--primary button--lg" href="${requestHref}">Request service</a>
+          <a class="button button--outline-inverse button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
         </div>`}
         ${typeof actions === 'string' && actions}
       </div>
-      ${media && html`<div class="page-header__media page-header__media--mark">${media}</div>`}
-      ${image && html`<div class="page-header__media">${picture(image.key, { alt: image.alt, eager: true, priority: true, sizes: '(min-width: 60em) 45vw, 100vw' })}</div>`}
+      ${media && html`<div class="page-header__mark">${media}</div>`}
     </div>
-    ${facts && html`<dl class="header-facts">
-      ${facts.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}
-    </dl>`}
   </div>
+  ${facts && html`<div class="page-header__facts">
+    <div class="container">${factList(facts)}</div>
+  </div>`}
 </section>`;
+}
+
+/** Label/value pairs in ruled columns (hero, page headers). */
+export function factList(facts) {
+  return html`<dl class="facts" style="--facts:${Math.min(facts.length, 4)}">
+  ${facts.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}
+</dl>`;
 }
 
 export function breadcrumbs(crumbs) {
@@ -54,23 +67,16 @@ export function breadcrumbs(crumbs) {
 }
 
 /* ------------------------------------------------------------
-   CREDENTIALS STRIP
+   CREDENTIALS
+   The four facts a customer checks before calling. Set along
+   the foot of the home hero.
    ------------------------------------------------------------ */
-export function credentials() {
-  const items = [
-    ['Texas license', site.license.short],
-    ['Coverage', 'Licensed, bonded & insured'],
-    ['Estimates', 'Written, before work starts'],
-    ['Emergency line', 'Answered 24/7'],
-  ];
-  return html`<section class="credentials" aria-label="Credentials">
-  <div class="container">
-    <dl class="credentials__list">
-      ${items.map(([label, value]) => html`<div class="credentials__item"><dt>${label}</dt><dd>${value}</dd></div>`)}
-    </dl>
-  </div>
-</section>`;
-}
+export const credentialFacts = [
+  ['Texas license', html`<a href="${site.license.verifyUrl}" target="_blank" rel="noopener noreferrer">${site.license.short}<span class="visually-hidden"> (verify with TDLR, opens in a new tab)</span></a>`],
+  ['Coverage', 'Licensed, bonded and insured'],
+  ['Estimates', 'In writing, before work starts'],
+  ['Emergency line', 'Answered 24 hours a day'],
+];
 
 /* ------------------------------------------------------------
    PROCESS
@@ -94,10 +100,11 @@ export function faqList(items, name = 'faq') {
 </div>`;
 }
 
-export function faqSection({ id = 'faq', heading = 'Questions we get asked', intro, items, alt = true }) {
+export function faqSection({ id = 'faq', heading = 'Questions we get asked', intro, items, alt = true, eyebrow = 'FAQ' }) {
   return html`<section class="section${alt ? ' section--alt' : ''}" id="${id}" aria-labelledby="${id}-title">
   <div class="container faq-layout">
     <header class="faq-layout__head">
+      ${eyebrow && html`<p class="eyebrow">${eyebrow}</p>`}
       <h2 id="${id}-title">${heading}</h2>
       ${intro && html`<p class="note">${intro}</p>`}
     </header>
@@ -135,8 +142,9 @@ export function emergencyPanel({ id, alt = false } = {}) {
   return html`<section class="section emergency${alt ? ' section--alt' : ''}"${id ? ` id="${id}"` : ''} aria-labelledby="emergency-title">
   <div class="container split">
     <div class="emergency__intro">
+      <p class="eyebrow eyebrow--emergency">24/7 emergency line</p>
       <h2 id="emergency-title">Electrical emergency?</h2>
-      <p class="section-intro">Call right away if you have any of these. The line is answered 24 hours a day. If there’s smoke or fire, get out and call 911 first.</p>
+      <p class="section-intro">Call right away if you notice any of these. The line is answered 24 hours a day. If there is smoke or fire, get everyone out and call 911 first.</p>
       <div class="button-row button-row--stack-sm">
         <a class="button button--emergency button--lg" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
       </div>
@@ -153,13 +161,14 @@ export function emergencyPanel({ id, alt = false } = {}) {
    CTA BAND
    ------------------------------------------------------------ */
 export function ctaBand({ heading, body, emergency = false, email = false, requestHref = site.requestHref } = {}) {
-  // Reason on the left; the two ways to act on the right, as one
-  // button row, the same pair the hero and page headers use.
-  const second = emergency
+  // Reason on the left; the two ways to act on the right, the same
+  // pair as the page header. An emergency page offers the call only.
+  const call = html`<a class="button ${emergency ? 'button--emergency' : 'button--outline-inverse'} button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>`;
+  const first = emergency
     ? ''
     : email
-      ? html`<a class="button button--outline-inverse button--lg" href="mailto:${site.email}">${icon('mail')}Email us</a>`
-      : html`<a class="button button--outline-inverse button--lg" href="${requestHref}">Request service</a>`;
+      ? html`<a class="button button--primary button--lg" href="mailto:${site.email}">${icon('mail')}Email us</a>`
+      : html`<a class="button button--primary button--lg" href="${requestHref}">Request service</a>`;
   return html`<section class="cta-band surface-dark${emergency ? ' cta-band--emergency' : ''}" aria-labelledby="cta-title">
   <div class="container cta-band__inner">
     <div class="cta-band__body">
@@ -167,8 +176,8 @@ export function ctaBand({ heading, body, emergency = false, email = false, reque
       ${body && html`<p>${body}</p>`}
     </div>
     <div class="button-row button-row--stack-sm cta-band__actions">
-      <a class="button ${emergency ? 'button--emergency' : 'button--primary'} button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
-      ${second}
+      ${first}
+      ${call}
     </div>
   </div>
 </section>`;

@@ -107,7 +107,7 @@ export const services = [
     serviceType: 'Electrical panel replacement and upgrade',
     summary: 'Service upgrades from 100A to 200A, panel replacement and breaker work.',
     meta: {
-      title: 'Electrical Panel Replacement & Upgrade, Greater Houston | Iron Volt Electric',
+      title: 'Panel Upgrades & Replacement, Greater Houston | Iron Volt Electric',
       description: 'Electrical panel replacement and 100A to 200A upgrades in Greater Houston, permitted and inspected. Load calculation first, and a straight answer. TECL #41098.',
     },
     hero: {

@@ -16,6 +16,7 @@ export function reviewsPage() {
   const main = html`
 ${pageHeader({
     crumbs,
+    eyebrow: 'Reviews',
     title: 'Customer reviews',
     lead: 'Reviews left by customers on our Google Business Profile. If we’ve done work for you, we’d be grateful for yours.',
     actions: html`<div class="button-row button-row--stack-sm">
@@ -62,6 +63,7 @@ export function privacyPage() {
 ${pageHeader({
     crumbs,
     title: 'Privacy policy',
+    eyebrow: 'Legal',
     lead: 'What we collect, what we do with it, and what we never do with it.',
     actions: false,
     variant: 'compact',
@@ -69,8 +71,8 @@ ${pageHeader({
 
 <section class="section">
   <div class="container">
-    <div class="prose">
-      <p class="note"><strong>Last updated:</strong> March 14, 2026</p>
+    <div class="prose prose--legal">
+      <p class="note"><strong>Last updated:</strong> December 9, 2026</p>
 
       <p>${site.legalName} (“we,” “us,” or “our”) respects your privacy. This Privacy Policy explains what information we collect when you visit <a href="${site.url}">ironvoltelectric.com</a> or contact us, how we use it, and the steps we take to protect it.</p>
 
@@ -107,16 +109,23 @@ ${pageHeader({
       </ul>
 
       <h2>Cookies and analytics</h2>
-      <p>Our website may use basic cookies and third-party tools (such as Google Analytics) to understand how visitors use our site. This data is anonymous and helps us improve the website experience. These tools may collect:</p>
+      <p>Our website does not currently use analytics or advertising tools of its own. If we add basic analytics in the future (such as Google Analytics) to understand how visitors use the site, they may collect:</p>
       <ul>
         <li>Pages visited and time spent on site</li>
         <li>Browser type and device information</li>
         <li>General geographic location (city-level, not your address)</li>
       </ul>
-      <p>You can disable cookies in your browser settings at any time.</p>
+      <p>We will update this policy if we do. You can disable cookies in your browser settings at any time.</p>
 
-      <h2>Third-party widgets</h2>
-      <p>Our website may embed third-party widgets (such as Google Reviews or social media buttons) that are governed by their own privacy policies. We recommend reviewing the privacy policies of those services directly.</p>
+      <h2>Third-party services on this website</h2>
+      <p>Some parts of the website are provided by other companies, which may set their own cookies and are governed by their own privacy policies:</p>
+      <ul>
+        <li><strong>Google reCAPTCHA</strong> on the service request form, to block spam. It loads when you start filling in the form. Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">privacy policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">terms</a> apply.</li>
+        <li><strong>Common Ninja</strong>, which displays our Google reviews on the home and reviews pages.</li>
+        <li><strong>Rosie</strong>, the chat assistant that can answer questions and take messages.</li>
+        <li>Links to our profiles on Google, Facebook, Instagram, Yelp, Nextdoor and Threads, which take you to those sites.</li>
+      </ul>
+      <p>Requests you send through our form are delivered to our own booking system, not to these services.</p>
 
       <h2>Data security</h2>
       <p>We take reasonable measures to protect your information from unauthorized access, loss, or misuse. Our website uses HTTPS encryption, and form submissions are transmitted securely to our systems. However, no method of internet transmission is 100% secure, and we cannot guarantee absolute security.</p>
@@ -155,6 +164,81 @@ ${pageHeader({
     path: '/privacy',
     title: 'Privacy Policy | Iron Volt Electric',
     description: 'Privacy policy for Iron Volt Electric LLC: what information we collect, how we use it, and how we protect it.',
+    schema: [breadcrumbSchema(crumbs)],
+    main,
+  };
+}
+
+/* ------------------------------------------------------------
+   TERMS OF USE  /terms
+   Plain terms for using the website. They describe how the site
+   relates to the written estimate and agreement for a job; they
+   make no promise about the work itself. Have the owner (and,
+   ideally, an attorney) review before relying on them.
+   ------------------------------------------------------------ */
+export function termsPage() {
+  const crumbs = [{ name: 'Home', href: '/' }, { name: 'Terms of use' }];
+  const main = html`
+${pageHeader({
+    crumbs,
+    eyebrow: 'Legal',
+    title: 'Terms of use',
+    lead: 'The terms for using this website, and how it relates to the written estimate for your job.',
+    actions: false,
+    variant: 'compact',
+  })}
+
+<section class="section">
+  <div class="container">
+    <div class="prose prose--legal">
+      <p class="note"><strong>Last updated:</strong> December 9, 2026</p>
+
+      <p>This website, <a href="${site.url}">ironvoltelectric.com</a>, is operated by ${site.legalName} (“we,” “us,” or “our”). By using it, you agree to these terms. If you don’t agree, please don’t use the site.</p>
+
+      <h2>Information on this website</h2>
+      <p>The website describes our services and offers general information about electrical systems and safety. It is not a substitute for an assessment of your property by a licensed electrician, and it is not advice about your particular situation. We work to keep it accurate and current, and we may change it at any time without notice.</p>
+      <p>If you have an electrical emergency, call us on <a href="${site.phoneHref}">${site.phone}</a>. If there is smoke, fire or a downed line, get clear and call 911 first.</p>
+
+      <h2>Estimates and service agreements</h2>
+      <p>Nothing on this website is a quote, an offer or a contract for work. The scope and price of a job are set out in a written estimate after the work has been seen in person, and the work is governed by that written estimate or agreement. Any prices shown on the website are general ranges for illustration, not a quote for your job.</p>
+      <p>Whether an estimate is complimentary or requires a paid professional evaluation is explained in our <a href="${site.estimatePolicyHref}">free estimate policy</a>.</p>
+
+      <h2>Service requests</h2>
+      <p>Sending a request through the website does not book an appointment. We contact you to confirm the details and arrange a time. Please don’t use the online form for emergencies; call instead.</p>
+
+      <h2>Licensing</h2>
+      <p>${site.legalName} holds ${site.license.full} (${site.license.short}), issued by the ${site.license.issuer}. You can <a href="${site.license.verifyUrl}" target="_blank" rel="noopener noreferrer">verify it with TDLR</a>.</p>
+      <p>${site.tdlrNotice}</p>
+
+      <h2>Third-party content and links</h2>
+      <p>The website shows content provided by others, such as customer reviews from Google, and links to other websites. We don’t control those services and are not responsible for their content or practices. Reviews are the opinions of the people who wrote them.</p>
+
+      <h2>Our name, logo and photographs</h2>
+      <p>The Iron Volt Electric name, logo and the photographs of our work on this website belong to ${site.legalName}. Please don’t copy or use them without our written permission. Our <a href="/branding">brand guidelines</a> explain how the logo may be used by partners and suppliers.</p>
+
+      <h2>Use of the website</h2>
+      <p>The website is provided “as is.” To the extent permitted by law, we are not liable for any loss arising from use of the website itself, or from it being unavailable. Nothing in these terms limits any rights you have under Texas law, or our responsibilities under a written agreement for work.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of the State of Texas.</p>
+
+      <h2>Changes to these terms</h2>
+      <p>We may update these terms from time to time. Changes are posted on this page with a new date.</p>
+
+      <h2>Contact us</h2>
+      <ul>
+        <li><strong>Phone:</strong> <a href="${site.phoneHref}">${site.phone}</a></li>
+        <li><strong>Email:</strong> <a href="mailto:${site.email}">${site.email}</a></li>
+      </ul>
+      <p>See also our <a href="/privacy">privacy policy</a>.</p>
+    </div>
+  </div>
+</section>
+`;
+  return {
+    path: '/terms',
+    title: 'Terms of Use | Iron Volt Electric',
+    description: 'Terms of use for the Iron Volt Electric LLC website, including how website information relates to written estimates. Texas Electrical Contractor License TECL #41098.',
     schema: [breadcrumbSchema(crumbs)],
     main,
   };

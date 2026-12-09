@@ -60,7 +60,7 @@ css/styles.css          The design system. The only stylesheet.
 js/main.js              Navigation, mobile action bar, lazy reviews embed, chat-widget fix,
                         deferred chat-widget loading
 js/form.js              Request form validation and submission
-fonts/                  Archivo, self-hosted and subset
+fonts/                  Archivo variable, self-hosted and subset
 ```
 
 ### Pages
@@ -70,7 +70,7 @@ fonts/                  Archivo, self-hosted and subset
 | `/` | `src/pages/home.mjs` |
 | `/services/` and `/services/<service>` | `pages/services-index.mjs`, `templates/service.mjs` + `data/services.mjs` |
 | `/service-area/` and `/service-area/<town>` | `pages/service-area-index.mjs`, `templates/area.mjs` + `data/areas.mjs` |
-| `/about`, `/contact`, `/reviews`, `/privacy`, `/404` | `src/pages/` |
+| `/about`, `/contact`, `/reviews`, `/privacy`, `/terms`, `/404` | `src/pages/` (privacy and terms are in `misc.mjs`) |
 | `/branding` | `src/pages/branding.mjs`: brand guidelines, from the `ironvoltbranding` repository. Images in `images/brand/` come from `python3 scripts/brand-assets.py <path to ironvoltbranding>`. Rules the brand files don't support are tagged “Recommended standard”. |
 | `/booking` | Redirect to the request form on `/contact#request`, kept for old links |
 | `/servicearea` | Redirect to `/service-area/`, kept for old links |
@@ -115,29 +115,34 @@ a claim; "unmatched quality" is not.
 
 ## Design system
 
-Everything is a custom property at the top of `css/styles.css`, organized in cascade
-layers (`reset, tokens, base, layout, components, utilities`). Components use semantic
-tokens (`--color-text-muted`, `--color-accent`), never raw palette values.
+The `/branding` page is the source of truth; the site follows it. Everything is a custom
+property at the top of `css/styles.css`, organized in cascade layers (`reset, tokens,
+base, layout, components, utilities`). Components use semantic tokens
+(`--color-text-muted`, `--color-accent`), never raw palette values.
 
-**Color.** Navy `#060e1a` and amber `#e8a020` are the brand. The page is warm cream
-`#faf8f5`, not white. Amber marks action (buttons, links, active states); red marks
-emergency; nothing else gets a color of its own. Amber is a fill on light surfaces; for
-amber *text* on light use `--color-accent-text` (`#8a5b0d`, 5.9:1). Dark sections are
-`.surface-dark`, which also re-point the text and border tokens, so
+**Color.** The logo's own colors: Iron Volt Navy `#19214C` and Volt Gold `#EBC81A`, with
+two darker navies for depth (`#10173A` header and dark bands, `#0B1129` footer and fact
+rows). Pages are white with cool grey `#F5F6F9` alternate bands. Gold marks action
+(buttons, the eyebrow bar, link underlines); red `#C62828` marks emergency only. Gold is
+never text on a light surface: links on light are navy, underlined in gold. Dark
+sections are `.surface-dark`, which re-points the text, border and accent tokens, so
 components don't need dark variants.
 
 **Type.** Archivo only, self-hosted as one variable file (weights 400–900, widths
-75–100%) plus a tiny italic cut for the tagline. `h1`/`h2` are condensed heavy capitals,
-which is the brand; body copy is regular width. Ten sizes, fluid from phone to desktop.
+75–100%). Headings are bold (700) at 88% width in sentence case, tight tracking. Small
+labels and eyebrows are condensed capitals, widely tracked, echoing the logo's lettering.
+Body copy is regular width. The tagline is set upright, never italic, and is never a page
+headline.
 
-**Space and shape.** 4px spacing scale, fluid section spacing, one column gap (`--split-gap`) for every two-column layout so heading rows and the content under them share the same edges, radii of 2, 4 and 6px.
-Content is separated with rules, not shadows; shadows are only for things that float
-(menu, form panel, mobile bar).
+**Space and shape.** 4px spacing scale, fluid section spacing, one column gap
+(`--split-gap`) for every two-column layout. Corners are 2px. Content is separated with
+rules, not shadows; shadows are only for things that float (menu, mobile bar). No
+gradients, no rounded cards, no cards inside cards.
 
 **Breakpoints.** 30em, 45em, 60em and 75em (480, 720, 960, 1200px). Nothing else.
 
-**Motion.** Hover changes color or adds an underline; nothing moves, fades or disappears. A 1px button press. No status dots, no scroll
-animations, carousels or tickers. Everything is disabled under
+**Motion.** Hover changes color or an underline; arrows nudge 3px; the mega menu fades in.
+No scroll animations, carousels or tickers. Everything is disabled under
 `prefers-reduced-motion`, and nothing depends on it.
 
 ### Components
@@ -146,26 +151,29 @@ Named for what they do. There is deliberately no generic "card".
 
 | Component | Use |
 |---|---|
-| `.utility-bar` | Emergency availability, office hours, service area. Static; no phone number, since the header carries it. |
-| `.site-header`, `.site-nav`, `.mega` | Header; the phone number is in it at every width, and nowhere else in the page chrome. The services menu is names only, sized to its content (about a third of the screen); it opens from its button, or on hover after a 90ms beat so it doesn't flash when the pointer crosses the nav. Below 1200px the nav is a drawer. |
-| `.site-footer` | One grid: the logo centered with the tagline under it, five link columns on one top line, one line of small print. It never repeats the closing CTA band above it. |
-| `.hero` | Home only. Split: brand, what and where, two actions, a real job photo. |
-| `.credentials` | License, insurance, estimates, emergency line. Four, so it sits as 4 across or 2×2. |
-| `.page-header` | Inner pages. Variants: `--media`, `--portrait`, `--compact`, `--emergency`. |
-| `.service-feature` + `.service-index` | Home services: one featured with a photo, the rest as an index. |
+| `.utility-bar` | License number, office hours, link to the 24/7 emergency page. |
+| `.site-header`, `.site-nav`, `.mega` | Header with the phone number and Request service at every width. The services menu is a full-width panel: residential (two columns), commercial, and an emergency column with the phone. Below 1200px the nav is a drawer. |
+| `.site-footer` | Logo, tagline and contact block; four link columns; a legal floor with the license, the TDLR consumer notice, legal links and social links. |
+| `.eyebrow` | Short gold bar and a condensed caps label above a heading. `--emergency` is red. |
+| `.hero` | Home only. Headline, two actions and a real job photo bleeding to the right edge, with `.facts` on a darker floor. |
+| `.facts` | Label/value pairs in ruled columns (`factList()`; `credentialFacts` for license, coverage, estimates, emergency line). |
+| `.page-header` | Inner pages: eyebrow, h1, lead, actions; optional photo bleeding right (`image`), a mark (`media`) and a facts floor (`facts`). Variants `--portrait`, `--compact`, `--emergency`. |
+| `.segments`, `.link-list` | Home services: residential and commercial side by side, each a photo, a short intro and a ruled list of links. |
+| `.company`, `.stats` | Home company band: who we are, and four figures the business supplied. |
 | `.service-directory` | Services hub: name, summary, scope, link. |
-| `.feature-band` | Photo beside text. |
-| `.emergency` | An open section like the others: heading, one red call button, and the warning signs in two columns under a red rule. Not a boxed alert. |
-| `.process` | Numbered steps (`<ol>`). |
+| `.service-index` | A ruled list of services with a one-line summary (town pages, 404). |
+| `.credential-list` | About page: licensed, insured, bonded, code compliant. |
+| `.emergency` | Heading, one red call button, warning signs in two columns under a red rule. Not a boxed alert. |
+| `.process` | Numbered steps (`<ol>`) with a gold tick on the top rule. |
 | `.options` | Two-way comparison. |
-| `.callout` | Safety information: a heavy amber rule (red for `--emergency`), a heading, text or a ruled list. Not a boxed alert. |
-| `.rule-list` | The only list style: heavy rule on top, hairline rows, no bullets or icons (the same shape as the service index, town links and FAQ). `--columns` for two columns, `--emergency` for a red top rule. Don't add checkmarks, dashes or other markers. |
+| `.callout` | Safety information: a left rule (red for `--emergency`), a heading, text or a list. |
+| `.rule-list` | The only bullet-list style: heavy rule on top, hairline rows, no markers. `--columns`, `--emergency`. |
 | `.data-table` | Tables (generator sizing). |
 | `.gallery` | Real job photos, plain grid. |
-| `.focus-list` | Three or four short points with a heavy rule. |
+| `.focus-list` | Three or four short points. |
 | `.town-links`, `.region-grid` | Service area. Town links come from `townLinks()` and are in the same order everywhere. |
 | `.faq` | Native `<details name>`: an exclusive accordion without JavaScript. |
-| `.cta-band` | Page close: reason on the left, the same Call / Request service button pair as the hero on the right. |
+| `.cta-band` | Page close on navy with a gold top bar: reason on the left, Request service then Call on the right. |
 | `.form-panel`, `.field`, `.form-more` | The request form. Optional fields live in a disclosure. |
 | `.mobile-actions` | Call / Request bar on phones; call only on `/contact`, where the form already is. |
 | `.button` | `--primary`, `--outline`, `--outline-inverse`, `--emergency`; `--lg`, `--block`. Minimum 48px tall. |

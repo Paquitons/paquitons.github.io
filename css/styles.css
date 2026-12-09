@@ -1,31 +1,31 @@
 /* ============================================================
-   IRON VOLT ELECTRIC — DESIGN SYSTEM
+   IRON VOLT ELECTRIC — DESIGN SYSTEM  (v2)
 
-   A licensed electrical contractor in Spring and Greater Houston.
-   The site has one job: get someone who needs an electrician to
-   trust us enough to call. It does that with plain information,
-   presented with care, not with effects.
+   A licensed electrical contractor serving Greater Houston,
+   presented the way an established contractor presents itself:
+   calm, structured, specific. Trust comes from information set
+   with care — license, process, scope, real photographs — not
+   from effects.
 
    PRINCIPLES
-   1. Information before decoration. Phone, license and service
-      area are visible on every screen.
-   2. The brand is heavy, condensed capitals on navy with an
-      amber accent, like the lettering on the van. Headings carry
-      that; everything else stays quiet so they can.
-   3. Amber marks action. Red marks emergency. Nothing else gets
+   1. Brand-true color. Iron Volt Navy (#19214C) and Volt Gold
+      (#EBC81A) are the logo's own colors; every navy and gold
+      on the site is derived from those two. White and a cool
+      grey are the page.
+   2. Gold marks action. Red marks emergency. Nothing else gets
       a color of its own.
-   4. Sections differ in composition, not in ornament. There is
-      no generic "card" component on purpose.
+   3. Sentence-case headings in Archivo, semi-condensed and
+      tightly set, read as engineered rather than shouted. The
+      condensed capitals of the logo's ELECTRIC and the card's
+      tagline survive in labels, eyebrows, buttons and numerals.
+   4. Composition, not containers. Sections are divided by
+      backgrounds, rules and space. No card-in-card, no shadows
+      on content, square photographs.
    5. Works with every animation turned off.
 
    STRUCTURE
    Cascade layers, in order of increasing specificity of intent:
-     reset      element normalization
-     tokens     custom properties (the design system)
-     base       typography and element defaults
-     layout     container, sections, grids
-     components named UI parts, one block per component
-     utilities  a handful of single-purpose helpers
+     reset, tokens, base, layout, components, utilities
 
    Third-party widgets (reviews, chat, reCAPTCHA) inject their
    own unlayered CSS, which by design wins over everything here,
@@ -37,8 +37,7 @@
 /* ------------------------------------------------------------
    FONTS
    Archivo, self-hosted and subset to Latin. One variable file
-   covers every weight and width used; the italic is cut down to
-   the characters of the tagline.
+   covers every weight (400–900) and width (75–100%) used.
    ------------------------------------------------------------ */
 @font-face {
   font-family: 'Archivo';
@@ -48,14 +47,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Archivo';
-  src: url('/fonts/archivo-italic-display.woff2') format('woff2');
-  font-weight: 800 900;
-  font-stretch: 75% 100%;
-  font-style: italic;
-  font-display: swap;
-}
 
 /* ============================================================
    TOKENS
@@ -63,93 +54,101 @@
 @layer tokens {
   :root {
     /* --- Palette ---------------------------------------------
-       Raw values. Components use the semantic names below, never
-       these directly, so a palette change is a one-place edit. */
-    --navy-950: #060e1a;   /* brand navy */
-    --navy-975: #04090f;
-    --navy-600: #3a4d68;
+       Derived from the logo. Components use the semantic names
+       below, never these directly. Contrast ratios are against
+       the surface named. */
+    --navy-975: #070b1c;   /* footer floor */
+    --navy-950: #0b1129;   /* utility bar, footer */
+    --navy-900: #10173a;   /* header, hero, dark sections */
+    --navy-800: #19214c;   /* IRON VOLT NAVY (brand) */
+    --navy-700: #283368;
+    --navy-500: #545e8e;
+    --navy-300: #a9b0cc;
+    --navy-200: #c9cee2;   /* 11.9:1 on navy-900 */
+    --navy-100: #e7e9f2;
 
-    --gold-500: #e8a020;   /* brand amber */
-    --gold-600: #d08c12;
-    --gold-700: #8a5b0d;   /* amber as text on light: 5.9:1 on white */
+    --gold-300: #f4e099;   /* Volt Gold highlight (brand) */
+    --gold-400: #ebc81a;   /* VOLT GOLD (brand). Navy-800 on it: 9.4:1 */
+    --gold-500: #d6b20c;   /* hover */
+    --gold-600: #a88a00;   /* underline on white (decorative) */
 
-    --cream-50:  #faf8f5;  /* the page */
-    --stone-100: #f2efe9;
-    --stone-200: #e5e0d7;
-    --stone-300: #cdc6ba;
+    --white: #ffffff;
+    --grey-50:  #f5f6f9;   /* alternate surface */
+    --grey-100: #eceef3;
+    --grey-200: #dfe2ea;   /* hairline */
+    --grey-300: #c5cad7;   /* field border */
 
-    --ink-900: #121a26;    /* 17.5:1 on white */
-    --ink-700: #3a4553;    /*  9.9:1 on white, 8.8:1 on stone-100 */
-
-    --slate-300: #c6cdd7;  /* 12.4:1 on navy-950 */
-    --slate-400: #8f9bab;  /*  6.8:1 on navy-950 */
+    --ink-900: #121733;    /* 17.6:1 on white */
+    --ink-700: #434b68;    /*  9.0:1 on white, 8.3:1 on grey-50 */
+    --ink-500: #5f6785;    /*  5.8:1 on white */
 
     --red-600: #c62828;    /* 5.6:1 with white text */
     --red-700: #a31f1f;    /* red as text on light */
     --green-700: #166b45;
 
     /* --- Semantic color -------------------------------------- */
-    --color-page:            var(--cream-50);
-    --color-surface:         #ffffff;
-    --color-surface-alt:     var(--stone-100);
-    --color-surface-dark:    var(--navy-950);
-    --color-surface-darker:  var(--navy-975);
+    --color-page:            var(--white);
+    --color-surface:         var(--white);
+    --color-surface-alt:     var(--grey-50);
+    --color-surface-dark:    var(--navy-900);
+    --color-surface-darker:  var(--navy-950);
 
     --color-text:            var(--ink-900);
     --color-text-muted:      var(--ink-700);
+    --color-text-subtle:     var(--ink-500);
     --color-text-inverse:    #ffffff;
-    --color-text-inverse-muted:  var(--slate-300);
-    --color-text-inverse-subtle: var(--slate-400);
+    --color-text-inverse-muted:  var(--navy-200);
+    --color-text-inverse-subtle: var(--navy-300);
 
-    --color-border:          var(--stone-200);
-    --color-border-strong:   var(--stone-300);
-    --color-border-heavy:    var(--navy-950);
+    --color-border:          var(--grey-200);
+    --color-border-strong:   var(--grey-300);
+    --color-border-heavy:    var(--navy-800);
     --color-border-inverse:  rgba(255, 255, 255, 0.14);
 
-    --color-accent:          var(--gold-500);
-    --color-accent-hover:    var(--gold-600);
-    --color-accent-text:     var(--gold-700);
+    --color-accent:          var(--gold-400);
+    --color-accent-hover:    var(--gold-500);
+    /* Gold doesn't read as text on white; on light surfaces the
+       "accent" text is navy, and gold appears as the underline. */
+    --color-accent-text:     var(--navy-800);
+    --color-accent-line:     var(--gold-400);
 
     --color-emergency:       var(--red-600);
     --color-emergency-text:  var(--red-700);
     --color-success:         var(--green-700);
 
-    --color-focus:           var(--gold-500);
+    --color-focus:           var(--gold-400);
 
     /* --- Typography ------------------------------------------ */
     --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-    /* Display type is the same family, condensed and heavy, which
-       is what ties the headings to the lettering on the logo. */
-    --display-stretch: 82%;
-    --display-weight: 800;
+    --display-stretch: 88%;
+    --display-weight: 700;
+    --label-stretch: 80%;
 
     --text-2xs: 0.75rem;                                     /* 12 */
     --text-xs:  0.8125rem;                                   /* 13 */
     --text-sm:  0.9375rem;                                   /* 15 */
     --text-base: 1.0625rem;                                  /* 17 */
     --text-md:  1.1875rem;                                   /* 19 */
-    --text-lg:  clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);    /* 20–24 */
-    --text-xl:  clamp(1.5rem, 1.3rem + 0.9vw, 2rem);         /* 24–32 */
-    --text-2xl: clamp(1.875rem, 1.45rem + 1.9vw, 2.875rem);  /* 30–46 */
-    --text-3xl: clamp(2rem, 1.35rem + 3.4vw, 4rem);          /* 32–64 */
-    --text-4xl: clamp(2.75rem, 1.7rem + 4.6vw, 5.25rem);     /* 44–84 */
+    --text-lg:  clamp(1.25rem, 1.17rem + 0.35vw, 1.4375rem); /* 20–23 */
+    --text-xl:  clamp(1.5rem, 1.32rem + 0.8vw, 1.9375rem);   /* 24–31 */
+    --text-2xl: clamp(1.875rem, 1.5rem + 1.65vw, 2.75rem);   /* 30–44 */
+    --text-3xl: clamp(2.25rem, 1.65rem + 2.7vw, 3.75rem);    /* 36–60 */
+    --text-4xl: clamp(2.5rem, 1.7rem + 3.6vw, 4.5rem);       /* 40–72 */
 
-    --leading-display: 0.95;
+    --leading-display: 1.04;
     --leading-tight: 1.15;
-    --leading-snug: 1.35;
-    --leading-body: 1.6;
+    --leading-snug: 1.4;
+    --leading-body: 1.65;
 
-    --tracking-display: -0.005em;
-    --tracking-label: 0.1em;
-    --tracking-button: 0.05em;
+    --tracking-display: -0.022em;
+    --tracking-label: 0.14em;
+    --tracking-button: 0.07em;
 
-    --measure: 66ch;
-    --measure-narrow: 52ch;
+    --measure: 68ch;
+    --measure-narrow: 54ch;
 
-    /* --- Spacing ----------------------------------------------
-       4px base. Section spacing is fluid so a phone doesn't get
-       desktop-sized gaps between every block. */
+    /* --- Spacing (4px base; section spacing is fluid) -------- */
     --space-1: 0.25rem;   /*   4 */
     --space-2: 0.5rem;    /*   8 */
     --space-3: 0.75rem;   /*  12 */
@@ -159,47 +158,38 @@
     --space-7: 3rem;      /*  48 */
     --space-8: 4rem;      /*  64 */
     --space-9: 6rem;      /*  96 */
+    --space-10: 8rem;     /* 128 */
 
-    --section-space:    clamp(3.5rem, 2.5rem + 4.5vw, 6.5rem);
-    --section-space-sm: clamp(2.5rem, 2rem + 2.5vw, 4rem);
-    --stack-heading:    clamp(1.75rem, 1.4rem + 1.5vw, 3rem);   /* heading block to content */
+    --section-space:    clamp(4rem, 2.6rem + 5.5vw, 8rem);
+    --section-space-sm: clamp(3rem, 2.3rem + 3vw, 5rem);
+    --stack-heading:    clamp(2rem, 1.5rem + 2vw, 3.5rem);
 
     /* --- Layout ---------------------------------------------- */
-    --container: 76rem;          /* 1216px of content */
-    --gutter: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
-    /* One column gap for every two-column composition, so the edges
-       of a heading row and the content below it line up. */
-    --split-gap: clamp(2rem, 1rem + 4vw, 5rem);
-    --header-height: 76px;
+    --container: 78rem;          /* 1248px of content */
+    --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+    --split-gap: clamp(2rem, 0.8rem + 5vw, 6rem);
+    --header-height: 80px;
 
-    /* Breakpoints, for reference. Custom properties can't be used
-       inside @media, so these are the only widths media queries
-       in this file use:
-         30em   480px   large phone
-         45em   720px   tablet portrait
-         60em   960px   tablet landscape / small laptop
-         75em  1200px   desktop                                 */
+    /* Breakpoints (media queries can't read custom properties):
+         30em 480px · 45em 720px · 60em 960px · 75em 1200px · 100em 1600px */
 
-    /* --- Shape ------------------------------------------------
-       Small radii. Trade signage has hard corners. */
+    /* --- Shape: square photography, near-square controls ---- */
     --radius-xs: 2px;
-    --radius-sm: 4px;
+    --radius-sm: 2px;
 
     --rule: 1px solid var(--color-border);
-    --rule-heavy: 3px solid var(--color-border-heavy);
+    --rule-heavy: 2px solid var(--color-border-heavy);
     --rule-inverse: 1px solid var(--color-border-inverse);
 
-    /* --- Elevation -------------------------------------------
-       Used for things that float above the page: the services
-       menu, the mobile action bar, the form panel. Content on
-       the page is separated with rules, not shadows. */
-    --shadow-md: 0 12px 28px -12px rgba(6, 14, 26, 0.35);
-    --shadow-lg: 0 28px 56px -24px rgba(6, 14, 26, 0.45);
+    /* --- Elevation: only for things that float --------------- */
+    --shadow-md: 0 18px 40px -18px rgba(7, 11, 28, 0.45);
+    --shadow-lg: 0 30px 60px -24px rgba(7, 11, 28, 0.55);
 
     /* --- Motion ---------------------------------------------- */
     --ease: cubic-bezier(0.2, 0, 0, 1);
-    --dur-fast: 120ms;
-    --dur: 200ms;
+    --dur-fast: 140ms;
+    --dur: 220ms;
+    --dur-slow: 600ms;
 
     /* --- Layers ---------------------------------------------- */
     --z-mobile-actions: 90;
@@ -231,9 +221,6 @@
    BASE
    ============================================================ */
 @layer base {
-  /* The site is designed in one scheme. This keeps browsers' automatic
-     dark modes (Chrome on Android, Samsung Internet) from recoloring
-     it, and native controls from switching to dark. */
   html {
     color-scheme: light only;
     scroll-behavior: smooth;
@@ -249,55 +236,47 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-wrap: break-word;
+    font-feature-settings: 'kern' 1;
   }
 
-  /* Display headings: condensed, heavy, uppercase. */
-  h1, h2 {
+  h1, h2, h3 {
+    color: var(--color-text);
     font-weight: var(--display-weight);
     font-stretch: var(--display-stretch);
-    text-transform: uppercase;
-    line-height: var(--leading-display);
     letter-spacing: var(--tracking-display);
+    line-height: var(--leading-display);
     text-wrap: balance;
   }
   h1 { font-size: var(--text-3xl); }
-  /* Condensed capitals can still produce one word wider than a small
-     phone ("TROUBLESHOOTING"). Such titles carry a soft hyphen in the
-     data; overflow-wrap is the last resort so nothing ever overflows. */
+  h2 { font-size: var(--text-2xl); }
+  h3 {
+    font-size: var(--text-lg);
+    font-stretch: 92%;
+    letter-spacing: -0.012em;
+    line-height: var(--leading-tight);
+  }
+  h4 { font-size: var(--text-base); font-weight: 700; line-height: var(--leading-snug); }
   @media (max-width: 29.99em) {
     h1, h2 { hyphens: manual; overflow-wrap: break-word; }
   }
-  h2 { font-size: var(--text-2xl); }
-
-  /* h3 is a component title: still condensed caps, at a size that
-     reads as a label on a spec sheet rather than as a headline. */
-  h3 {
-    font-size: var(--text-md);
-    font-weight: 800;
-    font-stretch: 88%;
-    text-transform: uppercase;
-    letter-spacing: 0.01em;
-    line-height: var(--leading-tight);
-    text-wrap: balance;
-  }
-  h4 { font-size: var(--text-base); font-weight: 700; line-height: var(--leading-snug); }
 
   p, li, dd { text-wrap: pretty; }
   strong, b { font-weight: 700; }
 
   a { color: inherit; text-decoration: none; }
 
-  /* Links inside running text are underlined; color alone is not
-     an affordance. */
-  :where(.prose, .faq__answer, .note, .form-note, .form-policy, .field__hint, .section-head__aside) a:not(.link-arrow) {
+  /* Links inside running text: navy, gold underline. Color alone
+     is not an affordance. */
+  :where(.prose, .faq__answer, .note, .form-note, .form-policy, .field__hint, .section-head__aside, .section-intro) a:not(.link-arrow):not(.button) {
     color: var(--color-accent-text);
     font-weight: 600;
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    transition: color var(--dur-fast) var(--ease);
+    text-decoration-color: var(--color-accent-line);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    transition: text-decoration-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   }
-  :where(.prose, .faq__answer, .note, .form-note, .form-policy, .field__hint, .section-head__aside) a:not(.link-arrow):hover { color: var(--color-text); text-decoration-thickness: 2px; }
+  :where(.prose, .faq__answer, .note, .form-note, .form-policy, .field__hint, .section-head__aside, .section-intro) a:not(.link-arrow):not(.button):hover { text-decoration-color: currentColor; }
 
   :focus-visible {
     outline: 3px solid var(--color-focus);
@@ -305,7 +284,7 @@
     border-radius: var(--radius-xs);
   }
 
-  ::selection { background: var(--gold-500); color: var(--navy-950); }
+  ::selection { background: var(--gold-400); color: var(--navy-900); }
 
   table { width: 100%; }
 }
@@ -321,27 +300,27 @@
     padding-inline: var(--gutter);
   }
 
-  /* Sections. The surface modifier sets background and the text
-     colors that go with it, so nothing inside has to know which
-     band it sits on. */
   .section { padding-block: var(--section-space); }
   .section--tight { padding-block: var(--section-space-sm); }
-
   .section--alt { background: var(--color-surface-alt); }
-  .section--white { background: var(--color-surface); }
+  /* Two light sections in a row get a hairline between them, so the
+     page still reads as a sequence of distinct parts. */
+  .section:not(.section--alt):not(.surface-dark) + .section:not(.section--alt):not(.surface-dark) { border-top: var(--rule); }
+
   .surface-dark {
     background: var(--color-surface-dark);
     color: var(--color-text-inverse-muted);
     --color-text: var(--color-text-inverse);
     --color-text-muted: var(--color-text-inverse-muted);
+    --color-text-subtle: var(--color-text-inverse-subtle);
     --color-border: var(--color-border-inverse);
-    --color-border-heavy: rgba(255, 255, 255, 0.28);
-    --color-accent-text: var(--gold-500);
+    --color-border-strong: rgba(255, 255, 255, 0.3);
+    --color-border-heavy: var(--gold-400);
+    --color-accent-text: var(--gold-400);
+    --color-accent-line: var(--gold-400);
   }
   .surface-dark :is(h1, h2, h3, h4, strong) { color: var(--color-text-inverse); }
 
-  /* Split: two columns that stack on small screens. Ratios are
-     set by modifier so every split is one of three shapes. */
   .split {
     display: grid;
     gap: var(--space-7) var(--split-gap);
@@ -350,8 +329,8 @@
   .split > * { min-width: 0; }
   @media (min-width: 60em) {
     .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .split--wide-start { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
-    .split--wide-end   { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+    .split--wide-start { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .split--wide-end   { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
     .split--center { align-items: center; }
   }
 }
@@ -371,11 +350,9 @@
     z-index: var(--z-skip);
     padding: var(--space-3) var(--space-5);
     background: var(--color-accent);
-    color: var(--navy-950);
-    font-weight: 800;
+    color: var(--navy-900);
+    font-weight: 700;
     font-size: var(--text-sm);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
     transform: translateY(-120%);
   }
   .skip-link:focus { transform: none; }
@@ -395,9 +372,50 @@
   }
 
   /* ----------------------------------------------------------
+     EYEBROW
+     A short condensed-caps label above a heading, with a gold
+     bar: the one place the logo's ELECTRIC lettering shows up
+     in running layout. It names the part of the site (Services,
+     Residential, Company), never repeats the heading under it.
+     ---------------------------------------------------------- */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    font-stretch: var(--label-stretch);
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-muted);
+  }
+  .eyebrow::before {
+    content: '';
+    flex: none;
+    width: 1.75rem;
+    height: 2px;
+    background: var(--color-accent);
+  }
+  .surface-dark .eyebrow { color: var(--gold-400); }
+  .eyebrow--emergency::before { background: var(--color-emergency); }
+  .surface-dark .eyebrow--emergency { color: #fff; }
+
+  /* Small caps label, without the bar (definition terms, etc.) */
+  .label {
+    font-size: var(--text-2xs);
+    font-weight: 700;
+    font-stretch: var(--label-stretch);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-subtle);
+  }
+
+  /* ----------------------------------------------------------
      BUTTONS
-     One base, five surfaces, three sizes. Feedback is a color
-     change and a 1px press; no lift, no glow.
+     One base, five surfaces, two sizes. Feedback is a color
+     change; the arrow in a link nudges. No lift, no glow.
      ---------------------------------------------------------- */
   .button {
     --button-bg: transparent;
@@ -414,47 +432,45 @@
     min-height: 3rem;
     padding: 0.625rem 1.375rem;
     font-size: var(--text-sm);
-    font-weight: 750;
-    font-stretch: 92%;
+    font-weight: 700;
+    font-stretch: 90%;
     line-height: 1.1;
     text-transform: uppercase;
     letter-spacing: var(--tracking-button);
     text-align: center;
     color: var(--button-fg);
     background: var(--button-bg);
-    border: 2px solid var(--button-border);
+    border: 1.5px solid var(--button-border);
     border-radius: var(--radius-sm);
     transition: background-color var(--dur-fast) var(--ease),
                 border-color var(--dur-fast) var(--ease),
-                color var(--dur-fast) var(--ease),
-                transform var(--dur-fast) var(--ease);
+                color var(--dur-fast) var(--ease);
   }
   .button:hover {
     color: var(--button-fg-hover);
     background: var(--button-bg-hover);
     border-color: var(--button-border-hover);
   }
-  .button:active { transform: translateY(1px); }
   .button .icon { width: 1.1em; height: 1.1em; }
 
   .button--primary {
     --button-bg: var(--color-accent);
-    --button-fg: var(--navy-950);
+    --button-fg: var(--navy-800);
     --button-border: var(--color-accent);
     --button-bg-hover: var(--color-accent-hover);
     --button-border-hover: var(--color-accent-hover);
   }
   .button--outline {
-    --button-fg: var(--navy-950);
-    --button-border: var(--navy-950);
-    --button-bg-hover: var(--navy-950);
+    --button-fg: var(--navy-800);
+    --button-border: var(--navy-800);
+    --button-bg-hover: var(--navy-800);
     --button-fg-hover: #fff;
   }
   .button--outline-inverse {
     --button-fg: #fff;
-    --button-border: rgba(255, 255, 255, 0.4);
+    --button-border: rgba(255, 255, 255, 0.45);
     --button-bg-hover: #fff;
-    --button-fg-hover: var(--navy-950);
+    --button-fg-hover: var(--navy-800);
     --button-border-hover: #fff;
   }
   .button--emergency {
@@ -465,13 +481,14 @@
     --button-border-hover: var(--red-700);
   }
 
-  .button--lg { min-height: 3.5rem; padding-inline: 1.75rem; font-size: var(--text-base); }
+  .button--lg { min-height: 3.375rem; padding-inline: 1.75rem; font-size: var(--text-sm); }
+  @media (min-width: 60em) { .button--lg { font-size: 0.96875rem; } }
   .button--block { width: 100%; }
 
   .button[disabled] {
     cursor: not-allowed;
-    --button-bg: var(--stone-200);
-    --button-border: var(--stone-200);
+    --button-bg: var(--grey-200);
+    --button-border: var(--grey-200);
     --button-fg: var(--ink-700);
   }
 
@@ -491,30 +508,35 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  /* Text link with a trailing arrow. */
+  /* Text link with a trailing arrow that nudges on hover. */
   .link-arrow {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     font-size: var(--text-sm);
-    font-weight: 750;
-    font-stretch: 92%;
+    font-weight: 700;
+    font-stretch: 90%;
     text-transform: uppercase;
     letter-spacing: var(--tracking-button);
     color: var(--color-accent-text);
-    transition: color var(--dur-fast) var(--ease);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color var(--dur-fast) var(--ease);
   }
-  .link-arrow:hover { color: var(--color-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .link-arrow .icon { color: var(--color-accent-line); transition: transform var(--dur) var(--ease); }
+  .link-arrow:hover { text-decoration-color: var(--color-accent-line); }
+  .link-arrow:hover .icon { transform: translateX(3px); }
 
   /* ----------------------------------------------------------
      UTILITY BAR
-     Standing information above the header. The emergency line is
-     the first thing in it and the only thing in it on a phone.
-     It doesn't move and doesn't flash.
+     License on the left (the first thing a careful customer
+     checks), hours and the emergency line on the right.
      ---------------------------------------------------------- */
   .utility-bar {
     background: var(--color-surface-darker);
-    color: var(--color-text-inverse-muted);
+    color: var(--color-text-inverse-subtle);
     font-size: var(--text-xs);
     border-bottom: var(--rule-inverse);
   }
@@ -523,32 +545,32 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--space-5);
-    min-height: 2.5rem;
+    min-height: 2.375rem;
   }
-  .utility-bar__emergency {
-    padding-block: var(--space-2);
-    color: #fff;
-    font-weight: 600;
-  }
-  .utility-bar__emergency:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  .utility-bar__license { display: flex; gap: var(--space-2); align-items: baseline; }
+  .utility-bar__license strong { color: #fff; font-weight: 600; letter-spacing: 0.02em; }
+  .utility-bar__license-long { display: none; }
   .utility-bar__facts {
-    display: none;
+    display: flex;
     list-style: none;
     padding: 0;
     gap: var(--space-5);
   }
   .utility-bar__facts li + li { padding-left: var(--space-5); border-left: var(--rule-inverse); }
-  @media (min-width: 60em) {
-    .utility-bar__facts { display: flex; }
+  .utility-bar__hours { display: none; }
+  .utility-bar__emergency { display: inline-flex; align-items: center; gap: var(--space-2); color: #fff; font-weight: 600; }
+  .utility-bar__emergency::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-emergency); }
+  .utility-bar__emergency:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+  @media (min-width: 45em) {
+    .utility-bar__license-long { display: inline; }
+    .utility-bar__hours { display: list-item; }
   }
-  @media (max-width: 44.99em) {
-    .utility-bar__inner { justify-content: center; }
+  @media (max-width: 22.49em) {
+    .utility-bar__inner { font-size: var(--text-2xs); gap: var(--space-3); }
   }
 
   /* ----------------------------------------------------------
      SITE HEADER
-     Brand, navigation, phone number, request button. On desktop
-     the phone number is always visible, never behind the menu.
      ---------------------------------------------------------- */
   .site-header {
     position: relative;
@@ -564,27 +586,23 @@
     display: flex;
     align-items: center;
     gap: var(--space-4);
-    min-height: 4rem;
+    min-height: 4.25rem;
   }
   @media (min-width: 60em) {
     .site-header__inner { min-height: var(--header-height); gap: var(--space-5); }
   }
 
   .brand { display: block; flex-shrink: 0; margin-right: auto; }
-  /* The smallest phones (320px) need the header row tightened so the
-     logo, Call and Menu never push past the edge. */
+  .brand img { height: 2.5rem; width: auto; }
+  .brand picture { display: block; }
+  @media (min-width: 60em) { .brand img { height: 3rem; } }
+  @media (min-width: 75em) { .brand { margin-right: var(--space-6); } }
   @media (max-width: 22.49em) {
     .site-header__inner { gap: var(--space-2); }
     .brand img { height: 2.125rem; }
     .header-call, .nav-toggle { padding-inline: var(--space-2); }
   }
-  .brand img { height: 2.5rem; width: auto; }
-  .brand picture { display: block; }
-  @media (min-width: 60em) { .brand img { height: 2.875rem; } }
-  @media (min-width: 75em) { .brand { margin-right: var(--space-4); } }
 
-  /* Phone block. Label above number on wide screens; an icon
-     button with the word "Call" on narrow ones. */
   .header-call {
     display: inline-flex;
     align-items: center;
@@ -592,29 +610,29 @@
     min-height: 2.75rem;
     padding: 0 var(--space-3);
     color: #fff;
-    border: 2px solid var(--color-border-inverse);
+    border: 1.5px solid var(--color-border-inverse);
     border-radius: var(--radius-sm);
-    transition: border-color var(--dur-fast) var(--ease);
+    transition: border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   }
   .header-call:hover { border-color: var(--color-accent); }
   .header-call .icon { color: var(--color-accent); }
-  .header-call__text { display: grid; line-height: 1.1; }
+  .header-call__text { display: grid; line-height: 1.15; }
   .header-call__label {
     font-size: var(--text-2xs);
     font-weight: 600;
+    font-stretch: var(--label-stretch);
     text-transform: uppercase;
     letter-spacing: var(--tracking-label);
-    color: var(--color-text-inverse-muted);
+    color: var(--color-text-inverse-subtle);
   }
-  .header-call__number { font-size: var(--text-base); font-weight: 800; letter-spacing: 0.01em; }
-  .header-call__short { font-size: var(--text-sm); font-weight: 750; text-transform: uppercase; letter-spacing: var(--tracking-button); }
+  .header-call__number { font-size: var(--text-md); font-weight: 700; font-stretch: 92%; letter-spacing: 0.005em; }
+  .header-call__short { font-size: var(--text-sm); font-weight: 700; font-stretch: 90%; text-transform: uppercase; letter-spacing: var(--tracking-button); }
 
-  @media (max-width: 44.99em) {
-    .header-call__text { display: none; }
-  }
+  @media (max-width: 44.99em) { .header-call__text { display: none; } }
   @media (min-width: 45em) {
     .header-call__short { display: none; }
-    .header-call { border: 0; padding: 0; }
+    .header-call { border: 0; padding: 0 var(--space-2); }
+    .header-call:hover .header-call__number { color: var(--color-accent); }
   }
 
   .header-cta { display: none; }
@@ -628,10 +646,11 @@
     padding: 0 var(--space-3);
     color: #fff;
     font-size: var(--text-sm);
-    font-weight: 750;
+    font-weight: 700;
+    font-stretch: 90%;
     text-transform: uppercase;
     letter-spacing: var(--tracking-button);
-    border: 2px solid var(--color-border-inverse);
+    border: 1.5px solid var(--color-border-inverse);
     border-radius: var(--radius-sm);
   }
   .nav-toggle .icon { width: 1.35rem; height: 1.35rem; }
@@ -644,18 +663,18 @@
 
   /* ----------------------------------------------------------
      SITE NAV
-     Desktop: inline list, services open as a panel below the
-     header. Below 75em: a full-width drawer under the header.
-     State lives in aria-expanded on the buttons; CSS reads it.
+     Desktop (75em+): inline list; services open as a panel.
+     Below 75em: a full-width drawer under the header.
      ---------------------------------------------------------- */
   .site-nav__list { list-style: none; padding: 0; }
 
   .site-nav__link {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-1);
     font-size: var(--text-sm);
-    font-weight: 650;
+    font-weight: 600;
     color: var(--color-text-inverse-muted);
     transition: color var(--dur-fast) var(--ease);
   }
@@ -674,15 +693,16 @@
   .site-nav__toggle .icon { transition: transform var(--dur) var(--ease); }
   .site-nav__toggle[aria-expanded='true'] .icon { transform: rotate(180deg); }
 
-  /* Services menu: names only. It is a list of places to go, not a
-     second copy of the services page. */
   .mega__label {
-    margin-bottom: var(--space-1);
+    margin-bottom: var(--space-2);
+    padding-bottom: var(--space-2);
     font-size: var(--text-2xs);
     font-weight: 700;
+    font-stretch: var(--label-stretch);
     text-transform: uppercase;
     letter-spacing: var(--tracking-label);
-    color: var(--color-text-inverse-subtle);
+    color: var(--gold-400);
+    border-bottom: var(--rule-inverse);
   }
   .mega__list { list-style: none; padding: 0; }
   .mega__link {
@@ -695,16 +715,12 @@
     transition: color var(--dur-fast) var(--ease);
   }
   .mega__link:hover { color: #fff; }
-  .mega__foot {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-5);
-    padding-top: var(--space-3);
-    border-top: var(--rule-inverse);
-  }
-  .mega__foot .mega__link { color: #fff; font-weight: 600; }
-  .mega__foot .mega__link:hover { color: var(--color-accent); }
+  .mega__link--all { color: #fff; font-weight: 600; }
+  .mega__aside { display: grid; align-content: start; gap: var(--space-2); }
+  .mega__aside p:not(.mega__label) { font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-text-inverse-muted); max-width: 26ch; }
+  .mega__phone { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-lg); font-weight: 700; font-stretch: 90%; color: #fff; }
+  .mega__phone .icon { color: var(--color-emergency); width: 1em; height: 1em; }
+  .mega__phone:hover { color: var(--gold-400); }
 
   .site-nav__actions { display: none; }
 
@@ -716,8 +732,8 @@
       left: 0;
       right: 0;
       z-index: var(--z-menu);
-      max-height: calc(100vh - 4rem);
-      max-height: calc(100dvh - 4rem);
+      max-height: calc(100vh - 4.25rem);
+      max-height: calc(100dvh - 4.25rem);
       overflow-y: auto;
       overscroll-behavior: contain;
       padding: var(--space-3) var(--gutter) var(--space-6);
@@ -730,17 +746,16 @@
     .site-nav__item { border-bottom: var(--rule-inverse); }
     .site-nav__item--has-menu { display: flex; flex-wrap: wrap; align-items: center; }
     .site-nav__item--has-menu > .site-nav__link { flex: 1; }
-    .site-nav__link { min-height: 3.25rem; font-size: var(--text-base); }
+    .site-nav__link { min-height: 3.375rem; font-size: var(--text-md); }
     .site-nav__toggle { width: 3rem; height: 3rem; border: var(--rule-inverse); }
 
     .mega {
       flex-basis: 100%;
       display: grid;
-      gap: var(--space-4);
-      padding: var(--space-1) 0 var(--space-4);
+      gap: var(--space-5);
+      padding: var(--space-2) 0 var(--space-5);
     }
     .mega__link { display: flex; align-items: center; min-height: 2.75rem; padding-block: 0; }
-    .mega__foot { flex-wrap: wrap; column-gap: var(--space-6); }
     .site-nav__toggle[aria-expanded='false'] + .mega { display: none; }
 
     .site-nav__actions {
@@ -750,14 +765,13 @@
     }
   }
   @media (min-width: 45em) and (max-width: 74.99em) {
-    .mega { grid-template-columns: repeat(2, max-content); column-gap: var(--space-8); }
+    .mega { grid-template-columns: repeat(3, max-content); column-gap: var(--space-8); }
   }
 
   /* Inline (75em and up) */
   @media (min-width: 75em) {
     .site-nav { margin-right: auto; }
-    .site-nav__list { display: flex; align-items: center; gap: var(--space-5); }
-    .site-nav__item { position: relative; }
+    .site-nav__list { display: flex; align-items: center; gap: var(--space-6); }
     .site-nav__item--has-menu { display: flex; align-items: center; }
     .site-nav__link { min-height: var(--header-height); }
     .site-nav__link[aria-current]::after {
@@ -766,34 +780,31 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 3px;
+      height: 2px;
       background: var(--color-accent);
     }
-    .site-nav__item--has-menu > .site-nav__link[aria-current]::after { right: 2.25rem; }
 
-    /* Sized to its content: two short columns, about a third of
-       the viewport tall. A quick fade, no slide. */
+    /* A full-width panel under the header, aligned to the page
+       container: two service columns and the emergency line. */
     .mega {
       position: absolute;
       top: 100%;
-      left: calc(-1 * var(--space-5));
+      left: 0;
+      right: 0;
       z-index: var(--z-menu);
       display: grid;
-      grid-template-columns: repeat(2, max-content);
-      gap: var(--space-4) var(--space-7);
-      padding: var(--space-4) var(--space-5) var(--space-4);
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-7);
+      padding: var(--space-6) max(var(--gutter), calc((100vw - var(--container)) / 2)) var(--space-7);
       background: var(--color-surface-dark);
-      border: var(--rule-inverse);
-      border-top: 2px solid var(--color-accent);
-      box-shadow: var(--shadow-md);
+      border-top: var(--rule-inverse);
+      border-bottom: 2px solid var(--color-accent);
+      box-shadow: var(--shadow-lg);
       opacity: 0;
       visibility: hidden;
       transition: opacity var(--dur-fast) var(--ease), visibility 0s linear var(--dur-fast);
     }
-    /* Mouse users get hover, after a beat, so the menu doesn't flash
-       open when the pointer merely crosses the nav. Keyboard and
-       touch use the button, which opens it at once (the rule after
-       this one wins when both apply). */
+    .mega__group--wide .mega__list { columns: 2; column-gap: var(--space-7); }
     @media (hover: hover) {
       .site-nav__item--has-menu:hover > .mega {
         opacity: 1;
@@ -808,149 +819,173 @@
     }
     .nav-toggle { display: none; }
   }
+  /* The header is the positioning context for the full-width panel. */
+  @media (min-width: 75em) {
+    .site-header__inner { position: static; }
+    .site-nav__item { position: static; }
+  }
 
   /* ----------------------------------------------------------
      HERO (home)
-     Navy, split: what we are and how to reach us on the left, a
-     photograph of the work on the right. The photo is real, so
-     it is shown as it is, not tinted or blurred.
+     Navy, with a real job photograph bleeding off the right edge
+     of the screen; the facts a customer checks first run along
+     its foot. The photo is shown as taken, never tinted.
      ---------------------------------------------------------- */
-  .hero {
-    padding-block: var(--space-7) var(--space-8);
-    overflow: hidden;
-  }
-  .hero__grid { display: grid; gap: var(--space-7); align-items: center; }
-  @media (min-width: 60em) {
-    .hero { padding-block: var(--space-7) var(--space-8); }
-    .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: var(--space-8); }
-  }
-
-  .hero__title { display: grid; gap: var(--space-4); }
+  /* Phones and tablets: words and actions first, then the photo,
+     then the facts, so the headline and both buttons are on the
+     first screen. */
+  .hero { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .hero__inner { order: 1; position: relative; padding-block: var(--space-7); }
+  .hero__media { order: 2; }
+  .hero__facts-wrap { order: 3; }
+  .hero__content { max-width: 40rem; }
   .hero__tagline {
-    font-size: var(--text-4xl);
-    font-style: italic;
-    font-weight: 900;
-    line-height: 0.9;
-    letter-spacing: -0.01em;
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
     color: #fff;
   }
-  .hero__tagline em { font-style: inherit; color: var(--color-accent); }
-  .hero__subtitle {
-    max-width: 36ch;
-    font-size: var(--text-lg);
-    font-weight: 600;
-    font-stretch: 100%;
+  .hero__tagline span { color: var(--gold-400); }
+  .hero h1 { font-size: clamp(2.375rem, 1.6rem + 3.1vw, 4rem); }
+  .hero__lead {
+    margin-top: var(--space-5);
+    max-width: 50ch;
+    font-size: var(--text-md);
     line-height: var(--leading-snug);
-    text-transform: none;
-    letter-spacing: 0;
-    color: #fff;
+    color: var(--color-text-inverse-muted);
   }
   .hero__actions { margin-top: var(--space-6); }
 
-  .hero__media { position: relative; }
   .hero__media img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
     object-fit: cover;
-    object-position: 50% 35%;
-    border-radius: var(--radius-sm);
+    object-position: 50% 40%;
   }
   @media (min-width: 45em) and (max-width: 59.99em) {
-    .hero__media img { aspect-ratio: 3 / 2; }
+    .hero__media img { aspect-ratio: 16 / 9; }
   }
   @media (min-width: 60em) {
-    .hero__media img { aspect-ratio: 4 / 5; }
+    .hero__inner { padding-block: var(--space-8); min-height: 34rem; display: flex; align-items: center; }
+    .hero__content { max-width: min(40rem, 52%); }
+    .hero__media {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 42%;
+    }
+    .hero__media picture, .hero__media img { height: 100%; }
+    .hero__media img { aspect-ratio: auto; object-position: 50% 35%; }
   }
 
-  /* ----------------------------------------------------------
-     CREDENTIALS
-     The facts a customer checks before calling, in one ruled
-     strip. Definition list, because each is a label and a value.
-     ---------------------------------------------------------- */
-  .credentials { background: var(--color-surface); border-bottom: var(--rule); }
-  .credentials__list {
+  /* Facts along the foot of the hero: four columns on a hairline. */
+  .hero__facts-wrap { position: relative; background: var(--navy-950); border-top: var(--rule-inverse); }
+  .facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .credentials__item {
-    padding: var(--space-5) var(--space-4);
-    border-bottom: var(--rule);
-  }
-  .credentials__item:nth-child(odd) { padding-left: 0; border-right: var(--rule); }
-  .credentials__item:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
-  .credentials dt {
+  .facts > div { padding: var(--space-5) var(--space-4) var(--space-5) 0; border-bottom: var(--rule-inverse); }
+  .facts > div:nth-child(even) { padding-left: var(--space-4); border-left: var(--rule-inverse); }
+  .facts > div:nth-last-child(-n + 2) { border-bottom: 0; }
+  .facts dt {
     font-size: var(--text-2xs);
     font-weight: 700;
+    font-stretch: var(--label-stretch);
     text-transform: uppercase;
     letter-spacing: var(--tracking-label);
-    color: var(--color-text-muted);
+    color: var(--color-text-subtle);
   }
-  .credentials dd {
+  .facts dd {
     margin-top: var(--space-1);
-    font-size: var(--text-md);
-    font-weight: 800;
-    font-stretch: 88%;
-    line-height: var(--leading-tight);
-    text-transform: uppercase;
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    color: var(--color-text);
   }
+  .facts dd a { text-decoration: underline; text-decoration-color: var(--color-accent-line); text-underline-offset: 0.2em; }
   @media (min-width: 60em) {
-    .credentials__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .credentials__item,
-    .credentials__item:nth-child(odd) {
-      padding: var(--space-6) var(--space-5);
-      border-bottom: 0;
-      border-right: var(--rule);
-    }
-    .credentials__item:first-child { padding-left: 0; }
-    .credentials__item:last-child,
-    .credentials__item:last-child:nth-child(odd) { grid-column: auto; border-right: 0; padding-right: 0; }
+    .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .facts > div,
+    .facts > div:nth-child(even) { padding: var(--space-5) var(--space-5); border-bottom: 0; border-left: var(--rule-inverse); }
+    .facts > div:first-child { padding-left: 0; border-left: 0; }
+    .surface-dark .facts dd, .hero__facts-wrap .facts dd { font-size: var(--text-md); }
   }
+  .hero__facts-wrap .facts dt { color: var(--color-text-inverse-subtle); }
+  .hero__facts-wrap .facts dd { color: #fff; }
 
   /* ----------------------------------------------------------
      SECTION HEAD
-     Left-aligned on the content edge. The split variant puts a
-     supporting paragraph beside the heading on wide screens, so
-     the heading block doesn't leave half the row empty.
+     Eyebrow, heading, and (split) a supporting paragraph beside
+     it on wide screens, aligned to the heading's baseline area.
      ---------------------------------------------------------- */
-  .section-head { max-width: 46rem; margin-bottom: var(--stack-heading); }
-  .section-head > p { margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--text-md); line-height: var(--leading-snug); }
-  .section-head--split { max-width: none; display: grid; gap: var(--space-4) var(--split-gap); align-items: end; }
-  .section-head__link { justify-self: start; }
-  .section-head--split > p,
+  .section-head { max-width: 48rem; margin-bottom: var(--stack-heading); }
+  .section-head > p:not(.eyebrow) { margin-top: var(--space-4); color: var(--color-text-muted); font-size: var(--text-md); line-height: var(--leading-snug); }
+  .section-head--split { max-width: none; display: grid; gap: var(--space-5) var(--split-gap); align-items: end; }
+  .section-head--split > p:not(.eyebrow),
   .section-head--split .section-head__aside { margin-top: 0; }
   .section-head__aside { color: var(--color-text-muted); max-width: var(--measure-narrow); }
-  /* The sentence under a section heading. */
+  .section-head__aside > * + * { margin-top: var(--space-4); }
   .section-intro {
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
     max-width: var(--measure-narrow);
     font-size: var(--text-md);
     line-height: var(--leading-snug);
     color: var(--color-text-muted);
   }
-  .section-head__aside .link-arrow { margin-top: var(--space-3); }
   @media (min-width: 60em) {
-    .section-head--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    .section-head--split { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .section-head--split .section-head__aside { padding-bottom: 0.3em; }
   }
 
   /* ----------------------------------------------------------
-     SERVICE OVERVIEW (home)
-     One service shown large with a photograph, the rest as an
-     index: name, one line, arrow. An index is how people scan a
-     list of trades; a grid of identical boxes is not.
+     SEGMENTS (home)
+     Residential and commercial, side by side: a photograph, the
+     audience, a sentence, and the services as a ruled link list.
+     Open composition; nothing is boxed.
      ---------------------------------------------------------- */
-  .service-overview { display: grid; gap: var(--space-7); }
-  @media (min-width: 60em) {
-    .service-overview { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--split-gap); align-items: start; }
+  .segments { display: grid; gap: var(--space-8) var(--split-gap); }
+  @media (min-width: 60em) { .segments { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .segment__media { display: block; overflow: hidden; background: var(--navy-900); }
+  .segment__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform var(--dur-slow) var(--ease); }
+  .segment:hover .segment__media img { transform: scale(1.025); }
+  .segment__body { padding-top: var(--space-6); }
+  .segment__title { font-size: var(--text-xl); }
+  .segment__title a:hover { text-decoration: underline; text-decoration-color: var(--color-accent-line); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
+  .segment__body > p:not(.eyebrow) { margin-top: var(--space-3); color: var(--color-text-muted); max-width: var(--measure-narrow); }
+  .segment .link-list { margin-top: var(--space-5); }
+  .segment .link-arrow { margin-top: var(--space-5); }
+
+  /* LINK LIST: ruled rows, a name and an arrow. */
+  .link-list { list-style: none; padding: 0; border-top: var(--rule-heavy); }
+  .link-list li { border-bottom: var(--rule); }
+  .link-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: 3rem;
+    padding-block: var(--space-2);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    transition: color var(--dur-fast) var(--ease);
+  }
+  .link-list a .icon { color: var(--color-text-subtle); width: 1.1em; height: 1.1em; transition: transform var(--dur) var(--ease), color var(--dur-fast) var(--ease); }
+  .link-list a:hover .icon { color: var(--color-accent-text); transform: translateX(3px); }
+  .link-list a:hover { color: var(--color-accent-text); }
+  .surface-dark .link-list a:hover .icon { color: var(--gold-400); }
+  @media (min-width: 30em) {
+    .link-list--2col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); border-top: 0; }
+    .link-list--2col li:nth-child(-n + 2) { border-top: var(--rule-heavy); }
   }
 
-  .service-feature__media { display: block; overflow: hidden; border-radius: var(--radius-sm); background: var(--navy-950); }
-  .service-feature__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
-  .service-feature__body { padding-top: var(--space-5); }
-  .service-feature__title { font-size: var(--text-xl); }
-  .service-feature__title a:hover { color: var(--color-accent-text); }
-  .service-feature__body > p { margin-top: var(--space-3); color: var(--color-text-muted); max-width: var(--measure-narrow); }
-  .service-feature__body .rule-list { margin-block: var(--space-5); }
-
+  /* ----------------------------------------------------------
+     SERVICE INDEX (town pages, 404): name, one line, arrow.
+     ---------------------------------------------------------- */
   .service-index { list-style: none; padding: 0; border-top: var(--rule-heavy); }
   .service-index__item { border-bottom: var(--rule); }
   .service-index__link {
@@ -959,42 +994,30 @@
     align-items: center;
     gap: var(--space-1) var(--space-5);
     padding: var(--space-4) 0;
-    transition: padding var(--dur) var(--ease);
   }
-  .service-index__name {
-    font-size: var(--text-md);
-    font-weight: 800;
-    font-stretch: 88%;
-    text-transform: uppercase;
-    line-height: var(--leading-tight);
-  }
+  .service-index__name { font-size: var(--text-md); font-weight: 700; font-stretch: 92%; letter-spacing: -0.01em; line-height: var(--leading-tight); }
   .service-index__desc { grid-column: 1; font-size: var(--text-sm); color: var(--color-text-muted); }
-  .service-index__link .icon {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    color: var(--color-accent-text);
-  }
-  .service-index__link:hover .service-index__name { color: var(--color-accent-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .service-index__link .icon { grid-column: 2; grid-row: 1 / span 2; color: var(--color-text-subtle); transition: transform var(--dur) var(--ease), color var(--dur-fast) var(--ease); }
+  .service-index__link:hover .service-index__name { text-decoration: underline; text-decoration-color: var(--color-accent-line); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .service-index__link:hover .icon { color: var(--color-accent-text); transform: translateX(3px); }
   @media (min-width: 45em) {
     .service-index--columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); border-top: 0; }
     .service-index--columns .service-index__item:nth-child(-n + 2) { border-top: var(--rule-heavy); }
   }
+  @media (min-width: 75em) {
+    .service-index--columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .service-index--columns .service-index__item:nth-child(3) { border-top: var(--rule-heavy); }
+  }
 
   /* ----------------------------------------------------------
      RULE LIST
-     The one list treatment on the site: a heavy rule on top, rows
-     separated by hairlines, no bullets, no icons. It is the same
-     shape as the service index, the town links and the FAQ, so a
-     list never looks like it came from another template. The
-     emergency variant swaps the top rule for red.
-
-     Rules are drawn from the color tokens directly (not --rule),
-     so they re-color correctly on dark surfaces.
+     The one plain-list treatment: a heavy rule on top, hairline
+     rows, no bullets or icons.
      ---------------------------------------------------------- */
   .rule-list {
     list-style: none;
     padding: 0;
-    border-top: 3px solid var(--color-border-heavy);
+    border-top: 2px solid var(--color-border-heavy);
   }
   .rule-list li {
     padding-block: var(--space-3);
@@ -1009,60 +1032,77 @@
       column-gap: var(--space-6);
       border-top: 0;
     }
-    .rule-list--columns li:nth-child(-n + 2) { border-top: 3px solid var(--color-border-heavy); }
+    .rule-list--columns li:nth-child(-n + 2) { border-top: 2px solid var(--color-border-heavy); }
     .rule-list--emergency.rule-list--columns li:nth-child(-n + 2) { border-top-color: var(--color-emergency); }
   }
 
   /* ----------------------------------------------------------
-     FEATURE BAND (image + text, used for commercial and company)
+     COMPANY (home): statement and figures on navy.
      ---------------------------------------------------------- */
-  .feature-band { display: grid; gap: var(--space-7); align-items: center; }
-  .feature-band__media img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-sm); }
-  .feature-band__body > p { margin-top: var(--space-4); max-width: var(--measure-narrow); }
-  .feature-band__body .rule-list { margin-block: var(--space-5) var(--space-6); }
-  @media (min-width: 60em) {
-    .feature-band { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--split-gap); }
-    .feature-band--reverse .feature-band__media { order: 2; }
+  .company { display: grid; gap: var(--space-8) var(--split-gap); }
+  @media (min-width: 60em) { .company { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } }
+  .company__body > p:not(.eyebrow) { margin-top: var(--space-5); max-width: var(--measure-narrow); }
+  .company__body .link-arrow { margin-top: var(--space-6); }
+
+  .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid var(--color-border-heavy); }
+  .stats > div { padding: var(--space-5) var(--space-4) var(--space-6) 0; border-bottom: 1px solid var(--color-border); }
+  .stats > div:nth-child(even) { padding-left: var(--space-5); border-left: 1px solid var(--color-border); }
+  .stats dt { order: 2; margin-top: var(--space-2); font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-text-muted); max-width: 26ch; }
+  .stats > div { display: flex; flex-direction: column; }
+  .stats dd {
+    order: 1;
+    font-size: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
+    font-weight: 700;
+    font-stretch: 78%;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    font-variant-numeric: tabular-nums;
   }
+  .stats dd small { font-size: 0.45em; font-stretch: 85%; letter-spacing: 0; margin-left: 0.15em; color: var(--color-accent-text); }
 
   /* ----------------------------------------------------------
      EMERGENCY
-     An open section like the others, not a boxed alert. Red is
-     used once: the call button, and the rule over the list that
-     ties the two together.
      ---------------------------------------------------------- */
   @media (min-width: 60em) { .emergency .split { align-items: center; } }
   .emergency__intro .button-row { margin-top: var(--space-6); }
   .emergency__more { margin-top: var(--space-5); }
 
-
   /* ----------------------------------------------------------
-     PROCESS
-     Numbered steps on a single rule. Numbers are content (the
-     order matters), so this is an <ol> and CSS draws the counter.
+     PROCESS: numbered steps on a rule.
      ---------------------------------------------------------- */
-  .process { list-style: none; padding: 0; counter-reset: step; display: grid; gap: var(--space-5); }
+  .process { list-style: none; padding: 0; counter-reset: step; display: grid; gap: var(--space-6); }
   .process__step {
     counter-increment: step;
     position: relative;
     padding-top: var(--space-5);
-    border-top: var(--rule-heavy);
+    border-top: 1px solid var(--color-border-strong);
+  }
+  .process__step::after {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 2.5rem;
+    height: 3px;
+    background: var(--color-accent);
   }
   .process__step::before {
     content: counter(step, decimal-leading-zero);
     display: block;
-    margin-bottom: var(--space-3);
-    font-size: var(--text-xl);
-    font-weight: 800;
-    font-stretch: 80%;
+    margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    font-stretch: var(--label-stretch);
+    letter-spacing: var(--tracking-label);
     line-height: 1;
-    color: var(--color-accent-text);
+    color: var(--color-text-subtle);
     font-variant-numeric: tabular-nums;
   }
-  .process__step h3 { margin-bottom: var(--space-2); }
+  .process__step h3 { margin-bottom: var(--space-3); font-size: var(--text-md); }
   .process__step p { color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--leading-body); max-width: 38ch; }
   @media (min-width: 45em) {
-    .process { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-6); }
+    .process { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: var(--space-7); }
   }
   @media (min-width: 60em) {
     .process--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1070,10 +1110,7 @@
   }
 
   /* ----------------------------------------------------------
-     REVIEWS
-     The Common Ninja widget pulls Google reviews. It is loaded
-     only when the section approaches the viewport. Until then,
-     and if it never loads, the fallback says where to read them.
+     REVIEWS (Common Ninja widget, loaded near the viewport)
      ---------------------------------------------------------- */
   .profile-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); }
   .profile-links a {
@@ -1081,78 +1118,65 @@
     align-items: center;
     gap: var(--space-2);
     min-height: 2.75rem;
-    font-weight: 650;
+    font-weight: 600;
     font-size: var(--text-sm);
     color: var(--color-text);
     border-bottom: 2px solid transparent;
     transition: border-color var(--dur-fast) var(--ease);
   }
   .profile-links a:hover { border-color: var(--color-accent); }
-  .profile-links .icon { color: var(--color-text-muted); width: 0.95em; height: 0.95em; }
+  .profile-links .icon { color: var(--color-text-subtle); width: 0.95em; height: 0.95em; }
 
-  /* The widget draws itself (inside its own shadow root) whenever
-     its script arrives. Nothing of ours sits on top of it or claims
-     it is loading: the link to Google below is always there, in
-     normal flow, whether or not the widget ever renders. */
-  .reviews__embed {
-    padding-top: var(--space-5);
-    border-top: var(--rule-heavy);
-  }
+  .reviews__embed { padding-top: var(--space-5); border-top: var(--rule-heavy); }
   .reviews__more { margin-top: var(--space-5); }
 
   /* ----------------------------------------------------------
-     SERVICE AREA (home and hub)
+     SERVICE AREA
      ---------------------------------------------------------- */
-  .area-map { overflow: hidden; border-radius: var(--radius-sm); border: var(--rule); background: var(--color-surface-alt); }
+  .area-map { overflow: hidden; border: var(--rule); background: var(--color-surface-alt); }
   .area-map img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  /* Stacked full width on a tablet, a square map is taller than the
-     screen. The crop keeps every pin. */
   @media (min-width: 45em) and (max-width: 59.99em) {
     .area-map img { aspect-ratio: 3 / 2; object-position: 50% 40%; }
   }
 
-  .town-links { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); border-top: var(--rule-heavy); }
+  .town-links { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
+  .town-links li:nth-child(-n + 2) { border-top: var(--rule-heavy); }
   .town-links a {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
     min-height: 3.25rem;
-    font-weight: 750;
-    font-stretch: 90%;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
+    font-weight: 600;
     border-bottom: var(--rule);
     transition: color var(--dur-fast) var(--ease);
   }
-  .town-links a .icon { color: var(--color-accent-text); }
-  .town-links a:hover { color: var(--color-accent-text); }
-  .town-links a[aria-current] { color: var(--color-accent-text); }
+  .town-links a .icon { color: var(--color-text-subtle); width: 1.1em; height: 1.1em; transition: transform var(--dur) var(--ease), color var(--dur-fast) var(--ease); }
+  .town-links a:hover .icon { color: var(--color-accent-text); transform: translateX(3px); }
+  .town-links a[aria-current] { color: var(--color-accent-text); text-decoration: underline; text-decoration-color: var(--color-accent-line); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 
-  .region-grid { display: grid; gap: var(--space-6); }
+  .region-grid { display: grid; gap: var(--space-7); }
   @media (min-width: 45em) { .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
   @media (min-width: 60em) { .region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .region__title { padding-bottom: var(--space-3); border-bottom: var(--rule-heavy); }
+  .region__title { padding-bottom: var(--space-3); border-bottom: var(--rule-heavy); font-size: var(--text-md); }
   .region__list { list-style: none; padding: 0; }
   .region__list li { border-bottom: var(--rule); }
   .region__list span,
   .region__list a { display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; color: var(--color-text-muted); }
-  .region__list a { color: var(--color-text); font-weight: 700; }
-  .region__list a .icon { color: var(--color-accent-text); }
+  .region__list a { color: var(--color-text); font-weight: 600; }
+  .region__list a .icon { color: var(--color-text-subtle); width: 1.1em; height: 1.1em; }
   .region__list a:hover { color: var(--color-accent-text); }
+  .region__list a:hover .icon { color: var(--color-accent-text); }
 
   /* ----------------------------------------------------------
-     FAQ
-     Native <details>. Items sharing a `name` behave as an
-     exclusive accordion where supported and as independent
-     disclosures elsewhere; both are fine. No JavaScript.
+     FAQ (native <details>, exclusive where supported)
      ---------------------------------------------------------- */
-  .faq-layout { display: grid; gap: var(--space-6) var(--space-8); }
+  .faq-layout { display: grid; gap: var(--space-6) var(--split-gap); }
   @media (min-width: 60em) {
-    .faq-layout { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+    .faq-layout { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); }
     .faq-layout__head { position: sticky; top: calc(var(--header-height) + var(--space-6)); align-self: start; }
   }
-  .faq-layout__head > p { margin-top: var(--space-4); color: var(--color-text-muted); }
+  .faq-layout__head > p:not(.eyebrow) { margin-top: var(--space-4); color: var(--color-text-muted); }
 
   .faq { border-top: var(--rule-heavy); }
   .faq__item { border-bottom: var(--rule); }
@@ -1160,10 +1184,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-4);
-    padding-block: var(--space-4);
+    gap: var(--space-5);
+    padding-block: var(--space-5);
     font-size: var(--text-md);
-    font-weight: 700;
+    font-weight: 600;
     line-height: var(--leading-snug);
     cursor: pointer;
     list-style: none;
@@ -1171,7 +1195,7 @@
   }
   .faq__question::-webkit-details-marker { display: none; }
   .faq__question:hover { color: var(--color-accent-text); }
-  .faq__marker { position: relative; width: 1rem; height: 1rem; flex-shrink: 0; }
+  .faq__marker { position: relative; width: 0.875rem; height: 0.875rem; flex-shrink: 0; }
   .faq__marker::before,
   .faq__marker::after {
     content: '';
@@ -1181,125 +1205,143 @@
     top: 50%;
     height: 2px;
     margin-top: -1px;
-    background: var(--color-accent-text);
+    background: var(--color-text);
     transition: transform var(--dur) var(--ease);
   }
   .faq__marker::after { transform: rotate(90deg); }
   .faq__item[open] .faq__marker::after { transform: rotate(0deg); }
-  .faq__answer { padding-bottom: var(--space-5); color: var(--color-text); max-width: var(--measure); }
+  .faq__item[open] .faq__marker::before { background: var(--color-accent-hover); }
+  .faq__item[open] .faq__marker::after { background: var(--color-accent-hover); }
+  .faq__answer { padding-bottom: var(--space-6); color: var(--color-text-muted); max-width: var(--measure); }
 
   /* ----------------------------------------------------------
-     CTA BAND
-     Closes a page with the two ways to act. Split, not centred:
-     the reason on the left, the phone number large on the right.
+     CTA BAND: closes a page. Reason left, two actions right.
      ---------------------------------------------------------- */
   .cta-band {
+    position: relative;
     padding-block: var(--section-space-sm);
-    border-top: 4px solid var(--color-accent);
+    background: var(--navy-800);
+  }
+  .cta-band::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: min(33%, 24rem);
+    height: 4px;
+    background: var(--color-accent);
   }
   .cta-band__inner { display: grid; gap: var(--space-6); align-items: center; }
   .cta-band h2 { font-size: var(--text-2xl); }
-  .cta-band__body > p { margin-top: var(--space-3); max-width: var(--measure-narrow); }
+  .cta-band__body > p { margin-top: var(--space-4); max-width: var(--measure-narrow); }
   @media (min-width: 60em) {
     .cta-band__inner { grid-template-columns: minmax(0, 1fr) auto; gap: var(--split-gap); }
     .cta-band__actions { justify-content: flex-end; }
   }
-  .cta-band--emergency { border-top-color: var(--color-emergency); }
+  .cta-band--emergency::before { background: var(--color-emergency); }
 
   /* ----------------------------------------------------------
      PAGE HEADER (inner pages)
-     Breadcrumbs, title, lead. Variants add a photograph or a
-     facts strip; which one depends on what the page has to show.
+     Breadcrumbs, eyebrow, title, lead, actions. The media variant
+     bleeds its photograph off the right edge on wide screens,
+     the same composition as the home hero.
      ---------------------------------------------------------- */
-  .page-header { padding-block: var(--space-7) var(--space-8); }
-  .page-header__grid { display: grid; gap: var(--space-7); align-items: end; }
+  .page-header { position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .page-header__inner { order: 1; position: relative; padding-block: var(--space-6) var(--space-8); }
+  .page-header__photo { order: 2; }
+  .page-header__facts { order: 3; }
+  @media (max-width: 59.99em) { .page-header--media .page-header__inner { padding-bottom: var(--space-7); } }
+  .page-header__grid { display: grid; gap: var(--space-7); align-items: center; }
   .page-header__grid > * { min-width: 0; }
-  .page-header h1 { max-width: 20ch; }
-  .page-header__lead { margin-top: var(--space-5); max-width: var(--measure-narrow); font-size: var(--text-md); line-height: var(--leading-snug); }
+  .page-header h1 { max-width: 22ch; }
+  .page-header__lead { margin-top: var(--space-5); max-width: var(--measure-narrow); font-size: var(--text-md); line-height: var(--leading-snug); color: var(--color-text-inverse-muted); }
   .page-header .button-row { margin-top: var(--space-6); }
-  .page-header__media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-sm); }
-  /* A brand mark, not a photograph: shown whole, never cropped. */
-  .page-header .page-header__media--mark img { width: min(18rem, 70%); aspect-ratio: auto; object-fit: contain; margin-inline: auto; border-radius: 0; }
-  @media (min-width: 60em) {
-    .page-header { padding-block: var(--space-8) var(--space-9); }
-    .page-header--media .page-header__grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
-    .page-header--media .page-header__media img { aspect-ratio: 5 / 4; }
-    .page-header--portrait .page-header__media img { aspect-ratio: 4 / 5; max-height: 34rem; }
-  }
-  .page-header--compact { padding-block: var(--space-6) var(--space-7); }
-  .page-header--compact h1 { font-size: var(--text-2xl); }
 
-  .page-header--emergency { border-top: 6px solid var(--color-emergency); }
+  .page-header__photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  @media (min-width: 60em) {
+    .page-header__inner { padding-block: var(--space-6) var(--space-9); }
+    .page-header--media .page-header__inner { min-height: 34rem; display: flex; flex-direction: column; }
+    .page-header--media .page-header__grid { flex: 1; }
+    .page-header--media .page-header__content { max-width: min(38rem, 52%); }
+    .page-header__photo { position: absolute; top: 0; right: 0; bottom: 0; width: 42%; }
+    .page-header__photo picture, .page-header__photo img { height: 100%; }
+    .page-header__photo img { aspect-ratio: auto; }
+    .page-header--portrait .page-header__photo img { object-position: 50% 30%; }
+  }
+
+  /* A brand mark, not a photograph: shown whole. */
+  .page-header__mark img { width: min(17rem, 60%); height: auto; margin-inline: auto; }
+  @media (min-width: 60em) {
+    .page-header--mark .page-header__grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+  }
+
+  .page-header--compact .page-header__inner { padding-bottom: var(--space-8); }
+  .page-header--compact h1 { font-size: var(--text-3xl); }
+
+  .page-header--emergency { border-top: 4px solid var(--color-emergency); }
   .page-header__phone {
     display: inline-flex;
     align-items: center;
     gap: var(--space-3);
     margin-top: var(--space-6);
     font-size: var(--text-3xl);
-    font-weight: 800;
-    font-stretch: 82%;
+    font-weight: 700;
+    font-stretch: 80%;
     line-height: 1;
+    letter-spacing: -0.01em;
     color: #fff;
   }
-  .page-header__phone .icon { width: 0.7em; height: 0.7em; color: var(--color-accent); }
+  .page-header__phone .icon { width: 0.65em; height: 0.65em; color: var(--color-emergency); }
   .page-header__phone:hover { color: var(--color-accent); }
 
-  /* Facts strip at the foot of a page header. */
-  .header-facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
-    gap: var(--space-5);
-    margin-top: var(--space-7);
-    padding-top: var(--space-5);
-    border-top: var(--rule-inverse);
+  /* Facts at the foot of a page header, on a darker floor. */
+  .page-header__facts { position: relative; background: var(--navy-950); border-top: var(--rule-inverse); }
+  .page-header__facts .facts dt { color: var(--color-text-inverse-subtle); }
+  .page-header__facts .facts dd { color: #fff; }
+  @media (min-width: 60em) {
+    .page-header__facts .facts { grid-template-columns: repeat(var(--facts, 3), minmax(0, 1fr)); }
   }
-  .header-facts dt {
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
-    color: var(--color-text-inverse-subtle);
-  }
-  .header-facts dd { margin-top: var(--space-1); font-weight: 700; color: #fff; line-height: var(--leading-snug); }
 
-  .breadcrumbs { margin-bottom: var(--space-5); font-size: var(--text-xs); }
+  .breadcrumbs { margin-bottom: var(--space-7); font-size: var(--text-xs); }
   .breadcrumbs ol { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .breadcrumbs li { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-text-inverse-subtle); }
-  .breadcrumbs li + li::before { content: '/'; color: var(--navy-600); }
-  .breadcrumbs a { color: var(--color-text-inverse-muted); text-decoration: underline; text-decoration-color: var(--navy-600); text-underline-offset: 0.25em; }
-  .breadcrumbs a:hover { color: var(--color-accent); text-decoration-color: currentColor; }
+  .breadcrumbs li + li::before { content: '/'; color: var(--navy-500); }
+  .breadcrumbs a { color: var(--color-text-inverse-muted); }
+  .breadcrumbs a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.25em; }
 
   /* ----------------------------------------------------------
      PROSE
-     Long-form copy: story, service explanation, policy.
      ---------------------------------------------------------- */
   .prose { max-width: var(--measure); }
   .prose > * + * { margin-top: var(--space-4); }
-  .prose > h2 { margin-top: var(--space-7); font-size: var(--text-xl); }
+  .prose > h2 { margin-top: var(--space-8); font-size: var(--text-xl); }
   .prose > h2:first-child { margin-top: 0; }
+  .prose > h2 + * { margin-top: var(--space-4); }
   .prose > h3 { margin-top: var(--space-6); }
   .prose .lead { font-size: var(--text-md); line-height: var(--leading-snug); color: var(--color-text); }
   .prose ul { padding-left: 1.25rem; }
   .prose li + li { margin-top: var(--space-2); }
-  .prose li::marker { color: var(--color-accent-text); }
-  .prose p, .prose li { color: var(--color-text); }
+  .prose li::marker { color: var(--gold-500); }
+  .prose p, .prose li { color: var(--color-text-muted); }
+  .prose .lead { color: var(--color-text); }
   .prose strong { color: var(--color-text); }
+  .prose > .eyebrow + h2 { margin-top: 0; }
+  .prose--legal p, .prose--legal li { color: var(--color-text); }
 
   /* ----------------------------------------------------------
-     ASIDE PANEL
-     A bordered panel that sits beside prose: "call us if you
-     notice", credentials, nearby towns.
+     ASIDE PANEL (beside prose)
      ---------------------------------------------------------- */
   .aside-panel h2,
-  .aside-panel h3 { font-size: var(--text-md); font-stretch: 88%; margin-bottom: var(--space-4); }
+  .aside-panel h3 { font-size: var(--text-lg); margin-bottom: var(--space-4); }
   .aside-panel .button { margin-top: var(--space-5); }
   @media (min-width: 60em) { .aside-panel { padding-top: var(--space-2); } }
 
   .urgent-note {
     display: block;
     margin-top: var(--space-1);
-    font-size: var(--text-xs);
+    font-size: var(--text-2xs);
     font-weight: 700;
+    font-stretch: var(--label-stretch);
     text-transform: uppercase;
     letter-spacing: var(--tracking-label);
     color: var(--color-emergency-text);
@@ -1308,7 +1350,7 @@
   /* ----------------------------------------------------------
      OPTIONS (two-way comparison)
      ---------------------------------------------------------- */
-  .options { display: grid; gap: var(--space-6); }
+  .options { display: grid; gap: var(--space-7); }
   @media (min-width: 45em) { .options { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); } }
   .options__item { padding-top: var(--space-5); border-top: var(--rule-heavy); }
   .options__item h3 { margin-bottom: var(--space-3); font-size: var(--text-lg); }
@@ -1317,33 +1359,32 @@
   .options__note { margin-top: var(--space-6); color: var(--color-text-muted); }
 
   /* ----------------------------------------------------------
-     CALLOUT
-     Safety information, set like the rest of the page: a heavy
-     rule on top (amber, or red for emergencies), a heading, and
-     plain text or a ruled list. Nothing is boxed.
+     CALLOUT (safety information)
      ---------------------------------------------------------- */
-  .callout { max-width: 46rem; padding-top: var(--space-4); border-top: 3px solid var(--color-accent); }
+  .callout { max-width: 48rem; padding-left: var(--space-5); border-left: 3px solid var(--color-accent); }
   .callout h3 { font-size: var(--text-md); }
-  .callout p { margin-top: var(--space-3); color: var(--color-text); }
+  .callout p { margin-top: var(--space-3); color: var(--color-text-muted); }
   .callout ul { list-style: none; padding: 0; margin-top: var(--space-3); }
-  .callout ul li { padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); line-height: var(--leading-snug); }
+  .callout ul li { padding-block: var(--space-3); border-bottom: 1px solid var(--color-border); line-height: var(--leading-snug); color: var(--color-text-muted); }
+  .callout ul li:last-child { border-bottom: 0; }
   .callout--after { margin-top: var(--space-8); }
-  .callout--emergency { border-top-color: var(--color-emergency); }
+  .callout--emergency { border-left-color: var(--color-emergency); }
 
-  /* Ordered safety steps (emergency page): numbered rows. */
   .safety-steps { list-style: none; padding: 0; margin-top: var(--space-5); counter-reset: s; }
   .safety-steps li {
     counter-increment: s;
     display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr);
+    grid-template-columns: 2.25rem minmax(0, 1fr);
     padding-block: var(--space-3);
     border-bottom: 1px solid var(--color-border);
     font-weight: 600;
     line-height: var(--leading-snug);
   }
+  .safety-steps li:last-child { border-bottom: 0; }
   .safety-steps li::before {
-    content: counter(s);
-    font-weight: 800;
+    content: counter(s, decimal-leading-zero);
+    font-weight: 700;
+    font-stretch: var(--label-stretch);
     color: var(--color-emergency-text);
     font-variant-numeric: tabular-nums;
   }
@@ -1357,74 +1398,75 @@
   .data-table thead th {
     font-size: var(--text-2xs);
     font-weight: 700;
+    font-stretch: var(--label-stretch);
     text-transform: uppercase;
     letter-spacing: var(--tracking-label);
-    color: var(--color-text-muted);
+    color: var(--color-text-subtle);
   }
-  .data-table tbody th { font-weight: 800; font-stretch: 88%; text-transform: uppercase; white-space: nowrap; }
+  .data-table tbody th { font-weight: 700; white-space: nowrap; }
   .data-table td { color: var(--color-text-muted); }
   .table-note { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
   .table-block h3 { margin-bottom: var(--space-4); }
 
   /* ----------------------------------------------------------
      SCOPE GROUPS / CAPABILITIES
-     Grouped lists under ruled headings, in columns.
      ---------------------------------------------------------- */
-  .scope-groups { display: grid; gap: var(--space-6) var(--space-7); }
+  .scope-groups { display: grid; gap: var(--space-7) var(--space-7); }
   @media (min-width: 45em) { .scope-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 60em) { .scope-groups--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .scope-group h3 { margin-bottom: var(--space-3); }
+  .scope-group h3 { margin-bottom: var(--space-4); font-size: var(--text-md); }
+  .scope-group .rule-list li { color: var(--color-text-muted); }
 
   /* ----------------------------------------------------------
-     GALLERY
-     Real job photos. A plain grid with honest captions; no
-     lightbox, no carousel.
+     GALLERY: real job photos, square-cornered grid.
      ---------------------------------------------------------- */
-  .gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
-  @media (min-width: 60em) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); } }
+  .gallery { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  @media (min-width: 60em) { .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); } }
   .gallery--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   @media (min-width: 60em) { .gallery--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  .gallery img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--radius-xs);
-    background: var(--color-surface-alt);
-  }
+  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-surface-alt); }
   .gallery--portrait img { aspect-ratio: 3 / 4; }
 
   /* ----------------------------------------------------------
-     FOCUS LIST (location pages)
-     Three local considerations, each linked to the service that
-     deals with it.
+     FOCUS LIST: three or four short points under a rule.
      ---------------------------------------------------------- */
-  .focus-list { list-style: none; padding: 0; display: grid; gap: var(--space-6); counter-reset: focus; }
+  .focus-list { list-style: none; padding: 0; display: grid; gap: var(--space-7); }
   @media (min-width: 60em) { .focus-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); } }
   @media (min-width: 45em) { .focus-list--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 75em) { .focus-list--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); } }
-  .focus-list__item { padding-top: var(--space-5); border-top: var(--rule-heavy); display: flex; flex-direction: column; }
-  .focus-list__item h3 { margin-bottom: var(--space-3); }
+  .focus-list__item { position: relative; padding-top: var(--space-5); border-top: 1px solid var(--color-border-strong); display: flex; flex-direction: column; }
+  .focus-list__item::before { content: ''; position: absolute; top: -1px; left: 0; width: 2.5rem; height: 3px; background: var(--color-accent); }
+  .focus-list__item h3 { margin-bottom: var(--space-3); font-size: var(--text-md); }
   .focus-list__item p { color: var(--color-text-muted); margin-bottom: var(--space-4); }
   .focus-list__item .link-arrow { margin-top: auto; }
 
   /* ----------------------------------------------------------
      SERVICE DIRECTORY (services hub)
-     One row per service: name and summary, then what it covers,
-     then the link. Reads like a contractor's scope sheet.
      ---------------------------------------------------------- */
-  .service-directory { list-style: none; padding: 0; border-top: var(--rule-heavy); }
+  .service-directory { list-style: none; padding: 0; border-top: var(--rule-heavy); counter-reset: svc; }
   .service-directory__row {
+    counter-increment: svc;
     display: grid;
     gap: var(--space-3) var(--space-7);
     padding-block: var(--space-6);
     border-bottom: var(--rule);
   }
   .service-directory__row h3 { font-size: var(--text-lg); }
-  .service-directory__row h3 a:hover { color: var(--color-accent-text); }
+  .service-directory__row h3::before {
+    content: counter(svc, decimal-leading-zero);
+    display: block;
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    font-stretch: var(--label-stretch);
+    letter-spacing: var(--tracking-label);
+    color: var(--color-text-subtle);
+  }
+  .service-directory__row h3 a:hover { text-decoration: underline; text-decoration-color: var(--color-accent-line); text-decoration-thickness: 2px; text-underline-offset: 0.18em; }
   .service-directory__summary { margin-top: var(--space-2); color: var(--color-text-muted); max-width: 44ch; }
   .service-directory__scope { color: var(--color-text-muted); font-size: var(--text-sm); }
   @media (min-width: 60em) {
-    .service-directory__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: start; }
+    .service-directory__row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto; align-items: end; }
   }
 
   /* ----------------------------------------------------------
@@ -1432,26 +1474,27 @@
      ---------------------------------------------------------- */
   .detail-list { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
   .detail-list div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--space-4); }
-  .detail-list dt { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--color-text-muted); padding-top: 0.2em; }
+  .detail-list dt { font-size: var(--text-2xs); font-weight: 700; font-stretch: var(--label-stretch); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--color-text-subtle); padding-top: 0.25em; }
   .detail-list dd { font-weight: 600; }
   .detail-list dd .note { font-weight: 400; }
   @media (max-width: 29.99em) { .detail-list div { grid-template-columns: 1fr; gap: var(--space-1); } }
   .detail-list--stacked div { grid-template-columns: 1fr; gap: var(--space-1); }
-  .detail-list dd a:not(.button) { text-decoration: underline; text-decoration-color: var(--color-border-strong); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-  .detail-list dd a:not(.button):hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
+  .detail-list dd a:not(.button) { text-decoration: underline; text-decoration-color: var(--color-accent-line); text-decoration-thickness: 2px; text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .detail-list dd a:not(.button):hover { text-decoration-color: currentColor; }
 
   /* ----------------------------------------------------------
      FORMS
      ---------------------------------------------------------- */
   .form-panel {
-    --panel-pad: clamp(var(--space-5), 3vw, var(--space-7));
+    --panel-pad: clamp(var(--space-5), 3.5vw, var(--space-8));
     padding: var(--panel-pad);
     background: var(--color-surface);
     border: var(--rule);
-    border-top: 4px solid var(--color-accent);
-    border-radius: var(--radius-sm);
+    border-top: 3px solid var(--color-accent);
   }
-  .form-panel__title { font-size: var(--text-xl); margin-bottom: var(--space-6); }
+  .form-panel__head { margin-bottom: var(--space-6); }
+  .form-panel__title { font-size: var(--text-xl); }
+  .form-panel__intro { margin-top: var(--space-3); color: var(--color-text-muted); font-size: var(--text-sm); max-width: 54ch; }
 
   .form-grid { display: grid; gap: var(--space-5); }
   @media (min-width: 30em) {
@@ -1460,11 +1503,11 @@
   }
 
   .field { display: grid; gap: var(--space-2); align-content: start; min-width: 0; }
-  .field__label { font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
-  .field__label .req { color: var(--color-emergency-text); }
+  .field__label { font-size: var(--text-sm); font-weight: 600; color: var(--color-text); }
+  .field__label .req, .form-panel__intro .req { color: var(--color-emergency-text); }
   .field__label .opt,
-  .form-more > summary .opt { font-weight: 400; color: var(--color-text-muted); }
-  .field__hint { font-size: var(--text-xs); color: var(--color-text-muted); }
+  .form-more > summary .opt { font-weight: 400; color: var(--color-text-subtle); }
+  .field__hint { font-size: var(--text-xs); color: var(--color-text-subtle); }
 
   .field__control {
     width: 100%;
@@ -1476,21 +1519,15 @@
     line-height: 1.4;
     color: var(--ink-900);
     background: #fff;
-    border: 1.5px solid var(--stone-300);
+    border: 1px solid var(--grey-300);
     border-radius: var(--radius-sm);
     transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
-  .field__control:hover { border-color: var(--ink-700); }
-  .field__control:focus { outline: none; border-color: var(--navy-950); box-shadow: 0 0 0 3px rgba(232, 160, 32, 0.45); }
-  .field__control::placeholder { color: #8c939d; }
+  .field__control:hover { border-color: var(--ink-500); }
+  .field__control:focus { outline: none; border-color: var(--navy-800); box-shadow: 0 0 0 3px rgba(235, 200, 26, 0.55); }
+  .field__control::placeholder { color: #8a90a6; }
   textarea.field__control { min-height: 7.5rem; resize: vertical; }
 
-  /* iOS Safari draws date inputs with a native minimum width wider
-     than a phone column, centers the value, and ignores width: 100%.
-     Take the native styling off (the native picker still opens on
-     tap), left-align the value, and draw a calendar mark like the
-     select chevron so the field still reads as a date. Scoped to
-     iOS: desktop browsers keep their own picker button. */
   @supports (-webkit-touch-callout: none) {
     input[type='date'].field__control {
       -webkit-appearance: none;
@@ -1498,7 +1535,7 @@
       display: block;
       text-align: left;
       padding-right: 2.5rem;
-      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121a26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 11h18'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.1rem;
+      background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121733' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M16 3v4M8 3v4M3 11h18'/%3E%3C/svg%3E") no-repeat right 0.75rem center / 1.1rem;
     }
     input[type='date'].field__control::-webkit-date-and-time-value { text-align: left; margin: 0; }
     input[type='date'].field__control::-webkit-datetime-edit { padding: 0; }
@@ -1506,7 +1543,7 @@
   select.field__control {
     appearance: none;
     padding-right: 2.5rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121a26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23121733' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.75rem center;
     background-size: 1.1rem;
@@ -1516,9 +1553,6 @@
   .field__error { display: none; font-size: var(--text-sm); font-weight: 600; color: var(--color-emergency-text); }
   .field__error.is-visible { display: flex; gap: var(--space-2); align-items: flex-start; }
 
-
-  /* Optional scheduling fields sit in a disclosure, so the form a
-     person sees first is only what we need to call them back. */
   .form-more { border-top: var(--rule); border-bottom: var(--rule); }
   .form-more > summary {
     display: flex;
@@ -1526,30 +1560,30 @@
     justify-content: space-between;
     gap: var(--space-4);
     min-height: 3.25rem;
-    font-weight: 700;
+    font-weight: 600;
     font-size: var(--text-sm);
     cursor: pointer;
     list-style: none;
   }
   .form-more > summary::-webkit-details-marker { display: none; }
-  .form-more > summary .icon { transition: transform var(--dur) var(--ease); color: var(--color-accent-text); }
+  .form-more > summary .icon { transition: transform var(--dur) var(--ease); color: var(--color-text-subtle); }
   .form-more[open] > summary .icon { transform: rotate(180deg); }
   .form-more__body { padding-bottom: var(--space-5); }
 
-  .form-note { font-size: var(--text-xs); color: var(--color-text-muted); }
-  .form-policy { font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-text); }
+  .form-note { font-size: var(--text-xs); color: var(--color-text-subtle); }
+  .form-policy { font-size: var(--text-sm); line-height: var(--leading-snug); color: var(--color-text-muted); padding-left: var(--space-4); border-left: 2px solid var(--color-accent); }
   .form-policy a { white-space: nowrap; }
-  .form-actions { display: grid; gap: var(--space-3); }
+  .form-actions { display: grid; gap: var(--space-4); }
 
   .form-alert {
     display: none;
     gap: var(--space-3);
     align-items: flex-start;
-    padding-top: var(--space-3);
+    padding: var(--space-3) 0 var(--space-3) var(--space-4);
     font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-emergency-text);
-    border-top: 3px solid var(--color-emergency);
+    border-left: 3px solid var(--color-emergency);
   }
   .form-alert.is-visible { display: flex; }
   .form-alert .icon { color: var(--color-emergency-text); }
@@ -1561,126 +1595,111 @@
   .form-success p + p { margin-top: var(--space-3); }
   .form-success .button { margin-top: var(--space-5); }
 
-  /* The reCAPTCHA notice is printed under the submit button, as
-     Google's terms allow, so the floating badge (which would sit
-     on top of the mobile action bar) can be hidden. */
   .grecaptcha-badge { visibility: hidden; }
-
   .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
-  /* Booking layout: form and a sidebar that stays in view. */
   .booking-layout { display: grid; gap: var(--space-7); align-items: start; }
   @media (min-width: 60em) {
-    .booking-layout { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-8); }
+    .booking-layout { grid-template-columns: minmax(0, 1fr) 21rem; gap: var(--space-8); }
     .booking-layout__aside { position: sticky; top: calc(var(--header-height) + var(--space-5)); }
   }
-  /* Contact sidebar: plain text beside the form, no boxes. The form
-     is the one framed element on the page; the sidebar supports it.
-     Two short blocks, one hairline between them. */
-  .contact-aside { display: grid; gap: var(--space-6); padding-top: var(--space-5); }
-  /* Desktop: first heading on the same line as the form's title
-     (the panel's padding plus its 4px top rule). */
-  @media (min-width: 60em) {
-    .contact-aside { padding-top: calc(clamp(var(--space-5), 3vw, var(--space-7)) + 4px); }
-  }
+  .contact-aside { display: grid; gap: var(--space-6); }
+  @media (min-width: 60em) { .contact-aside { padding-top: var(--space-2); } }
   .contact-aside__block + .contact-aside__block { padding-top: var(--space-6); border-top: var(--rule); }
-  .contact-aside__title {
-    margin-bottom: var(--space-4);
-    font-size: var(--text-md);
-    font-stretch: 88%;
-  }
+  .contact-aside__title { margin-bottom: var(--space-4); font-size: var(--text-md); }
   .contact-aside__note { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); }
-  .contact-aside .detail-list { margin-top: var(--space-5); gap: var(--space-3); }
+  .contact-aside .detail-list { margin-top: var(--space-5); gap: var(--space-4); }
+  .contact-aside__phone { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); font-weight: 700; font-stretch: 82%; letter-spacing: -0.01em; line-height: 1; color: var(--color-text); }
+  .contact-aside__phone .icon { width: 0.7em; height: 0.7em; color: var(--gold-500); }
+  .contact-aside__phone:hover { color: var(--navy-700); text-decoration: underline; text-decoration-color: var(--color-accent-line); text-underline-offset: 0.15em; text-decoration-thickness: 2px; }
 
   .next-steps { list-style: none; padding: 0; counter-reset: next; display: grid; gap: var(--space-4); }
   .next-steps li {
     counter-increment: next;
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr);
+    grid-template-columns: 2rem minmax(0, 1fr);
     font-size: var(--text-sm);
     line-height: var(--leading-snug);
     color: var(--color-text-muted);
   }
   .next-steps li::before {
-    content: counter(next);
-    font-weight: 800;
-    color: var(--color-accent-text);
+    content: counter(next, decimal-leading-zero);
+    font-weight: 700;
+    font-stretch: var(--label-stretch);
+    color: var(--color-text-subtle);
     font-variant-numeric: tabular-nums;
   }
-  .next-steps strong { color: var(--color-text); font-weight: 700; }
+  .next-steps strong { color: var(--color-text); font-weight: 600; }
 
   /* ----------------------------------------------------------
      RELATED LINKS
      ---------------------------------------------------------- */
   .related { display: grid; gap: var(--space-4); }
-  @media (min-width: 45em) { .related { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--space-6); } }
-  .related__title { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--color-text-muted); }
-  .related__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+  @media (min-width: 45em) { .related { grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: var(--space-7); } }
+  .related__title { font-size: var(--text-2xs); font-weight: 700; font-stretch: var(--label-stretch); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--color-text-subtle); }
+  .related__list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-7); }
 
   /* ----------------------------------------------------------
      SITE FOOTER
-     One grid, three rows. A brand row (logo and tagline on one
-     side, what the company is on the other, on a shared center
-     line; the page's own closing band above already carries the
-     phone number and request button); five link columns that start on the same
-     line; and a single line of small print. On phones the brand
-     row centers, the columns pair up, the small print centers.
+     Brand and contact on top, four link columns, then the legal
+     floor: license, the TDLR notice, policies, social.
      ---------------------------------------------------------- */
   .site-footer {
     background: var(--color-surface-darker);
     color: var(--color-text-inverse-muted);
     font-size: var(--text-sm);
   }
-
-  .site-footer__lead {
+  .site-footer__top {
     display: grid;
-    justify-items: center;
-    text-align: center;
-    padding-block: var(--space-7);
+    gap: var(--space-6) var(--split-gap);
+    padding-block: var(--space-8) var(--space-7);
     border-bottom: var(--rule-inverse);
   }
-  .site-footer__brand img { height: 3.5rem; width: auto; margin-inline: auto; }
+  @media (min-width: 60em) { .site-footer__top { grid-template-columns: minmax(0, 1fr) auto; align-items: end; } }
+  .site-footer__brand img { height: 3.5rem; width: auto; }
   .site-footer__tagline {
-    margin-top: var(--space-3);
-    font-size: var(--text-sm);
+    margin-top: var(--space-4);
+    font-size: var(--text-xs);
     font-weight: 800;
-    font-style: italic;
-    font-stretch: 85%;
+    font-stretch: 75%;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.12em;
     color: #fff;
   }
-  /* Same two-tone treatment as the hero: white, then gold. */
-  .site-footer__tagline em { font-style: inherit; color: var(--color-accent); }
+  .site-footer__tagline em, .site-footer__tagline span { font-style: normal; color: var(--gold-400); }
+  .site-footer__about { margin-top: var(--space-4); max-width: 46ch; color: var(--color-text-inverse-muted); }
+
+  .footer-contact { display: grid; gap: var(--space-2); }
+  .site-footer .label { color: var(--color-text-inverse-subtle); }
+  @media (min-width: 60em) { .footer-contact { justify-items: end; text-align: right; } }
+  .footer-contact__phone { display: inline-flex; align-items: center; gap: var(--space-3); font-size: var(--text-2xl); font-weight: 700; font-stretch: 82%; line-height: 1; letter-spacing: -0.01em; color: #fff; }
+  .footer-contact__phone .icon { width: 0.65em; height: 0.65em; color: var(--gold-400); }
+  .footer-contact__phone:hover { color: var(--gold-400); }
+  .footer-contact__meta { color: var(--color-text-inverse-muted); }
+  .footer-contact__meta a { color: #fff; text-decoration: underline; text-decoration-color: var(--navy-500); text-underline-offset: 0.2em; }
+  .footer-contact__meta a:hover { text-decoration-color: currentColor; }
 
   .site-footer__nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--space-5);
+    gap: var(--space-7) var(--space-5);
     padding-block: var(--space-7);
   }
-  .site-footer__nav .footer-col:last-child { grid-column: 1 / -1; }
-  @media (max-width: 44.99em) {
-    .site-footer__nav .footer-col:last-child .footer-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-5); }
-    .footer-facts__wide { grid-column: 1 / -1; order: 5; }
-  }
-  @media (min-width: 45em) {
-    .site-footer__nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .site-footer__nav .footer-col:last-child { grid-column: auto; }
-  }
   @media (min-width: 60em) {
-    .site-footer__nav { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.35fr); gap: var(--space-6); }
+    .site-footer__nav { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-6); }
   }
-
   .footer-col__title {
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
     font-size: var(--text-2xs);
     font-weight: 700;
-    font-stretch: 100%;
+    font-stretch: var(--label-stretch);
+    text-transform: uppercase;
     letter-spacing: var(--tracking-label);
-    color: var(--color-text-inverse-subtle);
+    color: var(--gold-400);
   }
   .footer-col ul { list-style: none; padding: 0; display: grid; }
+  .footer-col--wide ul { grid-template-columns: repeat(2, minmax(0, max-content)); column-gap: var(--space-6); }
+  @media (max-width: 29.99em) { .footer-col--wide { grid-column: 1 / -1; } }
   .footer-col a {
     display: inline-block;
     padding-block: 0.3rem;
@@ -1689,27 +1708,24 @@
   }
   .footer-col a:hover { color: #fff; text-decoration: underline; text-underline-offset: 0.2em; }
 
-  .footer-facts { display: grid; gap: var(--space-3); }
-  .footer-facts dt { font-size: var(--text-xs); color: var(--color-text-inverse-subtle); }
-  .footer-facts dd { color: #fff; overflow-wrap: break-word; }
-  .footer-facts dd a { padding-block: 0; color: #fff; text-decoration: underline; text-decoration-color: var(--navy-600); text-underline-offset: 0.2em; }
-  .footer-facts dd a:hover { text-decoration-color: currentColor; }
-
-  .site-footer__bottom {
+  .site-footer__legal {
     display: grid;
-    gap: var(--space-4);
-    justify-items: center;
-    text-align: center;
-    padding-block: var(--space-5);
+    gap: var(--space-5);
+    padding-block: var(--space-6) var(--space-7);
     border-top: var(--rule-inverse);
     font-size: var(--text-xs);
     color: var(--color-text-inverse-subtle);
   }
-  @media (min-width: 45em) {
-    .site-footer__bottom { grid-template-columns: 1fr auto; align-items: center; justify-items: stretch; text-align: left; }
+  @media (min-width: 60em) {
+    .site-footer__legal { grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: var(--split-gap); }
   }
+  .site-footer__legal p + p { margin-top: var(--space-2); }
+  .site-footer__legal strong { color: #fff; font-weight: 600; }
+  .site-footer__legal a { color: var(--color-text-inverse-muted); text-decoration: underline; text-decoration-color: var(--navy-500); text-underline-offset: 0.2em; }
+  .site-footer__legal a:hover { color: #fff; text-decoration-color: currentColor; }
+  .legal-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin-top: var(--space-4); }
+  .legal-links a { display: inline-block; padding-block: var(--space-1); }
 
-  /* Plain marks, no boxes; the hit area is still 44px square. */
   .social-links { list-style: none; padding: 0; display: flex; gap: var(--space-1); margin-inline: calc(-1 * var(--space-3)); }
   .social-links a {
     display: grid;
@@ -1719,15 +1735,12 @@
     color: var(--color-text-inverse-subtle);
     transition: color var(--dur-fast) var(--ease);
   }
+  .site-footer__legal .social-links a { text-decoration: none; }
   .social-links a:hover { color: #fff; }
   .social-links svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
 
   /* ----------------------------------------------------------
-     MOBILE ACTIONS
-     Call and request, within thumb reach on phones. It appears
-     once the header's own buttons have scrolled away, steps
-     aside when the footer (which has the same links) is on
-     screen, and hides while someone is typing into a form.
+     MOBILE ACTIONS (phones only)
      ---------------------------------------------------------- */
   .mobile-actions {
     position: fixed;
@@ -1746,39 +1759,43 @@
   }
   .mobile-actions.is-visible { transform: none; }
   .mobile-actions--single { grid-template-columns: minmax(0, 1fr); }
-  .mobile-actions .button { min-height: 3rem; padding-inline: var(--space-3); letter-spacing: 0.04em; white-space: nowrap; }
+  .mobile-actions .button { min-height: 3rem; padding-inline: var(--space-3); letter-spacing: 0.05em; white-space: nowrap; }
   @media (max-width: 22.49em) {
     .mobile-actions .button { padding-inline: var(--space-2); letter-spacing: 0.02em; font-size: 0.8125rem; }
   }
-  @media (min-width: 45em) {
-    .mobile-actions { display: none; }
-  }
-
-
+  @media (min-width: 45em) { .mobile-actions { display: none; } }
 
   /* ----------------------------------------------------------
      FREE ESTIMATE POLICY (/contact#estimate-policy)
-     Two columns under one heading: what may be complimentary, and
-     what needs a paid professional evaluation. Each column opens on
-     a heavy rule like every other list on the site; the gold rule
-     marks the complimentary side. The terms sit underneath as three
-     short ruled points.
      ---------------------------------------------------------- */
   .policy { display: grid; gap: var(--space-7); }
   @media (min-width: 60em) { .policy { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--split-gap); align-items: start; } }
   .policy__col { padding-top: var(--space-5); border-top: var(--rule-heavy); }
   .policy__col:first-child { border-top-color: var(--color-accent); }
-  .policy__label { font-size: var(--text-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--color-accent-text); }
+  .policy__label { font-size: var(--text-2xs); font-weight: 700; font-stretch: var(--label-stretch); text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--color-text-subtle); }
   .policy__label--paid { color: var(--color-text); }
   .policy__title { margin-top: var(--space-2); font-size: var(--text-lg); }
-  .policy__col > p:not(.policy__label) { margin-top: var(--space-4); max-width: var(--measure-narrow); }
+  .policy__col > p:not(.policy__label) { margin-top: var(--space-4); max-width: var(--measure-narrow); color: var(--color-text-muted); }
   .policy__col .link-arrow { margin-top: var(--space-5); }
   .policy__list { margin-top: var(--space-4); border-top: var(--rule); }
+  .policy__list li { color: var(--color-text-muted); }
   .policy__terms { list-style: none; padding: 0; display: grid; gap: var(--space-6); margin-top: var(--space-8); }
   @media (min-width: 45em) { .policy__terms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); } }
   .policy__terms li { padding-top: var(--space-4); border-top: var(--rule); }
   .policy__terms h3 { font-size: var(--text-base); }
-  .policy__terms p { margin-top: var(--space-2); line-height: var(--leading-body); }
+  .policy__terms p { margin-top: var(--space-2); line-height: var(--leading-body); color: var(--color-text-muted); }
+
+  .story-photo { margin-top: var(--space-7); }
+  .story-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+
+  /* ----------------------------------------------------------
+     STANDARDS (about): numbered commitments in two columns.
+     ---------------------------------------------------------- */
+  .credential-list { list-style: none; padding: 0; border-top: var(--rule-heavy); }
+  .credential-list li { display: grid; gap: var(--space-2) var(--space-6); padding-block: var(--space-5); border-bottom: var(--rule); }
+  .credential-list h3 { font-size: var(--text-md); }
+  .credential-list p { color: var(--color-text-muted); }
+  @media (min-width: 45em) { .credential-list li { grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); } }
 
   /* ----------------------------------------------------------
      BRAND GUIDELINES  (/branding)
@@ -1847,10 +1864,10 @@
   .bg-stage--tall img { max-height: 9rem; }
   .bg-stage--hero { min-height: 18rem; }
   .bg-stage--hero img { max-width: min(34rem, 80%); max-height: none; }
-  .bg-stage--dark { background: #060e1a; }
+  .bg-stage--dark { background: #10173a; }
   .bg-stage--brandnavy { background: #19214c; }
   .bg-stage--light, .bg-stage--both { background: #fff; box-shadow: inset 0 0 0 1px var(--color-border); }
-  .bg-stage--gold { background: #e8a020; }
+  .bg-stage--gold { background: #ebc81a; }
 
   .bg-anatomy { list-style: none; padding: 0; counter-reset: a; border-top: var(--rule-heavy); }
   .bg-anatomy li { counter-increment: a; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding-block: var(--space-3); border-bottom: var(--rule); line-height: var(--leading-snug); }
@@ -1875,8 +1892,8 @@
   /* Clear space and minimum size */
   .bg-stage--clear { min-height: 16rem; }
   .bg-clear { position: relative; padding: 1.1rem; outline: 1px dashed rgba(255, 255, 255, 0.5); }
-  .bg-clear img { display: block; width: min(18rem, 60vw); max-width: none; max-height: none; outline: 1px solid rgba(232, 160, 32, 0.6); }
-  .bg-clear__x { position: absolute; font-size: var(--text-2xs); font-weight: 700; color: #e8a020; line-height: 1; }
+  .bg-clear img { display: block; width: min(18rem, 60vw); max-width: none; max-height: none; outline: 1px solid rgba(235, 200, 26, 0.7); }
+  .bg-clear__x { position: absolute; font-size: var(--text-2xs); font-weight: 700; color: #ebc81a; line-height: 1; }
   .bg-clear__x--top { top: 0.3rem; left: 50%; transform: translateX(-50%); }
   .bg-clear__x--left { left: 0.3rem; top: 50%; transform: translateY(-50%); }
   .bg-minsizes { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--space-6); }
@@ -1895,7 +1912,7 @@
   .bg-misuse--stretch { transform: scale(1.3, 0.7); }
   .bg-misuse--recolor { filter: hue-rotate(150deg) saturate(1.6); }
   .bg-misuse--rotate { transform: rotate(-10deg); }
-  .bg-misuse--glow { filter: drop-shadow(0 0 10px #e8a020) drop-shadow(0 0 3px #fff); }
+  .bg-misuse--glow { filter: drop-shadow(0 0 10px #ebc81a) drop-shadow(0 0 3px #fff); }
   .bg-misuse--retype { font-size: 2.5rem; font-weight: 900; font-style: italic; font-stretch: 100%; color: #fff; letter-spacing: 0.02em; }
   .bg-stage--photo { position: relative; }
   .bg-stage--photo picture { position: absolute; inset: 0; }
@@ -1943,7 +1960,7 @@
   .bg-type__sample { display: grid; place-items: center; min-height: 7rem; padding: var(--space-5); border-radius: var(--radius-sm); }
   .bg-type__sample img { max-width: 100%; height: auto; }
   .bg-type__sample--web { place-items: start; align-content: center; gap: var(--space-2); background: var(--color-surface); box-shadow: inset 0 0 0 1px var(--color-border); }
-  .bg-type__display { font-size: var(--text-xl); font-weight: var(--display-weight); font-stretch: var(--display-stretch); text-transform: uppercase; line-height: var(--leading-display); color: var(--color-text); }
+  .bg-type__display { font-size: var(--text-xl); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: var(--tracking-display); line-height: var(--leading-display); color: var(--color-text); }
   .bg-type__body { font-size: var(--text-base); color: var(--color-text-muted); }
   .bg-type__name { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-weight: 800; font-size: var(--text-md); margin-bottom: var(--space-2); }
   .bg-type__meta p:not(.bg-type__name) { font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-snug); }
@@ -1954,7 +1971,7 @@
   .bg-taglines figcaption { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-snug); }
   .bg-taglines figcaption strong { color: var(--color-text); }
   .bg-tagline-email { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 1.125rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; }
-  .bg-tagline-email span { color: #e8a020; }
+  .bg-tagline-email span { color: #ebc81a; }
   .bg-tagline-web.site-footer__tagline { margin: 0; font-size: 1.125rem; }
 
   /* Website UI */
@@ -1992,7 +2009,6 @@
      ---------------------------------------------------------- */
   .note { font-size: var(--text-sm); color: var(--color-text-muted); }
 }
-
 /* ============================================================
    UTILITIES
    Deliberately few. If a layout needs more than one of these,

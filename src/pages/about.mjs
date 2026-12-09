@@ -13,8 +13,15 @@ export function aboutPage() {
   const main = html`
 ${pageHeader({
     crumbs,
+    eyebrow: 'Company',
     title: 'About Iron Volt Electric',
     lead: `A licensed electrical contractor serving Greater Houston, based in ${site.base}. A new company, built on ${site.experience} of field work.`,
+    facts: [
+      ['Founded', `January 12, 2026`],
+      ['Field experience', `${site.experience}, residential and commercial`],
+      ['Based in', site.base],
+      ['License', `${site.license.short}, issued by TDLR`],
+    ],
     media: html`<picture>
       <source type="image/webp" srcset="/images/opt/badge-320.webp 320w, /images/opt/badge-550.webp 550w" sizes="(min-width: 60em) 20rem, 60vw">
       <img src="/images/opt/badge.png" alt="The Iron Volt Electric badge" width="550" height="480" fetchpriority="high">
@@ -24,7 +31,11 @@ ${pageHeader({
 
 <section class="section" aria-labelledby="story-title">
   <div class="container split split--wide-end">
-    <h2 id="story-title">Where the company came from</h2>
+    <header>
+      <p class="eyebrow">Our story</p>
+      <h2 id="story-title">Where the company came from</h2>
+      <div class="story-photo">${picture('service-disconnect', { alt: 'A meter and service disconnect installed on the exterior wall of a commercial building', sizes: '(min-width: 60em) 36vw, 100vw' })}</div>
+    </header>
     <div class="prose">
       <p class="lead">Iron Volt Electric was founded on January 12, 2026, by a licensed electrician who had spent ${site.experience} working in Houston homes, businesses, parks and community properties.</p>
       <p>That career, across every kind of residential and commercial project, is what the company is built on. The LLC is new; the experience behind it isn’t, and we’d rather tell you both plainly than let one stand in for the other.</p>
@@ -37,22 +48,23 @@ ${pageHeader({
 <section class="section section--alt" aria-labelledby="license-title">
   <div class="container split split--wide-end">
     <header>
+      <p class="eyebrow">Credentials</p>
       <h2 id="license-title">Licensed, bonded and insured</h2>
       <p class="section-intro">What we carry, and what it protects you against.</p>
-      <p class="mt-6"><a class="button button--outline" href="${site.license.verifyUrl}" target="_blank" rel="noopener noreferrer">Verify our license with TDLR ${icon('external')}</a></p>
+      <p class="mt-6"><a class="button button--outline" href="${site.license.verifyUrl}" target="_blank" rel="noopener noreferrer">Verify our license with TDLR ${icon('external')}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
     </header>
-    <ul class="rule-list">
-      <li><span><strong>${site.license.full}.</strong> Issued and maintained by the ${site.license.issuer}. You can look it up at any time.</span></li>
-      <li><span><strong>Insured.</strong> General liability and workers’ compensation on every job, with proof provided before work starts.</span></li>
-      <li><span><strong>Bonded.</strong> A surety bond, for additional protection for customers.</span></li>
-      <li><span><strong>Code compliant.</strong> Work performed to the current National Electrical Code and local requirements, with permits pulled and inspections booked.</span></li>
+    <ul class="credential-list">
+      <li><h3>Licensed</h3><p>${site.license.full}, issued and maintained by the ${site.license.issuer}. You can look it up at any time.</p></li>
+      <li><h3>Insured</h3><p>General liability and workers’ compensation on every job, with proof provided before work starts.</p></li>
+      <li><h3>Bonded</h3><p>A surety bond, for additional protection for customers.</p></li>
+      <li><h3>Code compliant</h3><p>Work performed to the current National Electrical Code and local requirements, with permits pulled and inspections booked.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="section" aria-labelledby="values-title">
   <div class="container">
-    <header class="section-head"><h2 id="values-title">What we hold to</h2></header>
+    <header class="section-head"><p class="eyebrow">Standards</p><h2 id="values-title">What we hold to</h2></header>
     <ul class="focus-list focus-list--4" role="list">
       <li class="focus-list__item">
         <h3>Safety without shortcuts</h3>
@@ -76,7 +88,7 @@ ${pageHeader({
 
 <section class="section section--alt" aria-labelledby="guarantee-title">
   <div class="container">
-    <header class="section-head"><h2 id="guarantee-title">Our guarantee</h2></header>
+    <header class="section-head"><p class="eyebrow">Guarantee</p><h2 id="guarantee-title">Our guarantee</h2></header>
     <div class="options">
       <div class="options__item">
         <h3>If it isn’t right, we come back</h3>

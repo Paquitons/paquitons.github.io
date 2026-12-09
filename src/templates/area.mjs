@@ -30,8 +30,10 @@ export function areaPage(a) {
   const main = html`
 ${pageHeader({
     crumbs,
+    eyebrow: 'Service area',
     title: `Electrician in ${a.name}, TX`,
     lead: a.lead,
+    image: { key: 'service-area-map', alt: `Map of the Greater Houston area Iron Volt Electric covers, with ${a.name} among the pinned towns` },
   })}
 
 <section class="section" aria-labelledby="local-title">
@@ -91,6 +93,8 @@ ${ctaBand({
     path,
     section: 'area',
     title: a.meta.title,
+    preload: 'service-area-map',
+    preloadSizes: '(min-width: 60em) 42vw, 100vw',
     description: a.meta.description,
     schema: [areaServiceSchema(a, path), breadcrumbSchema(crumbs), faqSchema(faq)],
     main,

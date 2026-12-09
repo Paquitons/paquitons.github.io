@@ -9,7 +9,7 @@
 import { html, icon } from '../lib/html.mjs';
 import { site } from '../site.mjs';
 import { services, serviceBySlug } from '../data/services.mjs';
-import { pageHeader, ctaBand, emergencyPanel } from '../components.mjs';
+import { pageHeader, ctaBand, emergencyPanel, credentialFacts } from '../components.mjs';
 import { breadcrumbSchema } from '../schema.mjs';
 
 function scopePreview(s) {
@@ -38,8 +38,11 @@ export function servicesIndexPage() {
   const main = html`
 ${pageHeader({
     crumbs,
+    eyebrow: 'Services',
     title: 'Electrical services',
     lead: 'Repairs, upgrades and installations for homes and businesses across Greater Houston. Every job is done to the National Electrical Code, permitted where it needs to be, and priced in writing first.',
+    image: { key: 'panelboards-pair', alt: 'Two new panelboards installed side by side on an interior wall with their covers open' },
+    facts: credentialFacts,
   })}
 
 <section class="section" aria-labelledby="residential-title" id="residential">
@@ -80,6 +83,8 @@ ${ctaBand({
     title: 'Electrical Services in Greater Houston | Iron Volt Electric',
     description: 'Residential and commercial electrical services across Greater Houston: repairs, panel replacement, rewiring, EV chargers, generators, lighting and more.',
     schema: [breadcrumbSchema(crumbs)],
+    preload: 'panelboards-pair',
+    preloadSizes: '(min-width: 60em) 42vw, 100vw',
     main,
   };
 }

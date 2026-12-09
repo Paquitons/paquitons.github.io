@@ -13,7 +13,8 @@ export function serviceAreaIndexPage() {
   const main = html`
 ${pageHeader({
     crumbs,
-    title: 'Service area',
+    eyebrow: 'Service area',
+    title: 'Electrical contractor serving Greater Houston',
     lead: `Residential and commercial electrical work across Greater Houston, in ${site.counties}.`,
   })}
 

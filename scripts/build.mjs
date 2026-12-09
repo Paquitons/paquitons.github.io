@@ -32,7 +32,7 @@ import { servicesIndexPage } from '../src/pages/services-index.mjs';
 import { serviceAreaIndexPage } from '../src/pages/service-area-index.mjs';
 import { aboutPage } from '../src/pages/about.mjs';
 import { contactPage } from '../src/pages/contact.mjs';
-import { reviewsPage, privacyPage, notFoundPage } from '../src/pages/misc.mjs';
+import { reviewsPage, privacyPage, termsPage, notFoundPage } from '../src/pages/misc.mjs';
 import { brandingPage } from '../src/pages/branding.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,6 +65,7 @@ const pages = [
   contactPage(assets),
   reviewsPage(),
   privacyPage(),
+  termsPage(),
   brandingPage(),
   notFoundPage(),
 ];

@@ -44,7 +44,7 @@ const SECTIONS = [
   ['ui', 'Website UI'],
   ['photography', 'Photography'],
   ['print', 'Business card'],
-  ['open', 'Open items'],
+  ['open', 'Decisions and open items'],
   ['downloads', 'Downloads'],
 ];
 
@@ -146,12 +146,13 @@ const BRAND_COLORS = [
 ];
 
 const WEB_COLORS = [
-  { name: 'Night Navy', hex: '#060E1A', token: '--navy-950', ink: '#fff', where: 'Header, footer, dark sections, emails.' },
-  { name: 'Website Gold', hex: '#E8A020', token: '--gold-500', ink: '#060E1A', where: 'Primary buttons, accents, focus rings.' },
-  { name: 'Gold text', hex: '#8A5B0D', token: '--gold-700', ink: '#fff', where: 'Gold used as text on light backgrounds.' },
-  { name: 'Ink', hex: '#121A26', token: '--ink-900', ink: '#fff', where: 'Body text and headings.' },
-  { name: 'Cream', hex: '#FAF8F5', token: '--cream-50', ink: '#121A26', where: 'Page background.', border: true },
-  { name: 'Stone', hex: '#F2EFE9', token: '--stone-100', ink: '#121A26', where: 'Alternate section background.', border: true },
+  { name: 'Iron Volt Navy', hex: '#19214C', token: '--navy-800', ink: '#fff', where: 'The brand navy: closing bands, button labels, link text, heavy rules on light backgrounds.' },
+  { name: 'Night Navy', hex: '#10173A', token: '--navy-900', ink: '#fff', where: 'A deeper shade of Iron Volt Navy: header, hero, page headers, dark sections.' },
+  { name: 'Floor Navy', hex: '#0B1129', token: '--navy-950', ink: '#fff', where: 'The deepest shade: utility bar, footer, fact rows.' },
+  { name: 'Volt Gold', hex: '#EBC81A', token: '--gold-400', ink: '#19214C', where: 'Primary buttons, eyebrow bars, link underlines, focus rings. Never as text on white.' },
+  { name: 'Ink', hex: '#121733', token: '--ink-900', ink: '#fff', where: 'Headings and body text on light backgrounds.' },
+  { name: 'White', hex: '#FFFFFF', token: '--white', ink: '#121733', where: 'Page background.', border: true },
+  { name: 'Cool Grey', hex: '#F5F6F9', token: '--grey-50', ink: '#121733', where: 'Alternate section background.', border: true },
   { name: 'Emergency Red', hex: '#C62828', token: '--red-600', ink: '#fff', where: 'Emergency calls to action only.' },
 ];
 
@@ -180,6 +181,7 @@ export function brandingPage() {
   const main = html`
 ${pageHeader({
     crumbs,
+    eyebrow: 'Brand',
     title: 'Brand guidelines',
     lead: 'How the Iron Volt Electric logo, colors, type and imagery are used, taken from the brand files. A reference for anyone making something with the Iron Volt name on it.',
     media: brandImg('logo-primary', 'Iron Volt Electric primary logo', { lazy: false }),
@@ -355,7 +357,7 @@ ${pageHeader({
       </div>
       <h3 class="bg-sub">Website colors ${WEBSITE}</h3>
       <ul class="bg-swatches bg-swatches--web">${WEB_COLORS.map((c) => swatch(c, { web: true }))}</ul>
-      <p class="bg-note">The website’s navy and gold are darker and warmer than the logo’s. See <a href="#open">Open items</a>.</p>
+      <p class="bg-note">Since December 2026 the website uses the logo’s own Iron Volt Navy and Volt Gold. Its darker navies are shades of the same hue, so the site, the logo and the business card read as one palette. Volt Gold on Iron Volt Navy, and Iron Volt Navy on Volt Gold, both measure 9.4:1, well past WCAG AA.</p>
     </section>
 
     <!-- 07 TYPE -->
@@ -397,7 +399,7 @@ ${pageHeader({
           </div>
           <div class="bg-type__meta">
             <p class="bg-type__name">Archivo ${WEBSITE}</p>
-            <p>The website’s only typeface, self-hosted. Headings: weight 800, width 82%, all caps. Body: weight 400, 17px, line height 1.6. Labels and buttons: weight 700–750, caps, letter-spacing 0.05–0.1em.</p>
+            <p>The website’s only typeface, self-hosted. Headings: weight 700, width 88%, sentence case, letter-spacing −0.022em. Body: weight 400, 17px, line height 1.65. Labels, eyebrows and buttons: weight 700, width 80–90%, all caps, letter-spacing 0.07–0.14em, which echoes League Gothic and DIN Condensed in the logo and on the card.</p>
           </div>
         </article>
       </div>
@@ -418,10 +420,10 @@ ${pageHeader({
         </figure>
         <figure>
           <div class="bg-stage bg-stage--dark"><p class="site-footer__tagline bg-tagline-web">Wired right. <em>Done right.</em></p></div>
-          <figcaption><strong>Website</strong> · Archivo heavy italic, all caps, white then gold.</figcaption>
+          <figcaption><strong>Website</strong> · Archivo extra bold, condensed, upright, all caps, white then gold.</figcaption>
         </figure>
       </div>
-      <p>Always all caps, always both halves, in that order. When it is two-tone, the second half is the gold one.</p>
+      <p>Always all caps, always upright, always both halves, in that order. When it is two-tone, the second half is the gold one. It is a sign-off, set small and condensed; it is not used as a page headline.</p>
     </section>
 
     <!-- 09 UI -->
@@ -439,16 +441,16 @@ ${pageHeader({
         <a class="button button--outline-inverse" href="#ui">Request service</a>
       </div>
       <dl class="bg-specs bg-specs--grid">
-        <div><dt>Shape</dt><dd>4px corners, at least 48px tall</dd></div>
-        <div><dt>Label</dt><dd>Archivo 700, caps, 0.05em spacing</dd></div>
-        <div><dt>Primary</dt><dd>Website Gold, navy label. One per view.</dd></div>
+        <div><dt>Shape</dt><dd>2px corners, at least 48px tall</dd></div>
+        <div><dt>Label</dt><dd>Archivo 700, width 90%, caps, 0.07em spacing</dd></div>
+        <div><dt>Primary</dt><dd>Volt Gold, Iron Volt Navy label. One per view.</dd></div>
         <div><dt>Emergency</dt><dd>Red. Emergency calls only.</dd></div>
       </dl>
 
       <h3 class="bg-sub">Links</h3>
       <div class="bg-ui-row">
         <a class="link-arrow" href="#ui">All services ${icon('arrow')}</a>
-        <p class="prose bg-ui-inline">Links in running text are <a href="#ui">underlined in gold text</a>.</p>
+        <p class="prose bg-ui-inline">Links in running text are <a href="#ui">navy, underlined in gold</a>.</p>
       </div>
 
       <h3 class="bg-sub">Icons</h3>
@@ -465,9 +467,10 @@ ${pageHeader({
           <li>Permit, inspection and utility coordination</li>
         </ul>
         <dl class="bg-specs bg-specs--stack">
-          <div><dt>List style</dt><dd>3px navy rule on top, 1px hairlines between rows. No bullets, checkmarks or icons.</dd></div>
-          <div><dt>Borders</dt><dd>1px #E5E0D7 on light, 14% white on dark. 4px radius at most.</dd></div>
+          <div><dt>List style</dt><dd>2px Iron Volt Navy rule on top (gold on dark), 1px hairlines between rows. No bullets, checkmarks or icons.</dd></div>
+          <div><dt>Borders</dt><dd>1px #DFE2EA on light, 14% white on dark. Photographs are square-cornered; controls have 2px corners.</dd></div>
           <div><dt>Surfaces</dt><dd>Separated by rules and background changes, not shadows or boxed cards.</dd></div>
+          <div><dt>Eyebrows</dt><dd>A short gold bar and a condensed caps label above a section heading, naming the part of the site.</dd></div>
         </dl>
       </div>
     </section>
@@ -520,11 +523,15 @@ ${pageHeader({
 
     <!-- 12 OPEN ITEMS -->
     <section class="bg-section" id="open" aria-labelledby="open-title">
-      ${sectionHead('open', 'Places where the brand files and the website disagree, or where something is missing. Each needs a decision rather than a guess.')}
+      ${sectionHead('open', 'Places where the brand files and the website disagreed, or where something is missing, and what was decided.')}
+      <h3 class="bg-sub">Resolved ${STANDARD}</h3>
       <ol class="bg-open">
-        <li><span><strong>Two golds, two navies.</strong> The logo uses Volt Gold #EBC81A and the card Print Gold #FFD200; the website uses a warmer #E8A020. The logo’s navy is #19214C; the website’s is a near-black #060E1A.</span></li>
-        <li><span><strong>Tagline style.</strong> The card and emails set it upright; the website sets it in italic.</span></li>
-        <li><span><strong>Phone number format.</strong> The card writes (832)-610-8081; the website and emails write (832) 610-8081.</span></li>
+        <li><span><strong>Two golds, two navies.</strong> The website used a warmer #E8A020 and a near-black #060E1A that appear nowhere in the logo. It now uses the logo’s Volt Gold #EBC81A and Iron Volt Navy #19214C, with darker shades of that navy for large dark areas. Print Gold #FFD200 stays on the business card, where it was set.</span></li>
+        <li><span><strong>Tagline style.</strong> The card and emails set it upright; the website set it in italic. It is now upright everywhere.</span></li>
+        <li><span><strong>Phone number format.</strong> The standard is <strong>(832) 610-8081</strong>, as on the website and in emails. The card’s (832)-610-8081 should be corrected at the next print run.</span></li>
+      </ol>
+      <h3 class="bg-sub">Still open</h3>
+      <ol class="bg-open">
         <li><span><strong>No vector logo.</strong> The brand folder has PNGs only. Large signs, vehicle graphics and embroidery need an SVG, AI or EPS master.</span></li>
         <li><span><strong>No print color values.</strong> There are no CMYK or Pantone values for printers; the business card was set in RGB.</span></li>
       </ol>
