@@ -267,8 +267,12 @@ not during first paint.
 
 ## Images
 
-Photos are job photos supplied by the business. `scripts/optimize-images.py` writes
-WebP copies at 480, 800 and 1200px to `images/opt/` plus a manifest the build reads, so
+Photos are job photos supplied by the business. Keep the sources at full resolution: the
+site's photos were once replaced by 900px copies, and the originals (1,300 to 2,240px)
+were restored from the repository history in December 2026. Don't downsize a source;
+the script makes the small versions. `scripts/optimize-images.py` writes WebP copies at
+480, 800, 1200 and 1600px (never wider than the source) to `images/opt/` plus a manifest
+the build reads, so
 every image is a `<picture>` with `srcset`, `sizes`, `width` and `height`. Only the
 first-screen image loads eagerly. `images/og-iron-volt-electric.jpg` is the social share
 card, cropped from the standby generator job.
@@ -276,7 +280,7 @@ card, cropped from the standby generator job.
 Two rules for photos:
 
 - **No faces.** The hero photo (`panel-test-hands`) is a crop of `images/Untitled-4.jpg`
-  that keeps the hands, meter and panel. Crops are defined in the image script, which
+  (1477×1969) that keeps the hands, meter and panel; the face is at the bottom left, outside the crop. Crops are defined in the image script, which
   writes a cropped JPEG fallback too, so the uncropped original is never served.
 - **Nothing staged or edited.** No mock-ups or stock photos, including on social cards.
   The mocked-up van photo and the unused stock and collage images have been deleted

@@ -810,7 +810,7 @@
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
-    object-position: 50% 40%;
+    object-position: 50% 62%;
   }
   @media (min-width: 45em) and (max-width: 59.99em) {
     .hero__media img { aspect-ratio: 16 / 9; }
@@ -826,7 +826,7 @@
       width: 42%;
     }
     .hero__media picture, .hero__media img { height: 100%; }
-    .hero__media img { aspect-ratio: auto; object-position: 50% 35%; }
+    .hero__media img { aspect-ratio: auto; object-position: 50% 68%; }
   }
 
   /* Facts along the foot of the hero: four columns on a hairline. */
