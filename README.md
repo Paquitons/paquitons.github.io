@@ -123,7 +123,7 @@ base, layout, components, utilities`). Components use semantic tokens
 **Color.** The website palette is the brand standard: Night Navy `#060E1A` and Website
 Gold `#E8A020`, with shades of the same navy for depth (`#04090F` utility bar, footer and
 fact rows; `#0E1A2C` closing band). The page is warm cream `#FAF8F5` with stone `#F2EFE9`
-alternate bands. Gold marks action (buttons, the eyebrow bar, link underlines); red
+alternate bands. Gold marks action (buttons, link underlines); red
 `#C62828` marks emergency only. Links on light are navy, underlined in gold; where gold
 has to be text on light, use `--gold-600` (`#8A5B0D`, 5.9:1). Dark sections are
 `.surface-dark`, which re-points the text, border and accent tokens, so components don't
@@ -131,15 +131,20 @@ need dark variants. The logo artwork uses a lighter navy (`#19214C`) and a yello
 (`#EBC81A`); it is the logo that is off and is to be recolored, not the site.
 
 **Type.** Archivo only, self-hosted as one variable file (weights 400–900, widths
-75–100%). Headings are bold (700) at 88% width in sentence case, tight tracking. Small
-labels and eyebrows are condensed capitals, widely tracked, echoing the logo's lettering.
-Body copy is regular width. The tagline is set upright, never italic, and is never a page
+75–100%). Headings are bold (700) at 88% width in sentence case, tight tracking. Buttons
+and links are sentence case too. Only small data labels (fact rows, table headers, menu
+groups) are condensed capitals, echoing the logo's lettering. Body copy is regular width. The tagline is set upright, never italic, and is never a page
 headline.
 
 **Space and shape.** 4px spacing scale, fluid section spacing, one column gap
 (`--split-gap`) for every two-column layout. Corners are 2px. Content is separated with
 rules, not shadows; shadows are only for things that float (menu, mobile bar). No
 gradients, no rounded cards, no cards inside cards.
+
+**Restraint.** A section opens with its heading and at most one short line under it: no
+labels or eyebrows above headings, no big-number stats bands, no numbering unless the
+order matters (job steps), and each message said once per page. These are the patterns
+that make a site read as a template; keep them out.
 
 **Breakpoints.** 30em, 45em, 60em and 75em (480, 720, 960, 1200px). Nothing else.
 
@@ -156,26 +161,26 @@ Named for what they do. There is deliberately no generic "card".
 | `.utility-bar` | License number, office hours, link to the 24/7 emergency page. |
 | `.site-header`, `.site-nav`, `.mega` | Header with the phone number and Request service at every width. The services menu is a full-width panel: residential (two columns), commercial, and an emergency column with the phone. Below 1200px the nav is a drawer. |
 | `.site-footer` | Logo, tagline and contact block; four link columns; a legal floor with the license, the TDLR consumer notice, legal links and social links. |
-| `.eyebrow` | Short gold bar and a condensed caps label above a heading. `--emergency` is red. |
+| `.section-head` | Heading and an optional short line under it. `--row` puts one link at the far end of the heading row. |
 | `.hero` | Home only. Headline, two actions and a real job photo bleeding to the right edge, with `.facts` on a darker floor. |
 | `.facts` | Label/value pairs in ruled columns (`factList()`; `credentialFacts` for license, coverage, estimates, emergency line). |
-| `.page-header` | Inner pages: eyebrow, h1, lead, actions; optional photo bleeding right (`image`), a mark (`media`) and a facts floor (`facts`). Variants `--portrait`, `--compact`, `--emergency`. |
+| `.page-header` | Inner pages: breadcrumbs, h1, lead, actions; optional photo bleeding right (`image`), a mark (`media`) and a facts floor (`facts`). Variants `--portrait`, `--compact`, `--emergency`. |
 | `.segments`, `.link-list` | Home services: residential and commercial side by side, each a photo, a short intro and a ruled list of links. |
-| `.company`, `.stats` | Home company band: who we are, and four figures the business supplied. |
+| `.company`, `.profile` | Home company band: a short statement beside the company profile (founded, experience, license, service area) in ruled rows. |
 | `.service-directory` | Services hub: name, summary, scope, link. |
 | `.service-index` | A ruled list of services with a one-line summary (town pages, 404). |
 | `.credential-list` | About page: licensed, insured, bonded, code compliant. |
-| `.emergency` | Heading, one red call button, warning signs in two columns under a red rule. Not a boxed alert. |
-| `.process` | Numbered steps (`<ol>`) with a gold tick on the top rule. |
+| `.emergency-strip` | One band: what counts as an emergency, the red call button, a link to the emergency page. |
+| `.process` | Job steps (`<ol>`), each under a heavy rule and labeled "Step 1" and so on. |
 | `.options` | Two-way comparison. |
 | `.callout` | Safety information: a left rule (red for `--emergency`), a heading, text or a list. |
 | `.rule-list` | The only bullet-list style: heavy rule on top, hairline rows, no markers. `--columns`, `--emergency`. |
 | `.data-table` | Tables (generator sizing). |
 | `.gallery` | Real job photos, plain grid. |
-| `.focus-list` | Three or four short points. |
+| `.focus-list` | Three short points under heavy rules (town pages). |
 | `.town-links`, `.region-grid` | Service area. Town links come from `townLinks()` and are in the same order everywhere. |
 | `.faq` | Native `<details name>`: an exclusive accordion without JavaScript. |
-| `.cta-band` | Page close on navy with a gold top bar: reason on the left, Request service then Call on the right. |
+| `.cta-band` | Page close on raised navy: reason on the left, Request service then Call on the right. |
 | `.form-panel`, `.field`, `.form-more` | The request form. Optional fields live in a disclosure. |
 | `.mobile-actions` | Call / Request bar on phones; call only on `/contact`, where the form already is. |
 | `.button` | `--primary`, `--outline`, `--outline-inverse`, `--emergency`; `--lg`, `--block`. Minimum 48px tall. |

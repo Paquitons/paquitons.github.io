@@ -16,7 +16,6 @@ export function reviewsPage() {
   const main = html`
 ${pageHeader({
     crumbs,
-    eyebrow: 'Reviews',
     title: 'Customer reviews',
     lead: 'Reviews left by customers on our Google Business Profile. If we’ve done work for you, we’d be grateful for yours.',
     actions: html`<div class="button-row button-row--stack-sm">
@@ -27,7 +26,7 @@ ${pageHeader({
 
 <section class="section" aria-labelledby="reviews-title">
   <div class="container">
-    <header class="section-head section-head--split reviews__head">
+    <header class="section-head">
       <h2 id="reviews-title">From Google</h2>
       <div class="section-head__aside">
         <p>You’ll also find us here:</p>
@@ -63,7 +62,6 @@ export function privacyPage() {
 ${pageHeader({
     crumbs,
     title: 'Privacy policy',
-    eyebrow: 'Legal',
     lead: 'What we collect, what we do with it, and what we never do with it.',
     actions: false,
     variant: 'compact',
@@ -181,7 +179,6 @@ export function termsPage() {
   const main = html`
 ${pageHeader({
     crumbs,
-    eyebrow: 'Legal',
     title: 'Terms of use',
     lead: 'The terms for using this website, and how it relates to the written estimate for your job.',
     actions: false,

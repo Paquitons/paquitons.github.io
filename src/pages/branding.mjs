@@ -149,7 +149,7 @@ const WEB_COLORS = [
   { name: 'Night Navy', hex: '#060E1A', token: '--navy-900', ink: '#fff', where: 'The brand navy: header, hero, page headers, dark sections, link text and heavy rules on light backgrounds.' },
   { name: 'Deep Navy', hex: '#04090F', token: '--navy-950', ink: '#fff', where: 'A darker shade of Night Navy: utility bar, footer, fact rows.' },
   { name: 'Raised Navy', hex: '#0E1A2C', token: '--navy-800', ink: '#fff', where: 'A lighter shade of Night Navy: the closing band above the footer.' },
-  { name: 'Website Gold', hex: '#E8A020', token: '--gold-400', ink: '#060E1A', where: 'Primary buttons, eyebrow bars, link underlines, focus rings.' },
+  { name: 'Website Gold', hex: '#E8A020', token: '--gold-400', ink: '#060E1A', where: 'Primary buttons, link underlines, focus rings.' },
   { name: 'Gold text', hex: '#8A5B0D', token: '--gold-600', ink: '#fff', where: 'Gold used as text on light backgrounds, where it has to be.' },
   { name: 'Ink', hex: '#121A26', token: '--ink-900', ink: '#fff', where: 'Headings and body text on light backgrounds.' },
   { name: 'Cream', hex: '#FAF8F5', token: '--cream-50', ink: '#121A26', where: 'Page background.', border: true },
@@ -182,7 +182,6 @@ export function brandingPage() {
   const main = html`
 ${pageHeader({
     crumbs,
-    eyebrow: 'Brand',
     title: 'Brand guidelines',
     lead: 'How the Iron Volt Electric logo, colors, type and imagery are used, taken from the brand files. A reference for anyone making something with the Iron Volt name on it.',
     media: brandImg('logo-primary', 'Iron Volt Electric primary logo', { lazy: false }),
@@ -401,7 +400,7 @@ ${pageHeader({
           </div>
           <div class="bg-type__meta">
             <p class="bg-type__name">Archivo ${WEBSITE}</p>
-            <p>The website’s only typeface, self-hosted. Headings: weight 700, width 88%, sentence case, letter-spacing −0.022em. Body: weight 400, 17px, line height 1.65. Labels, eyebrows and buttons: weight 700, width 80–90%, all caps, letter-spacing 0.07–0.14em, which echoes League Gothic and DIN Condensed in the logo and on the card.</p>
+            <p>The website’s only typeface, self-hosted. Headings: weight 700, width 88%, sentence case, letter-spacing −0.022em. Body: weight 400, 17px, line height 1.65. Buttons and links: weight 600, sentence case. Small data labels (fact rows, table headers, menu groups) are the only text set in caps: weight 700, width 80%, letter-spacing 0.14em, which echoes League Gothic and DIN Condensed in the logo and on the card.</p>
           </div>
         </article>
       </div>
@@ -444,7 +443,7 @@ ${pageHeader({
       </div>
       <dl class="bg-specs bg-specs--grid">
         <div><dt>Shape</dt><dd>2px corners, at least 48px tall</dd></div>
-        <div><dt>Label</dt><dd>Archivo 700, width 90%, caps, 0.07em spacing</dd></div>
+        <div><dt>Label</dt><dd>Archivo 600, sentence case, no extra letter-spacing</dd></div>
         <div><dt>Primary</dt><dd>Website Gold, Night Navy label. One per view.</dd></div>
         <div><dt>Emergency</dt><dd>Red. Emergency calls only.</dd></div>
       </dl>
@@ -470,9 +469,9 @@ ${pageHeader({
         </ul>
         <dl class="bg-specs bg-specs--stack">
           <div><dt>List style</dt><dd>2px Night Navy rule on top (gold on dark), 1px hairlines between rows. No bullets, checkmarks or icons.</dd></div>
-          <div><dt>Borders</dt><dd>1px #DFE2EA on light, 14% white on dark. Photographs are square-cornered; controls have 2px corners.</dd></div>
+          <div><dt>Borders</dt><dd>1px #E5E0D7 on light, 14% white on dark. Photographs are square-cornered; controls have 2px corners.</dd></div>
           <div><dt>Surfaces</dt><dd>Separated by rules and background changes, not shadows or boxed cards.</dd></div>
-          <div><dt>Eyebrows</dt><dd>A short gold bar and a condensed caps label above a section heading, naming the part of the site.</dd></div>
+          <div><dt>Headings</dt><dd>A section opens with its heading and at most one short line under it. No labels above headings, and no numbering unless the order matters.</dd></div>
         </dl>
       </div>
     </section>

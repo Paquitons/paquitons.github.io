@@ -78,18 +78,10 @@ ${s.emergency
 
 /* ------------------------------------------------------------ */
 
-const EYEBROW = {
-  residential: 'Residential service',
-  commercial: 'Commercial service',
-  both: 'Residential and commercial',
-  emergency: '24/7 emergency service',
-};
-
 function header(s, crumbs, requestHref) {
   if (s.emergency) {
     return pageHeader({
       crumbs,
-      eyebrow: EYEBROW.emergency,
       title: s.title,
       lead: s.hero.lead,
       variant: 'emergency',
@@ -104,7 +96,6 @@ function header(s, crumbs, requestHref) {
   }
   return pageHeader({
     crumbs,
-    eyebrow: EYEBROW[s.group],
     title: s.titleHtml ?? s.title,
     lead: s.hero.lead,
     image: s.hero.image,
@@ -178,7 +169,7 @@ function feature(s, bg) {
   const f = s.feature;
   return html`<section class="section${bg}" aria-labelledby="feature-title">
   <div class="container">
-    <header class="section-head section-head--split">
+    <header class="section-head">
       <h2 id="feature-title">${f.heading}</h2>
       <p class="section-head__aside">${f.body}</p>
     </header>

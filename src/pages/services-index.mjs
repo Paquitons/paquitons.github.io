@@ -9,7 +9,7 @@
 import { html, icon } from '../lib/html.mjs';
 import { site } from '../site.mjs';
 import { services, serviceBySlug } from '../data/services.mjs';
-import { pageHeader, ctaBand, emergencyPanel, credentialFacts } from '../components.mjs';
+import { pageHeader, ctaBand, emergencyStrip, credentialFacts } from '../components.mjs';
 import { breadcrumbSchema } from '../schema.mjs';
 
 function scopePreview(s) {
@@ -38,7 +38,6 @@ export function servicesIndexPage() {
   const main = html`
 ${pageHeader({
     crumbs,
-    eyebrow: 'Services',
     title: 'Electrical services',
     lead: 'Repairs, upgrades and installations for homes and businesses across Greater Houston. Every job is done to the National Electrical Code, permitted where it needs to be, and priced in writing first.',
     image: { key: 'panelboards-pair', alt: 'Two new panelboards installed side by side on an interior wall with their covers open' },
@@ -47,7 +46,7 @@ ${pageHeader({
 
 <section class="section" aria-labelledby="residential-title" id="residential">
   <div class="container">
-    <header class="section-head section-head--split">
+    <header class="section-head">
       <h2 id="residential-title">Residential electrical services</h2>
       <p class="section-head__aside">From a single dead outlet to a full rewire. If you’re not sure which of these you need, describe the problem when you call and we’ll work it out.</p>
     </header>
@@ -59,7 +58,7 @@ ${pageHeader({
 
 <section class="section section--alt" aria-labelledby="commercial-title" id="business">
   <div class="container">
-    <header class="section-head section-head--split">
+    <header class="section-head">
       <h2 id="commercial-title">Commercial electrical services</h2>
       <p class="section-head__aside">Retail, offices, warehouses and restaurants across ${site.counties}.</p>
     </header>
@@ -69,7 +68,7 @@ ${pageHeader({
   </div>
 </section>
 
-${emergencyPanel({ id: 'emergency' })}
+${emergencyStrip({ id: 'emergency' })}
 
 ${ctaBand({
     heading: 'Get a written estimate',

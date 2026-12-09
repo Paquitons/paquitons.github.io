@@ -21,7 +21,6 @@ export function contactPage(assets) {
   const main = html`
 ${pageHeader({
     crumbs,
-    eyebrow: 'Contact',
     title: 'Request service or speak to an electrician',
     lead: 'Call or text for the quickest answer, or send the form below and we’ll call you back within 24 hours.',
     actions: false,
@@ -40,7 +39,6 @@ ${pageHeader({
 
     <aside class="booking-layout__aside contact-aside" aria-label="Other ways to reach us">
       <div class="contact-aside__block">
-        <p class="eyebrow">Call or text</p>
         <a class="contact-aside__phone tnum" href="${site.phoneHref}">${icon('phone')}${site.phone}</a>
         <p class="contact-aside__note">For an emergency, call rather than use the form. The line is answered 24 hours a day.</p>
         <dl class="detail-list detail-list--stacked">
@@ -96,9 +94,8 @@ const PAID_EVALUATION_PURPOSES = [
 function estimatePolicy() {
   return html`<section class="section section--alt" id="estimate-policy" aria-labelledby="estimate-policy-title">
   <div class="container">
-    <header class="section-head section-head--split">
+    <header class="section-head">
       <div>
-        <p class="eyebrow">Estimates</p>
         <h2 id="estimate-policy-title">Free estimate policy</h2>
       </div>
       <p class="section-head__aside">Complimentary estimates may be available for standard electrical work and installation requests. Pricing, inspections or paperwork that another party will rely on is a different kind of job, and it starts with a professional evaluation.</p>

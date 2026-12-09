@@ -212,7 +212,7 @@ function footer() {
         <p class="site-footer__about">Licensed residential and commercial electrical contractor serving Greater Houston, in ${site.counties}.</p>
       </div>
       <div class="footer-contact">
-        <p class="label">Call or text, emergency line 24/7</p>
+        <p class="footer-contact__label">Call or text. Emergency line answered 24/7.</p>
         <a class="footer-contact__phone tnum" href="${site.phoneHref}">${icon('phone')}${site.phone}</a>
         <p class="footer-contact__meta"><a href="mailto:${site.email}">${site.email}</a> · Office ${site.hours.short}</p>
       </div>

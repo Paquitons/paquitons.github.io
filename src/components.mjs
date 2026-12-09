@@ -10,14 +10,14 @@ import { areas } from './data/areas.mjs';
 
 /* ------------------------------------------------------------
    PAGE HEADER
-   Navy. Breadcrumbs, eyebrow, title, lead and the page's two
+   Navy. Breadcrumbs, title, lead and the page's two
    actions. With `image`, a job photo bleeds off the right edge
    on wide screens (the same composition as the home hero); with
    `media`, a brand mark sits in the right column; with `facts`,
    a row of label/value pairs runs along the foot.
    variant: 'compact' | 'emergency'
    ------------------------------------------------------------ */
-export function pageHeader({ crumbs, eyebrow, title, lead, actions = true, image, media, portrait = false, facts, variant, children = '', requestHref = site.requestHref }) {
+export function pageHeader({ crumbs, title, lead, actions = true, image, media, portrait = false, facts, variant, children = '', requestHref = site.requestHref }) {
   const classes = ['page-header', 'surface-dark'];
   if (image) classes.push('page-header--media');
   if (media) classes.push('page-header--mark');
@@ -30,7 +30,6 @@ export function pageHeader({ crumbs, eyebrow, title, lead, actions = true, image
     ${crumbs && breadcrumbs(crumbs)}
     <div class="page-header__grid">
       <div class="page-header__content">
-        ${eyebrow && html`<p class="eyebrow${variant === 'emergency' ? ' eyebrow--emergency' : ''}">${eyebrow}</p>`}
         <h1 id="page-title">${title}</h1>
         ${lead && html`<p class="page-header__lead">${lead}</p>`}
         ${children}
@@ -100,11 +99,10 @@ export function faqList(items, name = 'faq') {
 </div>`;
 }
 
-export function faqSection({ id = 'faq', heading = 'Questions we get asked', intro, items, alt = true, eyebrow = 'FAQ' }) {
+export function faqSection({ id = 'faq', heading = 'Questions we get asked', intro, items, alt = true }) {
   return html`<section class="section${alt ? ' section--alt' : ''}" id="${id}" aria-labelledby="${id}-title">
   <div class="container faq-layout">
     <header class="faq-layout__head">
-      ${eyebrow && html`<p class="eyebrow">${eyebrow}</p>`}
       <h2 id="${id}-title">${heading}</h2>
       ${intro && html`<p class="note">${intro}</p>`}
     </header>
@@ -113,9 +111,6 @@ export function faqSection({ id = 'faq', heading = 'Questions we get asked', int
 </section>`;
 }
 
-/* ------------------------------------------------------------
-   EMERGENCY PANEL
-   ------------------------------------------------------------ */
 /* ------------------------------------------------------------
    "How do estimates work?"
    One answer, used by the home page and every town page, so the
@@ -126,33 +121,23 @@ export const estimateFaq = {
   a: `For standard electrical work, a complimentary estimate may be available: a technician looks at the job in person and gives you a written price before anything starts, with no obligation. We don’t quote over the phone, because an accurate number needs someone to see the job. Pricing for an insurance claim, a property sale, a failed inspection or another third party needs a paid professional evaluation instead. <a href="${site.estimatePolicyHref}">Our free estimate policy</a> explains the difference.`,
 };
 
-export const hazards = [
-  'Sparks or arcing from an outlet, switch or panel',
-  'A burning or hot-plastic smell',
-  'An outlet, switch or panel that’s hot to the touch',
-  'Power out to part of the house',
-  'A breaker that trips every time it’s reset',
-  'Storm or tree damage to the wiring on your house',
-];
-
-/* An open section, set like the rest of the site: heading and one
-   action on the left, the list on the right. Red is used once, on
-   the call button and the rule above the list; nothing is boxed. */
-export function emergencyPanel({ id, alt = false } = {}) {
-  return html`<section class="section emergency${alt ? ' section--alt' : ''}"${id ? ` id="${id}"` : ''} aria-labelledby="emergency-title">
-  <div class="container split">
-    <div class="emergency__intro">
-      <p class="eyebrow eyebrow--emergency">24/7 emergency line</p>
-      <h2 id="emergency-title">Electrical emergency?</h2>
-      <p class="section-intro">Call right away if you notice any of these. The line is answered 24 hours a day. If there is smoke or fire, get everyone out and call 911 first.</p>
-      <div class="button-row button-row--stack-sm">
-        <a class="button button--emergency button--lg" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
-      </div>
-      <p class="emergency__more"><a class="link-arrow" href="/services/emergency#wait-title">What to do while you wait ${icon('arrow')}</a></p>
+/* ------------------------------------------------------------
+   EMERGENCY STRIP
+   ------------------------------------------------------------ */
+/* A single band, not a section of its own: what counts as an
+   emergency, the call button, and a link to the full page. Red is
+   used once, on the button. */
+export function emergencyStrip({ id } = {}) {
+  return html`<section class="emergency-strip"${id ? ` id="${id}"` : ''} aria-labelledby="${id ?? 'emergency'}-title">
+  <div class="container emergency-strip__inner">
+    <div class="emergency-strip__body">
+      <h2 id="${id ?? 'emergency'}-title">Electrical emergency?</h2>
+      <p>Sparks, a burning smell, a hot outlet or panel, or power out to part of the building: call right away. The line is answered 24 hours a day. If there is smoke or fire, get everyone out and call 911 first.</p>
     </div>
-    <ul class="rule-list rule-list--columns rule-list--emergency">
-      ${hazards.map((h) => html`<li>${h}</li>`)}
-    </ul>
+    <div class="emergency-strip__actions">
+      <a class="button button--emergency button--lg tnum" href="${site.phoneHref}">${icon('phone')}Call ${site.phone}</a>
+      <a class="link-arrow" href="/services/emergency">Warning signs and what to do ${icon('arrow')}</a>
+    </div>
   </div>
 </section>`;
 }
