@@ -52,7 +52,7 @@ ${page.noindex
     ? '<meta name="robots" content="noindex, follow">'
     : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="${canonical}">`}
-<meta name="theme-color" content="#10173a">
+<meta name="theme-color" content="#060e1a">
 <meta name="color-scheme" content="light only">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${site.name}">

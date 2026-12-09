@@ -8,10 +8,10 @@
    from effects.
 
    PRINCIPLES
-   1. Brand-true color. Iron Volt Navy (#19214C) and Volt Gold
-      (#EBC81A) are the logo's own colors; every navy and gold
-      on the site is derived from those two. White and a cool
-      grey are the page.
+   1. One palette. Night Navy (#060E1A) and Website Gold
+      (#E8A020) are the brand; every navy and amber on the site
+      is derived from those two. Warm cream and stone are the
+      page. The logo artwork is to be recolored to match.
    2. Gold marks action. Red marks emergency. Nothing else gets
       a color of its own.
    3. Sentence-case headings in Archivo, semi-condensed and
@@ -54,42 +54,41 @@
 @layer tokens {
   :root {
     /* --- Palette ---------------------------------------------
-       Derived from the logo. Components use the semantic names
-       below, never these directly. Contrast ratios are against
-       the surface named. */
-    --navy-975: #070b1c;   /* footer floor */
-    --navy-950: #0b1129;   /* utility bar, footer */
-    --navy-900: #10173a;   /* header, hero, dark sections */
-    --navy-800: #19214c;   /* IRON VOLT NAVY (brand) */
-    --navy-700: #283368;
-    --navy-500: #545e8e;
-    --navy-300: #a9b0cc;
-    --navy-200: #c9cee2;   /* 11.9:1 on navy-900 */
-    --navy-100: #e7e9f2;
+       The website palette is the brand standard (see /branding).
+       Components use the semantic names below, never these
+       directly. Contrast ratios are against the surface named. */
+    --navy-975: #03070d;   /* footer floor */
+    --navy-950: #04090f;   /* utility bar, footer, fact rows */
+    --navy-900: #060e1a;   /* NIGHT NAVY (brand): header, hero, dark sections, text accents */
+    --navy-800: #0e1a2c;   /* raised dark: closing band */
+    --navy-700: #1b2a42;   /* hover on light */
+    --navy-500: #3a4d68;   /* rules on dark */
+    --navy-300: #8f9bab;   /*  6.8:1 on navy-900 */
+    --navy-200: #c6cdd7;   /* 12.4:1 on navy-900 */
 
-    --gold-300: #f4e099;   /* Volt Gold highlight (brand) */
-    --gold-400: #ebc81a;   /* VOLT GOLD (brand). Navy-800 on it: 9.4:1 */
-    --gold-500: #d6b20c;   /* hover */
-    --gold-600: #a88a00;   /* underline on white (decorative) */
+    --gold-400: #e8a020;   /* WEBSITE GOLD (brand). Navy-900 on it: 8.7:1 */
+    --gold-500: #d08c12;   /* hover */
+    --gold-600: #8a5b0d;   /* amber as text on light: 5.9:1 on white */
 
     --white: #ffffff;
-    --grey-50:  #f5f6f9;   /* alternate surface */
-    --grey-100: #eceef3;
-    --grey-200: #dfe2ea;   /* hairline */
-    --grey-300: #c5cad7;   /* field border */
+    --cream-50:  #faf8f5;  /* the page */
+    --stone-100: #f2efe9;  /* alternate surface */
+    --stone-150: #ebe7df;
+    --stone-200: #e5e0d7;  /* hairline */
+    --stone-300: #cdc6ba;  /* field border */
 
-    --ink-900: #121733;    /* 17.6:1 on white */
-    --ink-700: #434b68;    /*  9.0:1 on white, 8.3:1 on grey-50 */
-    --ink-500: #5f6785;    /*  5.8:1 on white */
+    --ink-900: #121a26;    /* 17.5:1 on white */
+    --ink-700: #3a4553;    /*  9.9:1 on white, 8.8:1 on stone-100 */
+    --ink-500: #5a6472;    /*  5.9:1 on white, 5.2:1 on stone-100 */
 
     --red-600: #c62828;    /* 5.6:1 with white text */
     --red-700: #a31f1f;    /* red as text on light */
     --green-700: #166b45;
 
     /* --- Semantic color -------------------------------------- */
-    --color-page:            var(--white);
+    --color-page:            var(--cream-50);
     --color-surface:         var(--white);
-    --color-surface-alt:     var(--grey-50);
+    --color-surface-alt:     var(--stone-100);
     --color-surface-dark:    var(--navy-900);
     --color-surface-darker:  var(--navy-950);
 
@@ -100,16 +99,16 @@
     --color-text-inverse-muted:  var(--navy-200);
     --color-text-inverse-subtle: var(--navy-300);
 
-    --color-border:          var(--grey-200);
-    --color-border-strong:   var(--grey-300);
-    --color-border-heavy:    var(--navy-800);
+    --color-border:          var(--stone-200);
+    --color-border-strong:   var(--stone-300);
+    --color-border-heavy:    var(--navy-900);
     --color-border-inverse:  rgba(255, 255, 255, 0.14);
 
     --color-accent:          var(--gold-400);
     --color-accent-hover:    var(--gold-500);
-    /* Gold doesn't read as text on white; on light surfaces the
-       "accent" text is navy, and gold appears as the underline. */
-    --color-accent-text:     var(--navy-800);
+    /* On light surfaces accent text is navy, with amber as the
+       underline; amber text is reserved for small labels. */
+    --color-accent-text:     var(--navy-900);
     --color-accent-line:     var(--gold-400);
 
     --color-emergency:       var(--red-600);
@@ -487,8 +486,8 @@
 
   .button[disabled] {
     cursor: not-allowed;
-    --button-bg: var(--grey-200);
-    --button-border: var(--grey-200);
+    --button-bg: var(--stone-200);
+    --button-border: var(--stone-200);
     --button-fg: var(--ink-700);
   }
 
@@ -1519,13 +1518,13 @@
     line-height: 1.4;
     color: var(--ink-900);
     background: #fff;
-    border: 1px solid var(--grey-300);
+    border: 1px solid var(--stone-300);
     border-radius: var(--radius-sm);
     transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
   }
   .field__control:hover { border-color: var(--ink-500); }
-  .field__control:focus { outline: none; border-color: var(--navy-800); box-shadow: 0 0 0 3px rgba(235, 200, 26, 0.55); }
-  .field__control::placeholder { color: #8a90a6; }
+  .field__control:focus { outline: none; border-color: var(--navy-900); box-shadow: 0 0 0 3px rgba(232, 160, 32, 0.5); }
+  .field__control::placeholder { color: #8b8f96; }
   textarea.field__control { min-height: 7.5rem; resize: vertical; }
 
   @supports (-webkit-touch-callout: none) {
@@ -1864,10 +1863,10 @@
   .bg-stage--tall img { max-height: 9rem; }
   .bg-stage--hero { min-height: 18rem; }
   .bg-stage--hero img { max-width: min(34rem, 80%); max-height: none; }
-  .bg-stage--dark { background: #10173a; }
+  .bg-stage--dark { background: #060e1a; }
   .bg-stage--brandnavy { background: #19214c; }
   .bg-stage--light, .bg-stage--both { background: #fff; box-shadow: inset 0 0 0 1px var(--color-border); }
-  .bg-stage--gold { background: #ebc81a; }
+  .bg-stage--gold { background: #e8a020; }
 
   .bg-anatomy { list-style: none; padding: 0; counter-reset: a; border-top: var(--rule-heavy); }
   .bg-anatomy li { counter-increment: a; display: grid; grid-template-columns: 2rem minmax(0, 1fr); padding-block: var(--space-3); border-bottom: var(--rule); line-height: var(--leading-snug); }
@@ -1892,8 +1891,8 @@
   /* Clear space and minimum size */
   .bg-stage--clear { min-height: 16rem; }
   .bg-clear { position: relative; padding: 1.1rem; outline: 1px dashed rgba(255, 255, 255, 0.5); }
-  .bg-clear img { display: block; width: min(18rem, 60vw); max-width: none; max-height: none; outline: 1px solid rgba(235, 200, 26, 0.7); }
-  .bg-clear__x { position: absolute; font-size: var(--text-2xs); font-weight: 700; color: #ebc81a; line-height: 1; }
+  .bg-clear img { display: block; width: min(18rem, 60vw); max-width: none; max-height: none; outline: 1px solid rgba(232, 160, 32, 0.6); }
+  .bg-clear__x { position: absolute; font-size: var(--text-2xs); font-weight: 700; color: #e8a020; line-height: 1; }
   .bg-clear__x--top { top: 0.3rem; left: 50%; transform: translateX(-50%); }
   .bg-clear__x--left { left: 0.3rem; top: 50%; transform: translateY(-50%); }
   .bg-minsizes { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: var(--space-6); }
@@ -1912,7 +1911,7 @@
   .bg-misuse--stretch { transform: scale(1.3, 0.7); }
   .bg-misuse--recolor { filter: hue-rotate(150deg) saturate(1.6); }
   .bg-misuse--rotate { transform: rotate(-10deg); }
-  .bg-misuse--glow { filter: drop-shadow(0 0 10px #ebc81a) drop-shadow(0 0 3px #fff); }
+  .bg-misuse--glow { filter: drop-shadow(0 0 10px #e8a020) drop-shadow(0 0 3px #fff); }
   .bg-misuse--retype { font-size: 2.5rem; font-weight: 900; font-style: italic; font-stretch: 100%; color: #fff; letter-spacing: 0.02em; }
   .bg-stage--photo { position: relative; }
   .bg-stage--photo picture { position: absolute; inset: 0; }
@@ -1971,7 +1970,7 @@
   .bg-taglines figcaption { margin-top: var(--space-3); font-size: var(--text-sm); color: var(--color-text-muted); line-height: var(--leading-snug); }
   .bg-taglines figcaption strong { color: var(--color-text); }
   .bg-tagline-email { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 1.125rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; }
-  .bg-tagline-email span { color: #ebc81a; }
+  .bg-tagline-email span { color: #e8a020; }
   .bg-tagline-web.site-footer__tagline { margin: 0; font-size: 1.125rem; }
 
   /* Website UI */

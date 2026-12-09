@@ -120,13 +120,15 @@ property at the top of `css/styles.css`, organized in cascade layers (`reset, to
 base, layout, components, utilities`). Components use semantic tokens
 (`--color-text-muted`, `--color-accent`), never raw palette values.
 
-**Color.** The logo's own colors: Iron Volt Navy `#19214C` and Volt Gold `#EBC81A`, with
-two darker navies for depth (`#10173A` header and dark bands, `#0B1129` footer and fact
-rows). Pages are white with cool grey `#F5F6F9` alternate bands. Gold marks action
-(buttons, the eyebrow bar, link underlines); red `#C62828` marks emergency only. Gold is
-never text on a light surface: links on light are navy, underlined in gold. Dark
-sections are `.surface-dark`, which re-points the text, border and accent tokens, so
-components don't need dark variants.
+**Color.** The website palette is the brand standard: Night Navy `#060E1A` and Website
+Gold `#E8A020`, with shades of the same navy for depth (`#04090F` utility bar, footer and
+fact rows; `#0E1A2C` closing band). The page is warm cream `#FAF8F5` with stone `#F2EFE9`
+alternate bands. Gold marks action (buttons, the eyebrow bar, link underlines); red
+`#C62828` marks emergency only. Links on light are navy, underlined in gold; where gold
+has to be text on light, use `--gold-600` (`#8A5B0D`, 5.9:1). Dark sections are
+`.surface-dark`, which re-points the text, border and accent tokens, so components don't
+need dark variants. The logo artwork uses a lighter navy (`#19214C`) and a yellower gold
+(`#EBC81A`); it is the logo that is off and is to be recolored, not the site.
 
 **Type.** Archivo only, self-hosted as one variable file (weights 400–900, widths
 75–100%). Headings are bold (700) at 88% width in sentence case, tight tracking. Small
