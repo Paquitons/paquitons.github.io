@@ -146,7 +146,7 @@ const BRAND_COLORS = [
 ];
 
 const WEB_COLORS = [
-  { name: 'Night Navy', hex: '#060E1A', token: '--navy-950', ink: '#fff', where: 'Header, footer, dark sections, emails.' },
+  { name: 'Night Navy', hex: '#060E1A', token: '--navy-950', ink: '#fff', where: 'Header, footer, dark sections, the email header.' },
   { name: 'Website Gold', hex: '#E8A020', token: '--gold-500', ink: '#060E1A', where: 'Primary buttons, accents, focus rings.' },
   { name: 'Gold text', hex: '#8A5B0D', token: '--gold-700', ink: '#fff', where: 'Gold used as text on light backgrounds.' },
   { name: 'Ink', hex: '#121A26', token: '--ink-900', ink: '#fff', where: 'Body text and headings.' },
@@ -413,8 +413,8 @@ ${pageHeader({
           <figcaption><strong>Print</strong> · DIN Condensed Bold, all caps, Print Gold on navy, between white rules under the logo.</figcaption>
         </figure>
         <figure>
-          <div class="bg-stage bg-stage--dark"><p class="bg-tagline-email">WIRED RIGHT. <span>DONE RIGHT.</span></p></div>
-          <figcaption><strong>Email</strong> · bold, upright, all caps; WIRED RIGHT. in white, DONE RIGHT. in gold.</figcaption>
+          <div class="bg-stage bg-stage--light"><p class="bg-tagline-email">WIRED RIGHT. <span>DONE RIGHT.</span></p></div>
+          <figcaption><strong>Email</strong> · small, bold, upright, widely tracked caps over the footer; WIRED RIGHT. in grey, DONE RIGHT. in gold text (<code>#8A5B0D</code>).</figcaption>
         </figure>
         <figure>
           <div class="bg-stage bg-stage--dark"><p class="site-footer__tagline bg-tagline-web">Wired right. <em>Done right.</em></p></div>

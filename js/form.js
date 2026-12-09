@@ -64,7 +64,9 @@
       if (digits.length === 10 || (digits.length === 11 && digits[0] === '1')) return '';
       return `Enter a 10-digit phone number, for example ${PHONE}.`;
     },
-    email: (v) => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
+    // A plain address, as the server accepts it (lib/booking-fields.js):
+    // no quotes, brackets, commas or semicolons.
+    email: (v) => (!v.trim() || /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/.test(v.trim())
       ? '' : 'Check this email address; it looks incomplete.'),
     address: (v) => (v.trim().length >= 6 ? '' : 'Enter the street address where the work is needed.'),
     serviceType: (v) => (v ? '' : 'Choose the service you need. Pick “Something else” if none of these fit.'),
@@ -188,11 +190,16 @@
 
         // Swap the form for the confirmation and move focus to it,
         // so the outcome is announced rather than silently changing
-        // the page.
+        // the page. The server answers with the request's reference.
+        const { reference, confirmation } = await response.json().catch(() => ({}));
         const email = body.get('email').trim();
         const copy = success.querySelector('[data-form-success-copy]');
-        if (email && copy) {
-          copy.textContent = `A confirmation is on its way to ${email}.`;
+        const lines = [
+          reference ? `Your reference is ${reference}.` : '',
+          email && confirmation !== false ? `A confirmation is on its way to ${email}.` : '',
+        ].filter(Boolean);
+        if (lines.length && copy) {
+          copy.textContent = lines.join(' ');
           copy.hidden = false;
         }
         form.hidden = true;

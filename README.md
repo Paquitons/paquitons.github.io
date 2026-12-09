@@ -190,7 +190,9 @@ estate, inspection and other third-party pricing needs a paid professional evalu
 - **Request form** (on `/contact`; every "Request service" button links to
   `site.requestHref`) posts to the booking endpoint. Required: name, a 10-digit phone number,
   the street address, the service and a description of at least 10 characters; email
-  is optional but checked if given. These are the booking server's rules
+  is optional but checked if given (a plain address, the same pattern as the server). On
+  success the form shows the request's reference (`IV-…`) from the server's reply, and
+  says a confirmation email is on its way only if the server sent one. These are the booking server's rules
   (`lib/booking-fields.js` in ironvolt-server) with the same messages, so change both
   together. It sends `name`, plus `firstName`/`lastName` for the older server. It
   carries `novalidate`; `js/form.js` is the only browser-side validation, with
